@@ -55,7 +55,9 @@ a timing run on about 5,000 chunks comes first. The full run needs my yes.
 
 ### The full embedding run
 
-Waiting for the speed, time and compute unit estimate from the timing run.
+Timed 2026-12-21 on a Colab T4: 289 chunks a second on 5,005 chunks, so all 2,321,372 chunks
+take about 2.23 hours. At 1.32 units an hour that is about 3 of the 200 monthly units. Waiting
+for my yes.
 
 ### Access levels
 

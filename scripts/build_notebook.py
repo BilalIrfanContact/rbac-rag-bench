@@ -114,6 +114,12 @@ SESSION_BEGAN = time.time()
 from google.colab import drive
 
 drive.mount("/content/drive")
+from pathlib import Path
+
+folder = Path("/content/drive/MyDrive/rbac-rag-bench/runs") / TECHNIQUE
+# Fail here, before anything is installed, if the prompts are not where they should be.
+assert (folder / "prompts.jsonl").exists(), f"upload prompts.jsonl to {folder}"
+
 !nvidia-smi --query-gpu=name,memory.total --format=csv
 !mkdir -p ragbench && touch ragbench/__init__.py"""
 
@@ -135,12 +141,10 @@ for _ in range(60):
 !ollama list"""
 
 ANSWER = """\
-from pathlib import Path
 from statistics import mean
 
 from ragbench import generate
 
-folder = Path("/content/drive/MyDrive/rbac-rag-bench/runs") / TECHNIQUE
 generate.ask_ollama([{"role": "user", "content": "Say OK."}])  # load the model first
 began = time.time()
 rows = generate.answer_prompts(

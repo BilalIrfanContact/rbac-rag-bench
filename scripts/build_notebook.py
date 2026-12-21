@@ -125,7 +125,8 @@ assert (folder / "prompts.jsonl").exists(), f"upload prompts.jsonl to {folder}"
 
 SERVER = """\
 !apt-get -qq install -y zstd > /dev/null
-!curl -fsSL https://ollama.com/install.sh | sh
+# Pinned, so later techniques answer with the same server as the baseline.
+!curl -fsSL https://ollama.com/install.sh | OLLAMA_VERSION=0.40.25 sh
 import subprocess
 import urllib.request
 

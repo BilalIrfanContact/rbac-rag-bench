@@ -140,3 +140,7 @@ do not line up. The question vectors are saved to a file and reused by later tec
 Current candidate: `gpt-oss-20b` on an L4, to be confirmed by a test on about 50 questions that
 shows how many compute units 1,000 answers would burn. The real benchmark runs use all 500
 questions.
+
+Test run 2026-12-21: 50 answers at 4.74 s each on an L4, about 0.4 units. The other 450 would be
+about 2 units and 1,000 answers about 3.6 units, plus 0.3 per session for setup. Waiting for my
+yes. Versions: Ollama 0.40.25, `gpt-oss:20b` digest `f38aa0c53da5`, low reasoning effort.

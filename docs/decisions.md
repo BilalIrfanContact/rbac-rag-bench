@@ -58,13 +58,20 @@ Run the same 5,000-chunk timing on a G4 (RTX PRO 6000), then pick between it and
 - **Why it came up:** Gemini described G4 as the strongest option, at about 7 to 9 units an hour.
 - **Other option:** stay with the T4 already timed.
 
+## 2026-12-21: Full embedding run on an L4
+
+Run the whole corpus on a Colab L4: G4 if it can be had, otherwise L4 or a better GPU.
+
+- **What was timed** (5,005 chunks; all 2,321,372 projected):
+
+  | GPU | Chunks a second | Full run | Units an hour | Units |
+  |---|---:|---:|---:|---:|
+  | T4 | 289 | 2.23 h | 1.32 | about 2.9 |
+  | L4 | 638 | 1.01 h | 2.73 | about 2.8 |
+
+- **G4:** asked for twice, not available either time.
+
 ## Open
-
-### The full embedding run
-
-Timed 2026-12-21 on a Colab T4: 289 chunks a second on 5,005 chunks, so all 2,321,372 chunks
-take about 2.23 hours. At 1.32 units an hour that is about 3 of the 200 monthly units. Waiting
-for my yes.
 
 ### Access levels
 

@@ -86,15 +86,33 @@ The agent loop runs inside a Colab session against `gpt-oss-20b`.
 - **Replaces:** my assistant's suggestion of running the agent on Groq.
 - **Depends on:** `gpt-oss-20b` passing its test run.
 
+## 2026-12-21: Gemini grades the answers
+
+About 3,000 gradings, spread over several days if needed, with every grade cached. Check my AI
+Studio limits first. If they are too small, grade on Colab with a second open model from a
+different family than `gpt-oss`, such as Qwen.
+
+- **Why a different model:** the answering model should not mark its own work.
+
+## 2026-12-21: Colab rewords the questions
+
+For query rewriting, the same model that answers rewords the questions, batched with answer
+generation so the GPU does not sit idle.
+
+## 2026-12-21: Each technique alone first
+
+Test every technique on its own against the baseline, then combine the winners.
+
+## 2026-12-21: Access levels are team plus level
+
+Every document gets a team and a level. The "View as" roles are intern, engineer, sales rep, HR
+manager and CEO. Some trap questions must cross teams, such as an HR manager asking about
+engineering-only documents, so that a high level alone does not unlock everything.
+
 ## Open
-
-### Access levels
-
-The dataset has no permissions. A proposal (for example by source and team) is to be reviewed
-before anything is built.
 
 ### A local model on Colab
 
-Leaning towards running an open model on a Colab GPU. Current candidate: `gpt-oss-20b` on an L4,
-to be confirmed by a test on about 50 questions that shows how many compute units 1,000 answers
-would burn. The real benchmark runs use all 500 questions.
+Current candidate: `gpt-oss-20b` on an L4, to be confirmed by a test on about 50 questions that
+shows how many compute units 1,000 answers would burn. The real benchmark runs use all 500
+questions.

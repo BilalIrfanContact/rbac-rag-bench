@@ -27,4 +27,4 @@ uv run --env-file .env python -m ragbench.smoke   # spends a few real requests
 ```
 
 `providers.toml` sets the fallback order and models. Dataset notes are in
-[docs/dataset.md](docs/dataset.md).
+[docs/dataset.md](docs/dataset.md), and decisions are logged in [docs/decisions.md](docs/decisions.md).

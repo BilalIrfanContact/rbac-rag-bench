@@ -1,10 +1,13 @@
 import csv
 from pathlib import Path
 
+import httpx2
 import pytest
+from openai import APIConnectionError
 
+from ragbench import grade
 from ragbench.corpus import Question
-from ragbench.grade import parse_grade
+from ragbench.grade import ask_judge, parse_grade
 from ragbench.results import save, summarize
 from ragbench.runs import Passage, Retrieval
 
@@ -23,6 +26,20 @@ def test_grade_is_read_from_a_fenced_reply_and_checked():
     assert parse_grade('```json\n{"correct": true, "facts": [false]}\n```', 1) == (True, [False])
     with pytest.raises(ValueError):
         parse_grade('{"correct": true, "facts": []}', 1)
+
+
+def test_the_judge_is_asked_again_after_a_server_hiccup(monkeypatch: pytest.MonkeyPatch):
+    class FlakyClient:
+        calls = 0
+
+        def chat(self, messages):
+            self.calls += 1
+            if self.calls == 1:
+                raise APIConnectionError(request=httpx2.Request("POST", "http://judge"))
+            return "reply"
+
+    monkeypatch.setattr(grade.time, "sleep", lambda seconds: None)
+    assert ask_judge(FlakyClient(), []) == "reply"  # pyright: ignore[reportArgumentType]
 
 
 def test_results_keep_one_row_per_technique(tmp_path: Path):

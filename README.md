@@ -14,3 +14,16 @@ reads like "reranking added 12 points but doubled latency".
 uv sync
 cp .env.example .env   # then add your own keys
 ```
+
+`.env` and `.cache/` are never committed.
+
+## Commands
+
+```sh
+uv run pytest
+uv run python scripts/download_data.py
+uv run --env-file .env python -m ragbench.smoke   # spends a few real requests
+```
+
+`providers.toml` sets the fallback order and models. Dataset notes are in
+[docs/dataset.md](docs/dataset.md).

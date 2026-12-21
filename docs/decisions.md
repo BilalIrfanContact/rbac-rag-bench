@@ -111,6 +111,21 @@ Every document gets a team and a level. The "View as" roles are intern, engineer
 manager and CEO. Some trap questions must cross teams, such as an HR manager asking about
 engineering-only documents, so that a high level alone does not unlock everything.
 
+## 2026-12-21: Gemini Flash-Lite stays the grader
+
+`gemini-3.5-flash-lite` grades, not Gemma 4, although Gemma's daily limit is much higher.
+
+## 2026-12-21: One technique at a time, baseline first
+
+Build only the baseline now: plain vector search over the saved vectors, `gpt-oss-20b` answering
+on Colab, then grading. Nothing later gets planned until I ask.
+
+When it is done: save hit rate, accuracy, leaks, speed and cost to a results file with one row
+per technique, write a short plain note in `docs/`, then stop and wait for me.
+
+The questions, the answering step and the grading stay exactly the same for every later
+technique, so results compare fairly.
+
 ## Open
 
 ### A local model on Colab

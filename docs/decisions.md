@@ -71,9 +71,19 @@ Run the whole corpus on a Colab L4: G4 if it can be had, otherwise L4 or a bette
 
 - **G4:** asked for twice, not available either time.
 
+## 2026-12-21: Drop NVIDIA for now
+
+NVIDIA is off the table: it does not verify my identity in Pakistan. That leaves Google Gemini
+and Groq from the original three.
+
 ## Open
 
 ### Access levels
 
 The dataset has no permissions. A proposal (for example by source and team) is to be reviewed
 before anything is built.
+
+### A local model on Colab
+
+Leaning towards running an open model on a Colab GPU. Still choosing one, then a test run to see
+how many compute units it burns.

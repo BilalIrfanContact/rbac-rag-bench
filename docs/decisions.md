@@ -39,22 +39,25 @@ Replaced `clearance-bench` with `onyx-dot-app/EnterpriseRAG-Bench`.
 
 Finish the dataset switch first, then set up the provider keys.
 
+## 2026-12-21: Benchmark on the full corpus, embedded once on Colab
+
+Embed all 511,962 documents on a Colab GPU (Google AI Pro, 200 compute units a month), then run
+search, reranking and evals on the laptop from the saved vectors. The run must be resumable, and
+a timing run on about 5,000 chunks comes first. The full run needs my yes.
+
+- **Why:** a small pile that holds every answer document makes search too easy, so hybrid search
+  and reranking would show little difference, and those differences are the point.
+- **Replaces:** the proposed random sample of 10,000 documents.
+- **Fallback if the full run costs too much:** 50,000 to 100,000 documents with hard distractors
+  (for each question, the top keyword-search matches that are not the answer).
+
 ## Open
 
-### How many documents to benchmark on
+### The full embedding run
 
-The full set has 511,962 documents, too many to embed on the laptop. A sample of 10,000 is built
-now as a proposal, not yet a decision. Times are estimates for one embedding pass, from a
-measured 4.7 chunks a second.
+Waiting for the speed, time and compute unit estimate from the timing run.
 
-| Sample | Time | Trade-off |
-|---:|---|---|
-| 5,000 | about 1 hour | quicker reruns, but search is easier and techniques may look alike |
-| 10,000 | about 2 hours | proposed |
-| 20,000 | about 4 hours | harder search, slower to repeat |
+### Access levels
 
-Contextual chunk headers change the text, so that experiment pays the time again.
-
-### Access rules
-
-Which roles exist and who may read what. A proposal comes after the API keys.
+The dataset has no permissions. A proposal (for example by source and team) is to be reviewed
+before anything is built.

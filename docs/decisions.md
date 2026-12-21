@@ -86,4 +86,5 @@ before anything is built.
 ### A local model on Colab
 
 Leaning towards running an open model on a Colab GPU. Current candidate: `gpt-oss-20b` on an L4,
-to be confirmed by a small test run that shows how many compute units it burns.
+to be confirmed by a test on about 50 questions that shows how many compute units 1,000 answers
+would burn. The real benchmark runs use all 500 questions.

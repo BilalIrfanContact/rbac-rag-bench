@@ -1,0 +1,16 @@
+# rbac-rag-bench
+
+A RAG benchmark for a company knowledge base with role-based access control. Employees
+ask questions over internal documents, and each employee may only get answers from
+documents their role is allowed to see, even when the answer exists elsewhere in the corpus.
+
+The product is the numbers, not the app. Retrieval techniques run on the same questions and
+report retrieval hit rate, answer accuracy, permission leaks, latency and cost, so a finding
+reads like "reranking added 12 points but doubled latency".
+
+## Setup
+
+```sh
+uv sync
+cp .env.example .env   # then add your own keys
+```

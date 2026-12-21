@@ -1,0 +1,11 @@
+[project]
+name = "rbac-rag-bench"
+version = "0.1.0"
+description = "Benchmarking RAG retrieval under role-based access control"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "huggingface-hub>=2.8.0",
+    "openai>=3.74.1",
+    "pyarrow>=27.0.0",
+]

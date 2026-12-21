@@ -51,6 +51,13 @@ a timing run on about 5,000 chunks comes first. The full run needs my yes.
 - **Fallback if the full run costs too much:** 50,000 to 100,000 documents with hard distractors
   (for each question, the top keyword-search matches that are not the answer).
 
+## 2026-12-21: Time the G4 GPU before choosing
+
+Run the same 5,000-chunk timing on a G4 (RTX PRO 6000), then pick between it and the T4.
+
+- **Why it came up:** Gemini described G4 as the strongest option, at about 7 to 9 units an hour.
+- **Other option:** stay with the T4 already timed.
+
 ## Open
 
 ### The full embedding run

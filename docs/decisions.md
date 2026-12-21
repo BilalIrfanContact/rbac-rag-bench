@@ -93,6 +93,8 @@ Studio limits first. If they are too small, grade on Colab with a second open mo
 different family than `gpt-oss`, such as Qwen.
 
 - **Why a different model:** the answering model should not mark its own work.
+- **Checked:** Gemini 3.5 Flash Lite allows 500 requests a day, so 3,000 gradings take 6 days.
+  That is enough, so Qwen is not needed. Limits are in [providers.md](providers.md).
 
 ## 2026-12-21: Colab rewords the questions
 

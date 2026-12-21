@@ -76,6 +76,16 @@ Run the whole corpus on a Colab L4: G4 if it can be had, otherwise L4 or a bette
 NVIDIA is off the table: it does not verify my identity in Pakistan. That leaves Google Gemini
 and Groq from the original three.
 
+## 2026-12-21: The search agent runs on Colab, not Groq
+
+The agent loop runs inside a Colab session against `gpt-oss-20b`.
+
+- **Why:** the agent makes several model calls per question, so 500 questions could be a few
+  thousand calls. Groq's published limits for this model are 100 requests and 200,000 tokens a
+  day. It also keeps the same model as the other techniques.
+- **Replaces:** my assistant's suggestion of running the agent on Groq.
+- **Depends on:** `gpt-oss-20b` passing its test run.
+
 ## Open
 
 ### Access levels

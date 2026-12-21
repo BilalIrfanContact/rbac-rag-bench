@@ -126,6 +126,13 @@ per technique, write a short plain note in `docs/`, then stop and wait for me.
 The questions, the answering step and the grading stay exactly the same for every later
 technique, so results compare fairly.
 
+## 2026-12-21: Questions use the documents' embedding model, and are embedded once
+
+Questions are embedded with exactly the model Colab used for the documents, otherwise the vectors
+do not line up. The question vectors are saved to a file and reused by later techniques.
+
+- **Checked:** 200 chunks re-embedded on the laptop match Colab's vectors (cosine 0.9998 or more).
+
 ## Open
 
 ### A local model on Colab

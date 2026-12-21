@@ -22,6 +22,7 @@ cp .env.example .env   # then add your own keys
 ```sh
 uv run pytest
 uv run python -m ragbench.dataset        # download the dataset, 1.4 GB
+uv run python -m ragbench.baseline       # search; needs the vectors in data/vectors
 uv run --env-file .env python -m ragbench.smoke   # spends a few real requests
 ```
 

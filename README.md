@@ -21,7 +21,8 @@ cp .env.example .env   # then add your own keys
 
 ```sh
 uv run pytest
-uv run python scripts/download_data.py
+uv run python scripts/download_data.py   # 1.4 GB
+uv run python scripts/build_corpus.py    # sample 10,000 documents into data/corpus.parquet
 uv run --env-file .env python -m ragbench.smoke   # spends a few real requests
 ```
 

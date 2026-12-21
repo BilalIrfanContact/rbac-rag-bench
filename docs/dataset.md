@@ -16,15 +16,12 @@ info-not-found and high-level questions name no documents.
 All 722 referenced documents exist. Text is varied prose (about 40,000 distinct words in a 2%
 sample), and the answers we read by hand were in their documents.
 
-## Our sample
+## How we use it
 
-`data/corpus.parquet` holds 10,000 documents (50M characters): every answering document plus
-random distractors, fixed seed. A laptop embeds about 4.7 chunks of 1,600 characters a second
-with `bge-small-en-v1.5`, so the sample takes about two hours once and the full set would take
-days.
-
-A smaller corpus makes retrieval easier, so **our numbers are not comparable with the public
-leaderboard**. They compare techniques with each other.
+The whole corpus. A sample that keeps every answer document would make search too easy to tell
+techniques apart. It chunks into 2,321,372 pieces of up to 1,500 characters (0.5% run past the
+512 tokens `bge-small-en-v1.5` reads), too many for the laptop to embed, so that happens once on
+a Colab GPU with [notebooks/embed_corpus.ipynb](../notebooks/embed_corpus.ipynb).
 
 ## Things to watch
 

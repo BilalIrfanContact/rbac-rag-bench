@@ -1,0 +1,78 @@
+"""Put a finished run's numbers into results/results.csv, one row per technique.
+
+    uv run python -m ragbench.results baseline
+"""
+
+import csv
+import sys
+from datetime import date
+from pathlib import Path
+from statistics import mean, median
+
+from ragbench.corpus import Question, load_questions
+from ragbench.metrics import retrieval_scores
+from ragbench.runs import RUNS, Retrieval, load_retrievals, read_jsonl
+
+RESULTS = Path(__file__).resolve().parent.parent / "results" / "results.csv"
+UNITS_PER_HOUR = 2.73  # Colab L4 with high RAM, as shown in its resources panel
+
+
+def summarize(
+    technique: str,
+    questions: list[Question],
+    retrievals: list[Retrieval],
+    answers: list[dict],
+    grades: list[dict],
+) -> dict[str, object]:
+    """One results row. Refuses a half-finished run, which would not compare."""
+    for name, rows in (("answered", answers), ("graded", grades)):
+        if {row["question_id"] for row in rows} != {q.id for q in questions}:
+            raise ValueError(f"{len(rows)} of {len(questions)} questions are {name}")
+    hit_rate, recall = retrieval_scores(questions, retrievals)
+    answer_s = [row["seconds"] for row in answers]
+    return {
+        "technique": technique,
+        "date": date.today().isoformat(),
+        "questions": len(questions),
+        "hit_rate": round(hit_rate, 4),
+        "recall": round(recall, 4),
+        "accuracy": round(mean(g["correct"] for g in grades), 4),
+        "completeness": round(mean(g["facts_found"] / g["facts"] for g in grades if g["facts"]), 4),
+        "leaks": "not measured",  # documents have no access levels yet
+        "search_s_median": round(median(r.search_s for r in retrievals), 3),
+        "answer_s_median": round(median(answer_s), 2),
+        "prompt_tokens_mean": round(mean(row["prompt_tokens"] for row in answers)),
+        "output_tokens_mean": round(mean(row["output_tokens"] for row in answers)),
+        # Answering time only; each Colab session also spends a few minutes setting up.
+        "units_per_1000_answers": round(mean(answer_s) * 1000 / 3600 * UNITS_PER_HOUR, 2),
+    }
+
+
+def save(row: dict[str, object], path: Path = RESULTS) -> None:
+    """Add the technique's row, or replace it if it is already there."""
+    rows: list[dict] = []
+    if path.exists():
+        with path.open(newline="") as file:
+            rows = [old for old in csv.DictReader(file) if old["technique"] != row["technique"]]
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("w", newline="") as file:
+        writer = csv.DictWriter(file, fieldnames=list(row), lineterminator="\n")
+        writer.writeheader()
+        writer.writerows([*rows, row])
+
+
+def main(technique: str) -> None:
+    run = RUNS / technique
+    row = summarize(
+        technique,
+        load_questions(),
+        load_retrievals(technique),
+        read_jsonl(run / "answers.jsonl"),
+        read_jsonl(run / "grades.jsonl"),
+    )
+    save(row)
+    print("\n".join(f"{name}: {value}" for name, value in row.items()))
+
+
+if __name__ == "__main__":
+    main(sys.argv[1])

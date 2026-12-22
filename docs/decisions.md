@@ -218,3 +218,12 @@ write-up at the end.
 
 - **Why:** the old names did not say what was answered or re-ranked. The technique is chosen inside
   the notebook, so it stays out of the name.
+
+## 2026-12-22: Files move to and from Drive with rclone
+
+`rclone` copies prompts to Drive and answers back, signed in through my own Google Cloud project,
+which has no billing account.
+
+- **Why:** moving files by hand was slow and led to a misnamed folder and a mixed-up download.
+- **Rejected:** the Claude Drive connector, because uploads above about 10 KB are reported to fail,
+  and rclone's shared sign-in, which had reached Google's limit for new users.

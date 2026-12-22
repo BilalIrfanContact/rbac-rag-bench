@@ -24,8 +24,8 @@ techniques apart. It chunks into 2,321,372 pieces of up to 1,500 characters (0.5
 a Colab GPU with [notebooks/embed_corpus.ipynb](../notebooks/embed_corpus.ipynb).
 
 Embedded on 2026-12-21: all 52 parts, saved to `rbac-rag-bench/vectors` in Google Drive. The
-Colab balance went from 200 to 197.05 compute units, timing runs included. Not yet downloaded or
-checked on the laptop.
+Colab balance went from 200 to 197.05 compute units, timing runs included. Since
+downloaded to `data/vectors` on the laptop and checked: all 2,321,372 chunks are there.
 
 ## Things to watch
 

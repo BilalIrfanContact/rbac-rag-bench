@@ -20,7 +20,7 @@ from ragbench.llm import Completion, LLMClient, NoProviderAvailable, load_provid
 from ragbench.runs import RUNS, read_jsonl, write_jsonl
 
 ROOT = Path(__file__).resolve().parent.parent
-SECONDS_BETWEEN_REQUESTS = 4.5  # the free tier allows 15 a minute
+SECONDS_BETWEEN_REQUESTS = 4.5  # from one start to the next; the free tier allows 15 a minute
 
 RETRY_AFTER_SECONDS = (10, 30, 90, 300)
 
@@ -98,7 +98,7 @@ def main(technique: str) -> int:
                 }
             )
         if not reply.cached:
-            time.sleep(SECONDS_BETWEEN_REQUESTS)
+            time.sleep(max(0.0, SECONDS_BETWEEN_REQUESTS - reply.latency_s))
 
     write_jsonl(RUNS / technique / "grades.jsonl", grades)
     print(f"{len(grades)} of {len(answers)} answers graded")

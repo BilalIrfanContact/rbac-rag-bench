@@ -7,7 +7,7 @@ from openai import APIConnectionError
 
 from ragbench import grade
 from ragbench.corpus import Question
-from ragbench.grade import ask_judge, parse_grade
+from ragbench.grade import ask_judge, grade_answer, is_rule, parse_quotes
 from ragbench.results import save, summarize
 from ragbench.runs import Passage, Retrieval
 
@@ -22,17 +22,32 @@ GRADES = [
 ]
 
 
-def test_grade_is_read_from_a_fenced_reply_and_checked():
-    assert parse_grade('```json\n{"correct": true, "facts": [false]}\n```', 1) == (True, [False])
+def test_a_fact_counts_only_with_a_real_quote_and_a_rule_only_without_one():
+    facts = ["TTL is 5 s", "It is new", "The answer must not guess"]
+    question = Question("1", "basic", "?", [], "", facts)
+    answer = "The **TTL** is 5 s.\n- It may be slow."
+    assert grade_answer(question, answer, ["The TTL is 5 s.", "It is new.", None]) == [
+        True,
+        False,  # the judge made this quote up
+        True,
+    ]
+    joined = ["TTL ... 5 s", "TTL ... new", None]
+    assert grade_answer(question, answer, joined) == [True, False, True]
+    assert grade_answer(question, answer, [None, None, "It may be slow."]) == [False, False, False]
+
+
+def test_a_reply_must_have_one_line_per_item():
+    assert parse_quotes("1: a: b\n2: NOT FOUND\n", 2) == ["a: b", None]
+    assert parse_quotes("NOT FOUND", 1) == [None]
     with pytest.raises(ValueError):
-        parse_grade('{"correct": true, "facts": []}', 1)
+        parse_quotes("1: a", 2)
 
 
 def test_the_judge_is_asked_again_after_a_server_hiccup(monkeypatch: pytest.MonkeyPatch):
     class FlakyClient:
         calls = 0
 
-        def chat(self, messages):
+        def chat(self, messages, max_tokens):
             self.calls += 1
             if self.calls == 1:
                 raise APIConnectionError(request=httpx2.Request("POST", "http://judge"))
@@ -54,3 +69,9 @@ def test_results_keep_one_row_per_technique(tmp_path: Path):
 def test_a_half_graded_run_is_refused():
     with pytest.raises(ValueError, match="1 of 2 questions are graded"):
         summarize("baseline", QUESTIONS, RETRIEVALS, ANSWERS, GRADES[:1])
+
+
+def test_rules_about_the_answer_are_told_apart_from_facts():
+    assert is_rule("Do not claim the root cause was DNS.")
+    assert not is_rule("Do not send new telemetry headers by default.")
+    assert not is_rule("If a customer requests credits, Support should not approve them.")

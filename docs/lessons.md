@@ -37,12 +37,38 @@ made up.
   techniques do, so it has to be tested like one.
 - **Evidence:** [results/grader-trials/](../results/grader-trials/)
 
+### The second wording fixed the tables, but the judge became erratic
+
+A quote can now be any part of the answer, such as a table row, and other wording counts if the
+specifics match. Same 30 questions, same judge (`gemini-3.5-flash-lite`):
+
+| | Correct: old, first, second | Facts of 206: old, first, second |
+|---|---:|---:|
+| Baseline | 6, 3, 3 | 64, 29, 39 |
+| Hybrid | 14, 4, 9 | 100, 44, 70 |
+
+Hybrid's #17 went from 0 to 7 of 7, and #3 and #24 stay wrong, as they should. But reading the
+quotes against the answers showed mistakes in both directions:
+
+- **It gives up on whole lists.** The baseline's #1 says the spinner is overlaid on the button and got
+  0 of 3. #7 names the change-request template, the change owner and the contacts, and got 0 of 45 in
+  both techniques. The table row "Current version, target version, installer version" counts in
+  hybrid's #16 but not in the baseline's.
+- **It passes wrong facts.** The baseline's #30 says 18 seconds where the fact says 10, and passed
+  with the quote "18 seconds". In hybrid's #6 the quote has nothing to do with the fact.
+- **It mixes up neighbours.** In hybrid's #21 the quote for fact 3 was filed under fact 4.
+
+The script can only check that a quote is in the answer, not that it proves the fact.
+
+- **Lesson:** a real quote is not yet a right one, so the totals alone do not show whether a grader
+  works. Someone has to read the quotes.
+- **Evidence:** `quotes-v2.jsonl` in [results/grader-trials/](../results/grader-trials/)
+
 ### Some facts cannot be quoted
 
 50 of the 500 questions have rules such as "the answer must not claim X", 211 in total. No sentence
 proves that an answer keeps such a rule. If every fact needed a quote, those questions could never
-be correct. The trial looks for a sentence that breaks the rule instead. Whether to keep that is
-still open.
+be correct. So a rule passes unless the judge quotes a part of the answer that breaks it.
 
 ## Search
 

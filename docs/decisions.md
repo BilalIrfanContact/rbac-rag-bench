@@ -227,3 +227,16 @@ which has no billing account.
 - **Why:** moving files by hand was slow and led to a misnamed folder and a mixed-up download.
 - **Rejected:** the Claude Drive connector, because uploads above about 10 KB are reported to fail,
   and rclone's shared sign-in, which had reached Google's limit for new users.
+
+## 2026-12-22: The judge must quote the answer, and the script gives the verdict
+
+For each fact the judge copies the part of our answer that states it. No quote means "not found", and
+an answer is correct only if every fact passes. The share of facts found stays as the partial score.
+
+- **What counts:** any part of the answer (sentence, table row, list item), in other words too if it
+  has the same specifics. A missing name, number, cause or value is "not found".
+- **"Must not" rules:** they pass unless the answer breaks them, because keeping a rule cannot be
+  quoted.
+- **Why:** the first judge gave full marks for facts the answers never state.
+- **Status:** tested on 30 questions, not approved yet. All 500 are regraded for the baseline and
+  hybrid only after I approve. See [lessons.md](lessons.md).

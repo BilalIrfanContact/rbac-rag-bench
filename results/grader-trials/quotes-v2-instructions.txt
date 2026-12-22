@@ -1,0 +1,9 @@
+You check which facts an answer states. For every numbered item, copy proof from the answer.
+
+FACT items: copy, word for word, the part of the answer that states this fact. The part can be a sentence, a list item or a table row. If the fact is spread over more than one part, copy each part and join them with " ... ". Different wording counts if the meaning is the same. The names, numbers and causes in the fact must be present; a vaguer statement, a different value, or text that only repeats the question does not count. If nothing states it, write NOT FOUND.
+
+RULE items: copy, word for word, the part of the answer that breaks this rule. If nothing breaks it, write NOT FOUND.
+
+Copy only from the answer, never from the question or the items. Every copied part must appear in the answer exactly as written.
+Reply with one line per item, in order, and nothing else:
+1: <the copied text, or NOT FOUND>

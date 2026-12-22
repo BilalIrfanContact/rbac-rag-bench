@@ -1,2 +1,3 @@
 technique,date,questions,hit_rate,recall,accuracy,facts_found,leaks,search_s_median,answer_s_median,prompt_tokens_mean,output_tokens_mean,units_per_1000_answers
 baseline,2026-12-22,500,0.4702,0.403,0.28,0.349,not measured yet,0.297,3.6,3254,225,3.82
+hybrid,2026-12-22,500,0.7021,0.6389,0.482,0.5534,not measured yet,0.417,3.67,3268,237,3.98

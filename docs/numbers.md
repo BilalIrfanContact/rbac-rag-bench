@@ -103,6 +103,10 @@ Re-ranking gained 53 and lost 10 against the baseline. On top of hybrid it gaine
 | Technique | Correct | Key facts found | Typical answer | Units for 500 answers |
 |---|---:|---:|---:|---:|
 | Baseline | 28.0% (140) | 34.9% (847 of 2,427) | 3.6 s | about 2.2 |
+| Hybrid | 48.2% (241) | 55.3% (1,343 of 2,427) | 3.7 s | about 2.2 |
 
 Gemini's free tier allows 500 gradings a day, 15 a minute. I checked 30 of the baseline's grades by
 hand and agreed with 27.
+
+Hybrid's last 13 grades were made with a second Gemini key after the first reached its daily limit.
+The model and instructions were the same.

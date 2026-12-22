@@ -157,3 +157,8 @@ nothing is regraded. The findings are in [baseline.md](baseline.md).
 - **Facts found:** reported as 34.9%, the share of all key facts across the 500 questions. The row
   first said 34.5%, which averaged each question's own share.
 - **Next:** hybrid search does not start until I say so.
+
+## 2026-12-22: The repo goes on GitHub, private for now
+
+Pushed to <https://github.com/BilalIrfanContact/rbac-rag-bench> as a private repo. Until now the
+commits existed only on my laptop.

@@ -9,11 +9,13 @@ import time
 from collections import defaultdict
 from collections.abc import Sequence
 
+import pyarrow as pa
+
 from ragbench.baseline import DATA, top_chunks
-from ragbench.corpus import load_questions
+from ragbench.corpus import Question, load_questions
 from ragbench.embed import query_vectors
 from ragbench.keyword import KeywordIndex, chunk_texts
-from ragbench.passages import TOP_K, save_search
+from ragbench.passages import TOP_K, Found, save_search
 from ragbench.vectors import load_vectors
 
 # Both are common defaults, fixed before seeing any result. Tuning them on the 500 questions
@@ -35,8 +37,8 @@ def fuse(rankings: Sequence[Sequence[int]], k: int) -> list[int]:
     return sorted(points, key=lambda chunk: -points[chunk])[:k]  # ties: earlier ranking first
 
 
-def main() -> None:
-    questions = load_questions()
+def search(questions: list[Question], k: int) -> tuple[Found, pa.Table]:
+    """The k best chunks per question, and the table their row numbers point into."""
     queries = query_vectors([q.text for q in questions], DATA / "question_vectors.npz")
     vectors = load_vectors(DATA / "vectors")
     folder = DATA / "keyword-index"
@@ -52,9 +54,14 @@ def main() -> None:
         began = time.perf_counter()
         by_meaning = top_chunks(vectors.matrix, query, CANDIDATES).tolist()
         by_words = keywords.top_chunks(question.text, CANDIDATES)
-        best = fuse([by_meaning, by_words], TOP_K)
+        best = fuse([by_meaning, by_words], k)
         found.append((embed_s + time.perf_counter() - began, best))
-    save_search("hybrid", questions, found, vectors.chunks)
+    return found, vectors.chunks
+
+
+def main() -> None:
+    questions = load_questions()
+    save_search("hybrid", questions, *search(questions, TOP_K))
 
 
 if __name__ == "__main__":

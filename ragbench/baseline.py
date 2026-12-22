@@ -7,10 +7,11 @@ import time
 from pathlib import Path
 
 import numpy as np
+import pyarrow as pa
 
-from ragbench.corpus import load_questions
+from ragbench.corpus import Question, load_questions
 from ragbench.embed import query_vectors
-from ragbench.passages import TOP_K, save_search
+from ragbench.passages import TOP_K, Found, save_search
 from ragbench.vectors import load_vectors
 
 DATA = Path(__file__).resolve().parent.parent / "data"
@@ -23,17 +24,22 @@ def top_chunks(matrix: np.ndarray, query: np.ndarray, k: int) -> np.ndarray:
     return best[np.argsort(scores[best])[::-1]]
 
 
-def main() -> None:
-    questions = load_questions()
+def search(questions: list[Question], k: int) -> tuple[Found, pa.Table]:
+    """The k best chunks per question, and the table their row numbers point into."""
     queries = query_vectors([q.text for q in questions], DATA / "question_vectors.npz")
     vectors = load_vectors(DATA / "vectors")
 
     found = []
     for query, embed_s in queries:
         began = time.perf_counter()
-        best = top_chunks(vectors.matrix, query, TOP_K)
+        best = top_chunks(vectors.matrix, query, k)
         found.append((embed_s + time.perf_counter() - began, best.tolist()))
-    save_search("baseline", questions, found, vectors.chunks)
+    return found, vectors.chunks
+
+
+def main() -> None:
+    questions = load_questions()
+    save_search("baseline", questions, *search(questions, TOP_K))
 
 
 if __name__ == "__main__":

@@ -189,3 +189,25 @@ if needed.
   the flow and the resources, which I now have.
 - **Still true:** I need to understand a technique before any work on it starts. Each one is tested
   alone against the baseline first.
+
+## 2026-12-22: Hybrid + re-ranking is tested now, alongside re-ranking alone
+
+"Re-ranking" shortlists 50 passages with the baseline's search, and "hybrid + re-ranking" with
+hybrid's. The model still gets the best 10. The baseline's shortlist goes first.
+
+- **Changes:** combinations were to wait until every technique had been tested alone. Re-ranking
+  only needs hybrid's search, which is done, so there is no reason to wait for this one.
+
+## 2026-12-22: Re-rank with the bigger model, on Colab
+
+`BAAI/bge-reranker-base` re-ranks every question on a Colab L4.
+
+- **Why:** I want the better model. On the laptop it took about 39 seconds a question, about 5 hours
+  for all 500, against 3.7 seconds for the small one, `ms-marco-MiniLM-L6-v2`.
+- **Replaces:** the first day's plan to run the re-ranker on the laptop.
+- **Speed:** 20 questions are re-ranked on the laptop too, because every other search was timed there.
+
+## 2026-12-22: One document holds every model and number
+
+[numbers.md](numbers.md) lists all models, tools and timings, including the ones not chosen, for the
+write-up at the end.

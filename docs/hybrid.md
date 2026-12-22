@@ -3,6 +3,10 @@
 Finished 2026-12-22. Only the search changed; everything after it is the same as the
 [baseline](baseline.md).
 
+> **Being regraded (2026-12-23).** The accuracy and key-fact numbers here come from the first judge,
+> which was too lenient. They will be replaced with the [frozen judge](judge.md)'s. The hit rate,
+> speed and cost do not depend on the judge.
+
 ## What we did
 
 Vector search finds passages that mean something similar. Keyword search (BM25) finds passages that

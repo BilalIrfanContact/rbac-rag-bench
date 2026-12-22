@@ -2,6 +2,10 @@
 
 Finished 2026-12-22. Every later technique is compared with this one.
 
+> **Being regraded (2026-12-23).** The accuracy and key-fact numbers here come from the first judge,
+> which was too lenient. They will be replaced with the [frozen judge](judge.md)'s. The hit rate,
+> speed and cost do not depend on the judge.
+
 ## What we did
 
 The laptop turned each of the 500 questions into a vector and took the 10 most similar chunks out

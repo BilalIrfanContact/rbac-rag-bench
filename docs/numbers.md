@@ -100,6 +100,10 @@ Re-ranking gained 53 and lost 10 against the baseline. On top of hybrid it gaine
 
 ## Answering and grading
 
+> **Being regraded (2026-12-23).** The accuracy and key-fact numbers in this table come from the first judge,
+> which was too lenient. They will be replaced with the [frozen judge](judge.md)'s. The hit rate,
+> speed and cost do not depend on the judge.
+
 | Technique | Correct | Key facts found | Typical answer | Units for 500 answers |
 |---|---:|---:|---:|---:|
 | Baseline | 28.0% (140) | 34.9% (847 of 2,427) | 3.6 s | about 2.2 |

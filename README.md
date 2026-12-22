@@ -34,4 +34,5 @@ uv run --env-file .env python -m ragbench.smoke   # spends a few real requests
 `providers.toml` sets the fallback order and models. Dataset notes are in
 [docs/dataset.md](docs/dataset.md), decisions are logged in [docs/decisions.md](docs/decisions.md),
 every model and timing is in [docs/numbers.md](docs/numbers.md), and what went wrong is in
-[docs/lessons.md](docs/lessons.md).
+[docs/lessons.md](docs/lessons.md). How answers are graded, and how far to trust it, is in
+[docs/judge.md](docs/judge.md).

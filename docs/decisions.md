@@ -238,5 +238,18 @@ an answer is correct only if every fact passes. The share of facts found stays a
 - **"Must not" rules:** they pass unless the answer breaks them, because keeping a rule cannot be
   quoted.
 - **Why:** the first judge gave full marks for facts the answers never state.
-- **Status:** tested on 30 questions, not approved yet. All 500 are regraded for the baseline and
-  hybrid only after I approve. See [lessons.md](lessons.md).
+- **Status:** approved and frozen the next day, see below.
+
+## 2026-12-23: The judge is frozen
+
+No more tuning. Every technique is graded with exactly this version, the baseline and hybrid are
+regraded with it, and any later change means regrading everything.
+
+- **Why:** no judge is perfect. Chasing one would mean tuning it again for every technique and using
+  up the Gemini limit each time. What makes it proper is that it is measured and consistent.
+- **Measured:** I hand-check 30 fresh questions, not the ones it was tuned on, and the agreement is
+  published in [judge.md](judge.md) with its known weaknesses.
+- **Reading the results:** small gaps between techniques are noise. The script-checked hit rate is
+  read beside the judge's numbers.
+- **Rejected:** a third wording, where the judge writes a short note on each fact first, and a
+  stronger judge model.

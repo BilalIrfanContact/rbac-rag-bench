@@ -202,7 +202,7 @@ hybrid's. The model still gets the best 10. The baseline's shortlist goes first.
 
 `BAAI/bge-reranker-base` re-ranks every question on a Colab L4.
 
-- **Why:** I want the better model. On the laptop it took about 39 seconds a question, about 5 hours
+- **Why:** I want the better model. On the laptop it took about 34 seconds a question, about 5 hours
   for all 500, against 3.7 seconds for the small one, `ms-marco-MiniLM-L6-v2`.
 - **Replaces:** the first day's plan to run the re-ranker on the laptop.
 - **Speed:** 20 questions are re-ranked on the laptop too, because every other search was timed there.

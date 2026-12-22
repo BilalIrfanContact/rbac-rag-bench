@@ -57,9 +57,10 @@ Time to re-rank 50 passages for one question on the laptop.
 | Model | Median | Range | Questions timed | All 500, projected |
 |---|---:|---:|---:|---:|
 | `cross-encoder/ms-marco-MiniLM-L6-v2` | 3.7 s | 3.0 to 4.2 s | 5 | about 0.5 h |
-| `BAAI/bge-reranker-base` | 38.8 s | 34.6 to 42.9 s | 2 | about 5.4 h |
+| `BAAI/bge-reranker-base` | 34.4 s | 24.0 to 53.1 s | 20 | about 5.0 h |
 
-The second model was timed while the laptop was also running searches, so its figure may be high.
+The laptop was doing other light work during part of the second model's timing, so its figure may be
+a little high.
 I wanted the bigger model and it is too slow on the laptop, so re-ranking runs on Colab. The two
 models' ranking quality was not compared.
 

@@ -139,3 +139,11 @@ Decided after the 50-question test (4.74 s an answer, about 0.4 units) by approv
 All 500 baseline answers are done, 5.04 s each on average. The second session picked up at answer
 51 and used about 1.8 units, so the 500 answers took about 2.2 units including two setups.
 Versions: Ollama 0.40.25, `gpt-oss:20b` digest `f38aa0c53da5`, low reasoning effort.
+
+## 2026-12-22: Each technique's evidence is committed next to its results row
+
+For the baseline I committed the answers, the grades and the ids of the documents retrieved for
+each question to `results/baseline/`. The retrieved passages' text, the prompts and the vectors stay
+out, since they are big and can be rebuilt. The leaks column reads "not measured yet" until
+documents have access levels. Before the note is written I hand-check 30 random graded answers
+against the judge.

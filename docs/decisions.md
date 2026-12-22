@@ -147,3 +147,13 @@ each question to `results/baseline/`. The retrieved passages' text, the prompts 
 out, since they are big and can be rebuilt. The leaks column reads "not measured yet" until
 documents have access levels. Before the note is written I hand-check 30 random graded answers
 against the judge.
+
+## 2026-12-22: The judge stays as it is, and the baseline is done
+
+I hand-checked 30 random graded answers and agreed with the judge on 27. Two disagreements were
+the judge being lenient and one was it being strict. The grading instructions stay unchanged, so
+nothing is regraded. The findings are in [baseline.md](baseline.md).
+
+- **Facts found:** reported as 34.9%, the share of all key facts across the 500 questions. The row
+  first said 34.5%, which averaged each question's own share.
+- **Next:** hybrid search does not start until I say so.

@@ -41,7 +41,10 @@ def summarize(
         "hit_rate": round(hit_rate, 4),
         "recall": round(recall, 4),
         "accuracy": round(mean(g["correct"] for g in grades), 4),
-        "completeness": round(mean(g["facts_found"] / g["facts"] for g in grades if g["facts"]), 4),
+        # Share of all key facts, so a question with many facts counts for more.
+        "facts_found": round(
+            sum(g["facts_found"] for g in grades) / sum(g["facts"] for g in grades), 4
+        ),
         "leaks": "not measured yet",  # documents have no access levels yet
         "search_s_median": round(median(r.search_s for r in retrievals), 3),
         "answer_s_median": round(median(answer_s), 2),

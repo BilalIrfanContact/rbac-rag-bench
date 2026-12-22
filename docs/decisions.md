@@ -162,3 +162,15 @@ nothing is regraded. The findings are in [baseline.md](baseline.md).
 
 Pushed to <https://github.com/BilalIrfanContact/rbac-rag-bench> as a private repo. Until now the
 commits existed only on my laptop.
+
+## 2026-12-22: Hybrid search joins its two lists with reciprocal rank fusion
+
+Hybrid is the baseline's vector search plus BM25 keyword search. Everything except the search stays
+identical to the baseline: 10 passages, the same prompt and the same grader.
+
+- **Settings:** each search puts forward 100 chunks and the fusion constant is 60. Both are common
+  defaults, set before seeing any result and not tuned on the 500 questions.
+- **Keyword search tool:** `tantivy`. On 13% of the chunks, `bm25s` needed 4.2 GB of memory against
+  2.1 GB, and SQLite took 0.5 to 1 second a question against 0.011.
+- **Hit rate:** 70.2%, against the baseline's 47.0%.
+- **Next:** I decide whether to spend Colab units on answering with it.

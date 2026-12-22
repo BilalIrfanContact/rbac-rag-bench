@@ -174,3 +174,8 @@ identical to the baseline: 10 passages, the same prompt and the same grader.
   2.1 GB, and SQLite took 0.5 to 1 second a question against 0.011.
 - **Hit rate:** 70.2%, against the baseline's 47.0%.
 - **Next:** I decide whether to spend Colab units on answering with it.
+
+## 2026-12-22: Answer the 500 questions with hybrid's passages
+
+Approved after seeing hybrid's hit rate. It runs on a Colab L4 with the same notebook as the
+baseline and should cost about 2 units.

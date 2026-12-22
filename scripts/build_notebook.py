@@ -218,11 +218,11 @@ def build() -> dict[str, str]:
             INTRO,
             [SETUP, *map(_module, ("dataset", "chunk", "vectors")), LOAD, TIMING, FULL],
         ),
-        "answer": (
+        "generate_answers": (
             ANSWER_INTRO,
             [ANSWER_SETUP, SERVER, _module("generate"), ANSWER, RELEASE],
         ),
-        "rerank": (RERANK_INTRO, [RERANK_SETUP, _module("score"), RERANK, RELEASE]),
+        "rerank_passages": (RERANK_INTRO, [RERANK_SETUP, _module("score"), RERANK, RELEASE]),
     }
     notebooks = {}
     for name, (intro, code) in cells.items():

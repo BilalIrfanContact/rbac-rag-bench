@@ -211,3 +211,10 @@ hybrid's. The model still gets the best 10. The baseline's shortlist goes first.
 
 [numbers.md](numbers.md) lists all models, tools and timings, including the ones not chosen, for the
 write-up at the end.
+
+## 2026-12-22: Notebooks are named after the job they do
+
+`answer.ipynb` is now `generate_answers.ipynb` and `rerank.ipynb` is `rerank_passages.ipynb`.
+
+- **Why:** the old names did not say what was answered or re-ranked. The technique is chosen inside
+  the notebook, so it stays out of the name.

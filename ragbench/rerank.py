@@ -1,7 +1,7 @@
 """Re-ranking: search for a longer shortlist, then keep the passages a second model likes best.
 
     uv run python -m ragbench.rerank shortlist rerank
-    # score data/runs/rerank/shortlist.jsonl with notebooks/rerank.ipynb on Colab
+    # score data/runs/rerank/shortlist.jsonl with notebooks/rerank_passages.ipynb on Colab
     uv run python -m ragbench.rerank time      # once: what re-ranking costs on the laptop
     uv run python -m ragbench.rerank finish rerank
 

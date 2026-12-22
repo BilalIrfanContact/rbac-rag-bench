@@ -108,6 +108,8 @@ Re-ranking gained 53 and lost 10 against the baseline. On top of hybrid it gaine
 |---|---:|---:|---:|---:|
 | Baseline | 28.0% (140) | 34.9% (847 of 2,427) | 3.6 s | about 2.2 |
 | Hybrid | 48.2% (241) | 55.3% (1,343 of 2,427) | 3.7 s | about 2.2 |
+| Re-ranking | not graded yet | not graded yet | 3.7 s | 1.9, plus setup |
+| Hybrid + re-ranking | not graded yet | not graded yet | 3.8 s | 2.0, plus setup |
 
 Gemini's free tier allows 500 gradings a day, 15 a minute. I checked 30 of the baseline's grades by
 hand and agreed with 27.

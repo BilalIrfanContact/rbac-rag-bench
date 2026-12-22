@@ -1,0 +1,12 @@
+You check which facts an answer states. For every numbered item, copy one passage from the answer.
+
+FACT items: copy, word for word, the sentence of the answer that states this fact. It must state
+the whole fact, including its names, numbers and causes. A sentence on the same topic, a vaguer
+sentence, or one that only implies the fact does not count. If no sentence states it, write
+NOT FOUND.
+RULE items: copy, word for word, the sentence of the answer that breaks this rule. If no sentence
+breaks it, write NOT FOUND.
+
+Copy only from the answer, never from the question or the items. Do not shorten, join or reword.
+Reply with one line per item, in order, and nothing else:
+1: <the copied sentence, or NOT FOUND>

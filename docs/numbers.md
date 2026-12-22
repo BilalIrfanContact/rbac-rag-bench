@@ -73,21 +73,30 @@ average share of each question's right documents that were found. Times are on t
 |---|---:|---:|---:|
 | Baseline | 47.0% (221) | 40.3% | 0.30 s |
 | Hybrid | 70.2% (330) | 63.9% | 0.42 s |
+| Re-ranking | 56.2% (264) | 50.6% | 34.7 s |
+| Hybrid + re-ranking | **76.4% (359)** | 70.5% | 34.8 s |
+
+A re-ranked search is the search itself plus 34.4 s, the laptop's median to re-rank 50 passages. On
+the Colab L4, re-ranking took about 0.6 s a question.
+
+Re-ranking can only pick from its 50 passages. They held a right document for 59.4% (279) of the
+questions with the baseline's search and 82.3% (387) with hybrid's, so those are its upper limits.
 
 Hit rate by type of question:
 
-| Type | Questions | Baseline | Hybrid |
-|---|---:|---:|---:|
-| Basic | 175 | 77 | 135 |
-| Semantic | 125 | 16 | 39 |
-| Intra-document reasoning | 40 | 25 | 36 |
-| Project related | 40 | 35 | 37 |
-| Constrained | 30 | 28 | 30 |
-| Conflicting info | 20 | 13 | 18 |
-| Completeness | 20 | 11 | 16 |
-| Miscellaneous | 20 | 16 | 19 |
+| Type | Questions | Baseline | Hybrid | Re-ranking | Hybrid + re-ranking |
+|---|---:|---:|---:|---:|---:|
+| Basic | 175 | 77 | 135 | 99 | 146 |
+| Semantic | 125 | 16 | 39 | 25 | 51 |
+| Intra-document reasoning | 40 | 25 | 36 | 31 | 38 |
+| Project related | 40 | 35 | 37 | 34 | 40 |
+| Constrained | 30 | 28 | 30 | 30 | 30 |
+| Conflicting info | 20 | 13 | 18 | 14 | 18 |
+| Completeness | 20 | 11 | 16 | 13 | 16 |
+| Miscellaneous | 20 | 16 | 19 | 18 | 20 |
 
 Hybrid found a right document for 115 questions the baseline missed, and missed 6 the baseline had.
+Re-ranking gained 53 and lost 10 against the baseline. On top of hybrid it gained 41 and lost 12.
 
 ## Answering and grading
 

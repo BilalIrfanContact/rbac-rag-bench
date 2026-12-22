@@ -25,7 +25,7 @@ uv run python -m ragbench.dataset        # download the dataset, 1.4 GB
 uv run python -m ragbench.baseline       # search; needs the vectors in data/vectors
 # then answer data/runs/baseline/prompts.jsonl with notebooks/answer.ipynb on Colab
 uv run --env-file .env python -m ragbench.grade baseline
-uv run python -m ragbench.results baseline   # adds the row to results/results.csv
+uv run python -m ragbench.results baseline   # adds the row to results/results.csv, evidence to results/baseline/
 uv run --env-file .env python -m ragbench.smoke   # spends a few real requests
 ```
 

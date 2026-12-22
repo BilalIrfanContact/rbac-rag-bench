@@ -1,6 +1,9 @@
 """Put a finished run's numbers into results/results.csv, one row per technique.
 
     uv run python -m ragbench.results baseline
+
+Also copies the evidence behind the row to results/<technique>/: the answers, the grades and
+the ids of the documents retrieved for each question (not their text, which is large).
 """
 
 import csv
@@ -11,9 +14,10 @@ from statistics import mean, median
 
 from ragbench.corpus import Question, load_questions
 from ragbench.metrics import retrieval_scores
-from ragbench.runs import RUNS, Retrieval, load_retrievals, read_jsonl
+from ragbench.runs import RUNS, Retrieval, load_retrievals, read_jsonl, write_jsonl
 
-RESULTS = Path(__file__).resolve().parent.parent / "results" / "results.csv"
+RESULTS_DIR = Path(__file__).resolve().parent.parent / "results"
+RESULTS = RESULTS_DIR / "results.csv"
 UNITS_PER_HOUR = 2.73  # Colab L4 with high RAM, as shown in its resources panel
 
 
@@ -38,7 +42,7 @@ def summarize(
         "recall": round(recall, 4),
         "accuracy": round(mean(g["correct"] for g in grades), 4),
         "completeness": round(mean(g["facts_found"] / g["facts"] for g in grades if g["facts"]), 4),
-        "leaks": "not measured",  # documents have no access levels yet
+        "leaks": "not measured yet",  # documents have no access levels yet
         "search_s_median": round(median(r.search_s for r in retrievals), 3),
         "answer_s_median": round(median(answer_s), 2),
         "prompt_tokens_mean": round(mean(row["prompt_tokens"] for row in answers)),
@@ -61,16 +65,32 @@ def save(row: dict[str, object], path: Path = RESULTS) -> None:
         writer.writerows([*rows, row])
 
 
+def publish_evidence(technique: str, retrievals: list[Retrieval]) -> None:
+    """Copy what the row rests on into results/<technique>/, small enough to commit."""
+    run, out = RUNS / technique, RESULTS_DIR / technique
+    for name in ("answers.jsonl", "grades.jsonl"):
+        write_jsonl(out / name, read_jsonl(run / name))
+    write_jsonl(
+        out / "retrieved.jsonl",
+        (
+            {"question_id": r.question_id, "doc_ids": [p.doc_id for p in r.passages]}
+            for r in retrievals
+        ),
+    )
+
+
 def main(technique: str) -> None:
     run = RUNS / technique
+    retrievals = load_retrievals(technique)
     row = summarize(
         technique,
         load_questions(),
-        load_retrievals(technique),
+        retrievals,
         read_jsonl(run / "answers.jsonl"),
         read_jsonl(run / "grades.jsonl"),
     )
     save(row)
+    publish_evidence(technique, retrievals)
     print("\n".join(f"{name}: {value}" for name, value in row.items()))
 
 

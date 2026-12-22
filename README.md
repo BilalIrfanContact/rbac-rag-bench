@@ -24,6 +24,7 @@ uv run pytest
 uv run python -m ragbench.dataset        # download the dataset, 1.4 GB
 uv run python -m ragbench.baseline       # search; needs the vectors in data/vectors
 uv run python -m ragbench.hybrid         # the same, plus keyword search
+uv run python -m ragbench.rerank         # prints the steps for re-ranking
 # then answer data/runs/baseline/prompts.jsonl with notebooks/answer.ipynb on Colab
 uv run --env-file .env python -m ragbench.grade baseline
 uv run python -m ragbench.results baseline   # adds the row to results/results.csv, evidence to results/baseline/
@@ -31,4 +32,5 @@ uv run --env-file .env python -m ragbench.smoke   # spends a few real requests
 ```
 
 `providers.toml` sets the fallback order and models. Dataset notes are in
-[docs/dataset.md](docs/dataset.md), and decisions are logged in [docs/decisions.md](docs/decisions.md).
+[docs/dataset.md](docs/dataset.md), decisions are logged in [docs/decisions.md](docs/decisions.md),
+and every model and timing is in [docs/numbers.md](docs/numbers.md).

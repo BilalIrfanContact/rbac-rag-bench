@@ -179,3 +179,13 @@ identical to the baseline: 10 passages, the same prompt and the same grader.
 
 Approved after seeing hybrid's hit rate. It runs on a Colab L4 with the same notebook as the
 baseline and should cost about 2 units.
+
+## 2026-12-22: Techniques may overlap, but each is explained before it starts
+
+While one technique is being answered or graded, the next one can start, in a second Colab notebook
+if needed.
+
+- **Replaces:** strictly one technique at a time. That rule was there while I was still working out
+  the flow and the resources, which I now have.
+- **Still true:** I need to understand a technique before any work on it starts. Each one is tested
+  alone against the baseline first.

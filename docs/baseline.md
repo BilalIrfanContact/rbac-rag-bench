@@ -2,9 +2,9 @@
 
 Finished 2026-12-22. Every later technique is compared with this one.
 
-> **Being regraded (2026-12-23).** The accuracy and key-fact numbers here come from the first judge,
-> which was too lenient. They will be replaced with the [frozen judge](judge.md)'s. The hit rate,
-> speed and cost do not depend on the judge.
+> Graded with the [frozen judge](judge.md) on 2026-12-23. The first judge was too lenient and had
+> given 28.0% correct and 34.9% of key facts. A gap of less than about 5 points in accuracy between
+> two techniques is noise. The hit rate, speed and cost do not depend on the judge.
 
 ## What we did
 
@@ -17,30 +17,30 @@ Flash-Lite then compared each answer with the dataset's reference answer and its
 | Measure | Result |
 |---|---|
 | Right document found (hit rate, 470 questions that name one) | 47.0% |
-| Answers correct | 28.0% (140 of 500) |
-| Key facts found | 34.9% (847 of 2,427) |
+| Answers correct | 16.0% (80 of 500) |
+| Key facts found | 25.4% (617 of 2,427) |
 | Leaks | not measured yet |
 | Speed, median | 0.3 s to search, 3.6 s to answer |
 | Cost | 3.8 Colab units per 1,000 answers, plus a few minutes of setup per session |
 
-Search is the biggest problem. When it found a right document, 49% of the answers were correct.
-When it missed, 3% were. It does worst when a question is worded differently from the document: on
+Search is the biggest problem. When it found a right document, 22% of the answers were correct
+(49 of 221). When it missed, 4% were (9 of 249). It does worst when a question is worded differently from the document: on
 those "semantic" questions it found a right document for only 16 of 125.
 
-Finding the document is not enough either, since half of those answers still failed.
+Finding the document is not enough either, since most of those answers still failed.
 
 Leaks are not measured because documents have no access levels yet. The retrieved document ids are
 saved, so leaks can be worked out later without searching again.
 
 ## Can we trust the judge?
 
-I hand-checked 30 random answers and agreed with the judge's verdict on 27. It was too lenient on
-two (#1 and #6) and too strict on one (#9). The mistakes go both ways and nearly cancel out, so the
-judge stays as it is. Thirty answers is a small sample, so this is a sanity check, not proof.
+I hand-checked 30 random answers against the first judge and agreed with its verdict on 27. Hybrid's
+check later showed that it was too lenient, so it was replaced (see [lessons.md](lessons.md)). The
+hand-check of the frozen judge, on 30 fresh answers, is still to come and goes in [judge.md](judge.md).
 
 ## Why answers failed in that sample
 
-The judge marked 24 of the 30 wrong:
+The first judge marked 24 of the 30 wrong:
 
 - **11 had the wrong documents.** Search never found a right one.
 - **13 had a right document, but the answer still failed.** It said "not found", gave different

@@ -16,8 +16,8 @@ with 11 of 13.
   those were marked wrong, so there was little room for leniency to show.
 - **What changes:** the judge must copy the sentence that states each fact, a script checks that the
   quote is really in the answer, and the script gives the verdict. Not final yet.
-- **Until then:** the published accuracy of the baseline (28.0%) and hybrid (48.2%) comes from the
-  lenient judge.
+- **Effect:** with the frozen judge the baseline fell from 28.0% to 16.0% correct. Hybrid's 48.2% is
+  still the lenient judge's until its regrade is done.
 
 ### The first fix was too strict
 
@@ -91,7 +91,7 @@ be correct. So a rule passes unless the judge quotes a part of the answer that b
 
 ### Finding the right document is not enough
 
-The baseline found a right document for 221 questions but answered only 108 of them correctly. In at
+The baseline found a right document for 221 questions but answered only 49 of them correctly. In at
 least 4 of the 30 hand-checked answers, the document was found but the chunk with the answer was not.
 
 ### Better search helped more than better sorting

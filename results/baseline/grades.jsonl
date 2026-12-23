@@ -1,500 +1,500 @@
-{"question_id": "qst_0420", "correct": false, "facts_found": 3, "facts": 7, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0460", "correct": true, "facts_found": 2, "facts": 3, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0131", "correct": false, "facts_found": 0, "facts": 4, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0432", "correct": false, "facts_found": 0, "facts": 1, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0371", "correct": false, "facts_found": 5, "facts": 10, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0027", "correct": false, "facts_found": 0, "facts": 1, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0202", "correct": false, "facts_found": 0, "facts": 1, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0057", "correct": true, "facts_found": 1, "facts": 1, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0367", "correct": false, "facts_found": 1, "facts": 17, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0109", "correct": true, "facts_found": 1, "facts": 1, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0232", "correct": true, "facts_found": 3, "facts": 3, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0327", "correct": false, "facts_found": 0, "facts": 2, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0119", "correct": true, "facts_found": 1, "facts": 2, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0154", "correct": true, "facts_found": 3, "facts": 3, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0494", "correct": true, "facts_found": 1, "facts": 1, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0312", "correct": false, "facts_found": 0, "facts": 2, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0334", "correct": false, "facts_found": 1, "facts": 4, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0025", "correct": false, "facts_found": 0, "facts": 2, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0368", "correct": false, "facts_found": 1, "facts": 10, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0018", "correct": true, "facts_found": 1, "facts": 1, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0151", "correct": true, "facts_found": 4, "facts": 4, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0296", "correct": false, "facts_found": 0, "facts": 5, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0248", "correct": false, "facts_found": 1, "facts": 2, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0045", "correct": false, "facts_found": 0, "facts": 2, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0275", "correct": false, "facts_found": 0, "facts": 12, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0286", "correct": false, "facts_found": 0, "facts": 1, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0482", "correct": true, "facts_found": 1, "facts": 1, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0421", "correct": false, "facts_found": 5, "facts": 6, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0165", "correct": false, "facts_found": 0, "facts": 3, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0101", "correct": false, "facts_found": 0, "facts": 1, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0200", "correct": false, "facts_found": 0, "facts": 2, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0197", "correct": false, "facts_found": 0, "facts": 6, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0406", "correct": true, "facts_found": 7, "facts": 7, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0063", "correct": false, "facts_found": 0, "facts": 1, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0453", "correct": false, "facts_found": 1, "facts": 2, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0437", "correct": false, "facts_found": 0, "facts": 2, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0416", "correct": false, "facts_found": 1, "facts": 6, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0059", "correct": true, "facts_found": 1, "facts": 1, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0394", "correct": false, "facts_found": 6, "facts": 16, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0065", "correct": false, "facts_found": 0, "facts": 2, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0493", "correct": true, "facts_found": 1, "facts": 1, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0099", "correct": false, "facts_found": 0, "facts": 3, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0189", "correct": false, "facts_found": 0, "facts": 5, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0434", "correct": false, "facts_found": 0, "facts": 3, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0308", "correct": false, "facts_found": 0, "facts": 4, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0128", "correct": false, "facts_found": 0, "facts": 3, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0405", "correct": false, "facts_found": 4, "facts": 6, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0211", "correct": false, "facts_found": 0, "facts": 2, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0278", "correct": false, "facts_found": 0, "facts": 4, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0257", "correct": false, "facts_found": 1, "facts": 4, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0117", "correct": false, "facts_found": 0, "facts": 11, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0028", "correct": true, "facts_found": 4, "facts": 5, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0344", "correct": false, "facts_found": 4, "facts": 10, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0085", "correct": true, "facts_found": 1, "facts": 4, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0135", "correct": false, "facts_found": 0, "facts": 6, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0178", "correct": false, "facts_found": 0, "facts": 2, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0110", "correct": false, "facts_found": 0, "facts": 2, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0418", "correct": false, "facts_found": 2, "facts": 10, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0068", "correct": true, "facts_found": 3, "facts": 3, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0318", "correct": true, "facts_found": 2, "facts": 2, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0491", "correct": true, "facts_found": 1, "facts": 1, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0130", "correct": true, "facts_found": 1, "facts": 3, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0069", "correct": false, "facts_found": 0, "facts": 1, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0271", "correct": false, "facts_found": 4, "facts": 10, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0002", "correct": false, "facts_found": 0, "facts": 2, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0391", "correct": false, "facts_found": 6, "facts": 10, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0439", "correct": false, "facts_found": 2, "facts": 5, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0029", "correct": true, "facts_found": 5, "facts": 5, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0452", "correct": false, "facts_found": 0, "facts": 1, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0140", "correct": false, "facts_found": 0, "facts": 2, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0356", "correct": false, "facts_found": 0, "facts": 4, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0161", "correct": true, "facts_found": 3, "facts": 3, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0169", "correct": false, "facts_found": 0, "facts": 2, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0414", "correct": false, "facts_found": 2, "facts": 5, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0265", "correct": true, "facts_found": 5, "facts": 5, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0355", "correct": false, "facts_found": 0, "facts": 7, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0340", "correct": true, "facts_found": 2, "facts": 2, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0292", "correct": false, "facts_found": 0, "facts": 3, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0138", "correct": false, "facts_found": 0, "facts": 1, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0175", "correct": true, "facts_found": 4, "facts": 4, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0307", "correct": false, "facts_found": 2, "facts": 3, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0106", "correct": false, "facts_found": 0, "facts": 1, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0333", "correct": false, "facts_found": 1, "facts": 2, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0016", "correct": false, "facts_found": 0, "facts": 1, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0226", "correct": false, "facts_found": 0, "facts": 3, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0360", "correct": false, "facts_found": 2, "facts": 7, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0470", "correct": false, "facts_found": 0, "facts": 3, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0280", "correct": false, "facts_found": 1, "facts": 2, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0392", "correct": true, "facts_found": 12, "facts": 12, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0188", "correct": false, "facts_found": 0, "facts": 2, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0430", "correct": false, "facts_found": 0, "facts": 7, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0252", "correct": false, "facts_found": 2, "facts": 4, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0290", "correct": false, "facts_found": 0, "facts": 2, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0378", "correct": true, "facts_found": 8, "facts": 13, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0497", "correct": true, "facts_found": 1, "facts": 1, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0263", "correct": false, "facts_found": 0, "facts": 2, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0193", "correct": false, "facts_found": 0, "facts": 1, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0104", "correct": false, "facts_found": 0, "facts": 1, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0143", "correct": false, "facts_found": 0, "facts": 4, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0023", "correct": false, "facts_found": 0, "facts": 5, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0384", "correct": false, "facts_found": 1, "facts": 12, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0445", "correct": false, "facts_found": 0, "facts": 40, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0168", "correct": true, "facts_found": 2, "facts": 2, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0185", "correct": false, "facts_found": 0, "facts": 4, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0293", "correct": false, "facts_found": 0, "facts": 4, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0015", "correct": false, "facts_found": 0, "facts": 4, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0137", "correct": false, "facts_found": 0, "facts": 2, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0204", "correct": false, "facts_found": 0, "facts": 6, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0332", "correct": true, "facts_found": 4, "facts": 4, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0166", "correct": false, "facts_found": 0, "facts": 1, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0238", "correct": true, "facts_found": 8, "facts": 12, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0322", "correct": true, "facts_found": 2, "facts": 2, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0132", "correct": false, "facts_found": 0, "facts": 2, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0370", "correct": false, "facts_found": 0, "facts": 24, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0289", "correct": false, "facts_found": 0, "facts": 5, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0376", "correct": false, "facts_found": 0, "facts": 13, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0158", "correct": false, "facts_found": 0, "facts": 1, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0147", "correct": false, "facts_found": 0, "facts": 2, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0451", "correct": true, "facts_found": 1, "facts": 1, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0236", "correct": false, "facts_found": 1, "facts": 6, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0126", "correct": true, "facts_found": 1, "facts": 1, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0207", "correct": false, "facts_found": 0, "facts": 2, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0498", "correct": true, "facts_found": 1, "facts": 1, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0438", "correct": true, "facts_found": 2, "facts": 3, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0266", "correct": false, "facts_found": 1, "facts": 4, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0044", "correct": true, "facts_found": 3, "facts": 3, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0206", "correct": false, "facts_found": 0, "facts": 1, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0070", "correct": false, "facts_found": 0, "facts": 3, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0039", "correct": false, "facts_found": 1, "facts": 4, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0298", "correct": false, "facts_found": 0, "facts": 2, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0003", "correct": false, "facts_found": 0, "facts": 6, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0450", "correct": true, "facts_found": 1, "facts": 1, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0220", "correct": false, "facts_found": 0, "facts": 4, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0054", "correct": false, "facts_found": 0, "facts": 3, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0500", "correct": true, "facts_found": 1, "facts": 1, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0381", "correct": false, "facts_found": 5, "facts": 10, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0481", "correct": true, "facts_found": 1, "facts": 1, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0118", "correct": false, "facts_found": 0, "facts": 8, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0260", "correct": false, "facts_found": 0, "facts": 2, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0478", "correct": false, "facts_found": 0, "facts": 3, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0094", "correct": false, "facts_found": 0, "facts": 3, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0177", "correct": false, "facts_found": 0, "facts": 3, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0203", "correct": false, "facts_found": 1, "facts": 9, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0053", "correct": false, "facts_found": 0, "facts": 7, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0212", "correct": false, "facts_found": 0, "facts": 13, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0011", "correct": true, "facts_found": 1, "facts": 1, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0005", "correct": false, "facts_found": 0, "facts": 4, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0222", "correct": false, "facts_found": 1, "facts": 3, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0040", "correct": false, "facts_found": 0, "facts": 3, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0352", "correct": true, "facts_found": 8, "facts": 15, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0089", "correct": false, "facts_found": 0, "facts": 4, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0284", "correct": false, "facts_found": 0, "facts": 1, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0255", "correct": false, "facts_found": 0, "facts": 3, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0066", "correct": false, "facts_found": 0, "facts": 1, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0357", "correct": false, "facts_found": 1, "facts": 6, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0116", "correct": false, "facts_found": 0, "facts": 2, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0071", "correct": true, "facts_found": 1, "facts": 2, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0006", "correct": false, "facts_found": 4, "facts": 6, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0353", "correct": false, "facts_found": 0, "facts": 7, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0102", "correct": false, "facts_found": 0, "facts": 3, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0122", "correct": false, "facts_found": 0, "facts": 4, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0209", "correct": false, "facts_found": 0, "facts": 2, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0346", "correct": false, "facts_found": 0, "facts": 7, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0477", "correct": false, "facts_found": 0, "facts": 4, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0078", "correct": true, "facts_found": 2, "facts": 2, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0463", "correct": true, "facts_found": 1, "facts": 1, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0487", "correct": true, "facts_found": 1, "facts": 1, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0031", "correct": false, "facts_found": 0, "facts": 4, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0186", "correct": false, "facts_found": 0, "facts": 2, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0026", "correct": false, "facts_found": 0, "facts": 2, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0492", "correct": true, "facts_found": 1, "facts": 1, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0264", "correct": false, "facts_found": 0, "facts": 3, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0276", "correct": false, "facts_found": 0, "facts": 5, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0181", "correct": false, "facts_found": 1, "facts": 4, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0055", "correct": true, "facts_found": 2, "facts": 2, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0195", "correct": false, "facts_found": 0, "facts": 5, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0081", "correct": true, "facts_found": 4, "facts": 4, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0187", "correct": false, "facts_found": 2, "facts": 3, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0174", "correct": false, "facts_found": 0, "facts": 11, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0214", "correct": false, "facts_found": 0, "facts": 2, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0004", "correct": true, "facts_found": 5, "facts": 6, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0239", "correct": false, "facts_found": 1, "facts": 4, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0022", "correct": false, "facts_found": 0, "facts": 3, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0363", "correct": false, "facts_found": 7, "facts": 11, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0354", "correct": true, "facts_found": 12, "facts": 12, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0475", "correct": true, "facts_found": 4, "facts": 4, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0496", "correct": true, "facts_found": 1, "facts": 1, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0013", "correct": false, "facts_found": 0, "facts": 10, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0120", "correct": false, "facts_found": 0, "facts": 3, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0237", "correct": true, "facts_found": 3, "facts": 3, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0084", "correct": true, "facts_found": 1, "facts": 1, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0127", "correct": false, "facts_found": 0, "facts": 5, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0010", "correct": true, "facts_found": 5, "facts": 5, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0411", "correct": false, "facts_found": 3, "facts": 5, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0194", "correct": true, "facts_found": 6, "facts": 6, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0474", "correct": true, "facts_found": 5, "facts": 5, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0256", "correct": false, "facts_found": 1, "facts": 3, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0459", "correct": true, "facts_found": 1, "facts": 1, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0136", "correct": false, "facts_found": 0, "facts": 3, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0435", "correct": true, "facts_found": 1, "facts": 2, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0225", "correct": false, "facts_found": 0, "facts": 4, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0233", "correct": false, "facts_found": 0, "facts": 3, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0372", "correct": true, "facts_found": 12, "facts": 13, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0380", "correct": false, "facts_found": 2, "facts": 5, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0221", "correct": false, "facts_found": 0, "facts": 2, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0358", "correct": false, "facts_found": 0, "facts": 20, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0303", "correct": false, "facts_found": 0, "facts": 3, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0282", "correct": false, "facts_found": 0, "facts": 4, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0458", "correct": true, "facts_found": 2, "facts": 2, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0388", "correct": false, "facts_found": 6, "facts": 10, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0305", "correct": false, "facts_found": 1, "facts": 3, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0217", "correct": false, "facts_found": 0, "facts": 3, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0325", "correct": false, "facts_found": 6, "facts": 7, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0285", "correct": false, "facts_found": 0, "facts": 10, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0338", "correct": false, "facts_found": 0, "facts": 3, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0234", "correct": false, "facts_found": 0, "facts": 3, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0146", "correct": false, "facts_found": 0, "facts": 5, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0247", "correct": false, "facts_found": 0, "facts": 3, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0454", "correct": true, "facts_found": 1, "facts": 1, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0319", "correct": false, "facts_found": 0, "facts": 3, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0115", "correct": false, "facts_found": 0, "facts": 5, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0408", "correct": true, "facts_found": 10, "facts": 10, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0058", "correct": false, "facts_found": 0, "facts": 1, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0254", "correct": false, "facts_found": 2, "facts": 12, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0480", "correct": false, "facts_found": 0, "facts": 1, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0086", "correct": true, "facts_found": 5, "facts": 5, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0179", "correct": false, "facts_found": 0, "facts": 7, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0050", "correct": false, "facts_found": 0, "facts": 3, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0153", "correct": false, "facts_found": 0, "facts": 2, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0429", "correct": true, "facts_found": 8, "facts": 8, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0288", "correct": false, "facts_found": 0, "facts": 1, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0347", "correct": false, "facts_found": 3, "facts": 6, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0213", "correct": false, "facts_found": 0, "facts": 4, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0107", "correct": true, "facts_found": 1, "facts": 2, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0192", "correct": false, "facts_found": 0, "facts": 4, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0342", "correct": false, "facts_found": 6, "facts": 10, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0080", "correct": true, "facts_found": 6, "facts": 6, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0403", "correct": false, "facts_found": 5, "facts": 7, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0034", "correct": true, "facts_found": 3, "facts": 3, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0464", "correct": false, "facts_found": 0, "facts": 1, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0331", "correct": false, "facts_found": 1, "facts": 2, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0476", "correct": true, "facts_found": 3, "facts": 3, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0229", "correct": false, "facts_found": 1, "facts": 4, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0243", "correct": false, "facts_found": 0, "facts": 3, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0152", "correct": false, "facts_found": 0, "facts": 2, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0092", "correct": false, "facts_found": 0, "facts": 3, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0173", "correct": false, "facts_found": 0, "facts": 4, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0074", "correct": true, "facts_found": 3, "facts": 3, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0157", "correct": false, "facts_found": 0, "facts": 2, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0091", "correct": false, "facts_found": 0, "facts": 1, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0385", "correct": false, "facts_found": 9, "facts": 15, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0447", "correct": false, "facts_found": 0, "facts": 22, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0196", "correct": false, "facts_found": 1, "facts": 4, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0316", "correct": false, "facts_found": 0, "facts": 3, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0035", "correct": false, "facts_found": 0, "facts": 1, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0144", "correct": false, "facts_found": 0, "facts": 1, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0326", "correct": false, "facts_found": 1, "facts": 2, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0341", "correct": true, "facts_found": 7, "facts": 10, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0041", "correct": true, "facts_found": 2, "facts": 2, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0235", "correct": false, "facts_found": 0, "facts": 4, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0270", "correct": false, "facts_found": 3, "facts": 5, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0079", "correct": true, "facts_found": 4, "facts": 4, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0324", "correct": false, "facts_found": 0, "facts": 3, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0199", "correct": false, "facts_found": 0, "facts": 3, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0349", "correct": false, "facts_found": 4, "facts": 9, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0160", "correct": true, "facts_found": 5, "facts": 5, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0407", "correct": true, "facts_found": 12, "facts": 12, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0210", "correct": false, "facts_found": 0, "facts": 8, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0483", "correct": true, "facts_found": 1, "facts": 1, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0007", "correct": false, "facts_found": 0, "facts": 3, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0090", "correct": false, "facts_found": 0, "facts": 1, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0446", "correct": true, "facts_found": 4, "facts": 4, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0061", "correct": true, "facts_found": 3, "facts": 3, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0472", "correct": true, "facts_found": 2, "facts": 2, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0272", "correct": false, "facts_found": 0, "facts": 1, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0176", "correct": false, "facts_found": 0, "facts": 3, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0083", "correct": false, "facts_found": 0, "facts": 5, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0082", "correct": false, "facts_found": 0, "facts": 2, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0030", "correct": false, "facts_found": 2, "facts": 4, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0396", "correct": true, "facts_found": 8, "facts": 8, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0087", "correct": false, "facts_found": 0, "facts": 1, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0241", "correct": false, "facts_found": 0, "facts": 7, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0485", "correct": true, "facts_found": 1, "facts": 1, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0484", "correct": true, "facts_found": 1, "facts": 1, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0103", "correct": false, "facts_found": 0, "facts": 2, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0315", "correct": false, "facts_found": 0, "facts": 2, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0300", "correct": false, "facts_found": 0, "facts": 2, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0495", "correct": true, "facts_found": 1, "facts": 1, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0240", "correct": false, "facts_found": 0, "facts": 4, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0258", "correct": false, "facts_found": 0, "facts": 6, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0304", "correct": true, "facts_found": 2, "facts": 3, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0093", "correct": false, "facts_found": 0, "facts": 2, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0224", "correct": true, "facts_found": 2, "facts": 2, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0180", "correct": false, "facts_found": 0, "facts": 3, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0404", "correct": false, "facts_found": 5, "facts": 7, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0037", "correct": false, "facts_found": 0, "facts": 4, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0417", "correct": false, "facts_found": 2, "facts": 6, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0375", "correct": false, "facts_found": 0, "facts": 13, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0377", "correct": false, "facts_found": 1, "facts": 15, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0366", "correct": false, "facts_found": 0, "facts": 7, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0218", "correct": false, "facts_found": 0, "facts": 2, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0441", "correct": false, "facts_found": 7, "facts": 45, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0310", "correct": false, "facts_found": 0, "facts": 2, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0330", "correct": false, "facts_found": 0, "facts": 2, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0108", "correct": false, "facts_found": 0, "facts": 1, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0246", "correct": false, "facts_found": 0, "facts": 2, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0320", "correct": false, "facts_found": 0, "facts": 3, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0383", "correct": true, "facts_found": 8, "facts": 8, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0100", "correct": false, "facts_found": 0, "facts": 4, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0012", "correct": false, "facts_found": 1, "facts": 4, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0019", "correct": true, "facts_found": 2, "facts": 3, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0336", "correct": false, "facts_found": 0, "facts": 2, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0190", "correct": false, "facts_found": 0, "facts": 2, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0390", "correct": false, "facts_found": 5, "facts": 13, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0365", "correct": false, "facts_found": 0, "facts": 26, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0062", "correct": true, "facts_found": 3, "facts": 3, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0386", "correct": true, "facts_found": 7, "facts": 7, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0311", "correct": false, "facts_found": 0, "facts": 3, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0382", "correct": true, "facts_found": 14, "facts": 14, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0400", "correct": false, "facts_found": 5, "facts": 9, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0014", "correct": false, "facts_found": 0, "facts": 3, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0461", "correct": true, "facts_found": 4, "facts": 4, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0395", "correct": false, "facts_found": 0, "facts": 8, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0274", "correct": false, "facts_found": 0, "facts": 2, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0294", "correct": false, "facts_found": 0, "facts": 7, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0024", "correct": true, "facts_found": 1, "facts": 1, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0335", "correct": false, "facts_found": 1, "facts": 2, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0075", "correct": false, "facts_found": 0, "facts": 2, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0455", "correct": true, "facts_found": 2, "facts": 2, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0442", "correct": false, "facts_found": 4, "facts": 46, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0219", "correct": false, "facts_found": 0, "facts": 1, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0398", "correct": false, "facts_found": 11, "facts": 13, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0088", "correct": false, "facts_found": 0, "facts": 1, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0191", "correct": false, "facts_found": 0, "facts": 3, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0113", "correct": false, "facts_found": 0, "facts": 5, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0345", "correct": false, "facts_found": 5, "facts": 16, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0139", "correct": false, "facts_found": 0, "facts": 1, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0009", "correct": false, "facts_found": 0, "facts": 5, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0426", "correct": false, "facts_found": 1, "facts": 7, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0419", "correct": false, "facts_found": 5, "facts": 6, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0172", "correct": true, "facts_found": 3, "facts": 3, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0323", "correct": false, "facts_found": 1, "facts": 2, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0393", "correct": true, "facts_found": 9, "facts": 9, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0250", "correct": false, "facts_found": 0, "facts": 2, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0060", "correct": false, "facts_found": 2, "facts": 3, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0379", "correct": false, "facts_found": 0, "facts": 16, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0422", "correct": false, "facts_found": 2, "facts": 7, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0043", "correct": false, "facts_found": 0, "facts": 5, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0183", "correct": false, "facts_found": 0, "facts": 6, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0329", "correct": false, "facts_found": 0, "facts": 2, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0339", "correct": true, "facts_found": 4, "facts": 4, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0427", "correct": true, "facts_found": 7, "facts": 7, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0231", "correct": false, "facts_found": 0, "facts": 2, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0141", "correct": true, "facts_found": 3, "facts": 3, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0297", "correct": false, "facts_found": 0, "facts": 3, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0215", "correct": true, "facts_found": 5, "facts": 5, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0302", "correct": true, "facts_found": 3, "facts": 3, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0373", "correct": false, "facts_found": 5, "facts": 11, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0111", "correct": false, "facts_found": 0, "facts": 2, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0121", "correct": false, "facts_found": 0, "facts": 1, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0268", "correct": false, "facts_found": 0, "facts": 4, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0142", "correct": false, "facts_found": 0, "facts": 4, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0269", "correct": true, "facts_found": 15, "facts": 15, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0401", "correct": false, "facts_found": 4, "facts": 9, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0201", "correct": true, "facts_found": 3, "facts": 3, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0350", "correct": true, "facts_found": 3, "facts": 9, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0397", "correct": false, "facts_found": 9, "facts": 16, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0359", "correct": false, "facts_found": 6, "facts": 12, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0409", "correct": true, "facts_found": 15, "facts": 15, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0020", "correct": true, "facts_found": 3, "facts": 3, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0077", "correct": false, "facts_found": 0, "facts": 1, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0067", "correct": false, "facts_found": 0, "facts": 3, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0348", "correct": false, "facts_found": 8, "facts": 11, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0046", "correct": false, "facts_found": 0, "facts": 1, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0036", "correct": false, "facts_found": 0, "facts": 7, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0244", "correct": false, "facts_found": 1, "facts": 5, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0443", "correct": false, "facts_found": 2, "facts": 5, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0337", "correct": false, "facts_found": 0, "facts": 2, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0428", "correct": false, "facts_found": 1, "facts": 5, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0017", "correct": false, "facts_found": 0, "facts": 3, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0096", "correct": true, "facts_found": 3, "facts": 4, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0097", "correct": false, "facts_found": 0, "facts": 2, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0095", "correct": true, "facts_found": 2, "facts": 2, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0149", "correct": false, "facts_found": 0, "facts": 1, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0124", "correct": false, "facts_found": 0, "facts": 1, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0295", "correct": false, "facts_found": 0, "facts": 2, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0163", "correct": false, "facts_found": 0, "facts": 2, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0499", "correct": true, "facts_found": 1, "facts": 1, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0306", "correct": false, "facts_found": 1, "facts": 3, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0473", "correct": true, "facts_found": 4, "facts": 4, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0228", "correct": true, "facts_found": 5, "facts": 5, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0148", "correct": false, "facts_found": 0, "facts": 3, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0301", "correct": false, "facts_found": 0, "facts": 3, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0399", "correct": false, "facts_found": 6, "facts": 13, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0467", "correct": true, "facts_found": 6, "facts": 6, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0449", "correct": false, "facts_found": 0, "facts": 4, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0277", "correct": false, "facts_found": 3, "facts": 4, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0488", "correct": true, "facts_found": 1, "facts": 1, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0440", "correct": false, "facts_found": 5, "facts": 28, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0064", "correct": false, "facts_found": 1, "facts": 3, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0469", "correct": true, "facts_found": 2, "facts": 2, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0150", "correct": false, "facts_found": 0, "facts": 1, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0448", "correct": false, "facts_found": 0, "facts": 3, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0155", "correct": false, "facts_found": 0, "facts": 7, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0056", "correct": false, "facts_found": 0, "facts": 2, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0251", "correct": false, "facts_found": 0, "facts": 2, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0261", "correct": false, "facts_found": 1, "facts": 5, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0164", "correct": false, "facts_found": 0, "facts": 3, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0042", "correct": false, "facts_found": 0, "facts": 2, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0047", "correct": false, "facts_found": 0, "facts": 2, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0230", "correct": false, "facts_found": 0, "facts": 7, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0279", "correct": false, "facts_found": 0, "facts": 2, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0468", "correct": true, "facts_found": 1, "facts": 1, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0073", "correct": false, "facts_found": 0, "facts": 1, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0412", "correct": true, "facts_found": 5, "facts": 5, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0123", "correct": true, "facts_found": 1, "facts": 1, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0114", "correct": true, "facts_found": 6, "facts": 6, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0291", "correct": false, "facts_found": 0, "facts": 3, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0098", "correct": true, "facts_found": 3, "facts": 3, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0033", "correct": false, "facts_found": 0, "facts": 1, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0361", "correct": true, "facts_found": 11, "facts": 11, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0167", "correct": true, "facts_found": 2, "facts": 2, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0490", "correct": true, "facts_found": 1, "facts": 1, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0125", "correct": false, "facts_found": 0, "facts": 3, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0171", "correct": false, "facts_found": 0, "facts": 2, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0424", "correct": false, "facts_found": 2, "facts": 10, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0253", "correct": false, "facts_found": 0, "facts": 2, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0314", "correct": false, "facts_found": 0, "facts": 4, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0001", "correct": true, "facts_found": 2, "facts": 2, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0321", "correct": false, "facts_found": 0, "facts": 2, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0343", "correct": true, "facts_found": 16, "facts": 16, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0489", "correct": true, "facts_found": 1, "facts": 1, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0423", "correct": false, "facts_found": 2, "facts": 5, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0364", "correct": false, "facts_found": 2, "facts": 14, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0205", "correct": false, "facts_found": 0, "facts": 6, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0431", "correct": true, "facts_found": 9, "facts": 12, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0369", "correct": false, "facts_found": 5, "facts": 9, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0048", "correct": false, "facts_found": 0, "facts": 1, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0008", "correct": false, "facts_found": 0, "facts": 1, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0281", "correct": false, "facts_found": 0, "facts": 2, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0413", "correct": false, "facts_found": 5, "facts": 8, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0032", "correct": false, "facts_found": 0, "facts": 1, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0134", "correct": true, "facts_found": 2, "facts": 2, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0267", "correct": false, "facts_found": 0, "facts": 4, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0444", "correct": false, "facts_found": 0, "facts": 43, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0227", "correct": false, "facts_found": 0, "facts": 3, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0486", "correct": true, "facts_found": 1, "facts": 1, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0283", "correct": false, "facts_found": 0, "facts": 3, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0105", "correct": false, "facts_found": 1, "facts": 5, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0328", "correct": false, "facts_found": 0, "facts": 2, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0313", "correct": false, "facts_found": 1, "facts": 2, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0162", "correct": false, "facts_found": 0, "facts": 5, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0223", "correct": true, "facts_found": 5, "facts": 5, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0182", "correct": false, "facts_found": 0, "facts": 2, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0052", "correct": true, "facts_found": 3, "facts": 3, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0287", "correct": false, "facts_found": 0, "facts": 3, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0242", "correct": false, "facts_found": 0, "facts": 1, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0170", "correct": false, "facts_found": 0, "facts": 1, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0351", "correct": false, "facts_found": 0, "facts": 11, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0436", "correct": true, "facts_found": 3, "facts": 3, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0038", "correct": false, "facts_found": 0, "facts": 2, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0374", "correct": false, "facts_found": 0, "facts": 13, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0051", "correct": false, "facts_found": 0, "facts": 6, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0159", "correct": false, "facts_found": 0, "facts": 2, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0076", "correct": true, "facts_found": 6, "facts": 6, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0462", "correct": true, "facts_found": 5, "facts": 5, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0309", "correct": false, "facts_found": 1, "facts": 3, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0415", "correct": true, "facts_found": 10, "facts": 10, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0362", "correct": false, "facts_found": 0, "facts": 13, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0273", "correct": false, "facts_found": 0, "facts": 3, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0466", "correct": true, "facts_found": 2, "facts": 2, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0129", "correct": true, "facts_found": 3, "facts": 3, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0410", "correct": false, "facts_found": 6, "facts": 9, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0317", "correct": false, "facts_found": 0, "facts": 3, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0049", "correct": false, "facts_found": 0, "facts": 1, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0387", "correct": true, "facts_found": 8, "facts": 8, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0479", "correct": false, "facts_found": 0, "facts": 3, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0145", "correct": false, "facts_found": 0, "facts": 1, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0072", "correct": false, "facts_found": 0, "facts": 5, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0259", "correct": true, "facts_found": 4, "facts": 4, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0112", "correct": false, "facts_found": 0, "facts": 1, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0465", "correct": true, "facts_found": 1, "facts": 2, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0457", "correct": true, "facts_found": 4, "facts": 4, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0299", "correct": false, "facts_found": 0, "facts": 2, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0184", "correct": false, "facts_found": 0, "facts": 2, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0245", "correct": false, "facts_found": 0, "facts": 4, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0156", "correct": false, "facts_found": 0, "facts": 3, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0425", "correct": false, "facts_found": 3, "facts": 8, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0402", "correct": false, "facts_found": 10, "facts": 15, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0471", "correct": false, "facts_found": 0, "facts": 1, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0208", "correct": false, "facts_found": 0, "facts": 2, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0249", "correct": false, "facts_found": 1, "facts": 12, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0262", "correct": false, "facts_found": 0, "facts": 10, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0133", "correct": false, "facts_found": 0, "facts": 4, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0021", "correct": false, "facts_found": 0, "facts": 1, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0216", "correct": false, "facts_found": 0, "facts": 5, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0456", "correct": false, "facts_found": 0, "facts": 2, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0389", "correct": true, "facts_found": 9, "facts": 9, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0198", "correct": false, "facts_found": 1, "facts": 3, "judge": "gemini-3.5-flash-lite"}
-{"question_id": "qst_0433", "correct": false, "facts_found": 12, "facts": 12, "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0420", "correct": false, "facts_found": 4, "facts": 7, "quotes": [null, "**$0.085\u202fper GiB**", null, null, null, null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0460", "correct": false, "facts_found": 1, "facts": 3, "quotes": [null, null, "The agreed next steps were to give the candidate a take\u2011home assignment and to schedule a panel interview."], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0131", "correct": false, "facts_found": 0, "facts": 4, "quotes": [null, null, null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0432", "correct": false, "facts_found": 0, "facts": 1, "quotes": [null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0371", "correct": false, "facts_found": 0, "facts": 10, "quotes": [null, null, null, null, null, null, null, null, null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0027", "correct": false, "facts_found": 0, "facts": 1, "quotes": [null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0202", "correct": false, "facts_found": 0, "facts": 1, "quotes": [null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0057", "correct": true, "facts_found": 1, "facts": 1, "quotes": ["the server sometimes returns **HTTP\u202f200 OK** instead of the expected **206 Partial Content**."], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0367", "correct": false, "facts_found": 1, "facts": 17, "quotes": [null, null, null, null, null, null, null, null, null, null, null, null, "Do not state \u201cSLA breach\u201d in the customer\u2011facing message unless the contract calculation is complete (see [4] comments from Sofia Mendes).", null, null, null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0109", "correct": true, "facts_found": 1, "facts": 1, "quotes": ["<\u202f100\u202fms for the 95th percentile (p95)"], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0232", "correct": true, "facts_found": 3, "facts": 3, "quotes": ["\u201ctool\u2011result\u2011merge\u2011policy\u2011and\u2011exponential\u2011backoff\u2011for\u2011parallel\u2011calls\u201d", "**Deterministic merge strategies** (`first_wins`, `last_wins`, `merge_patch`) that combine overlapping JSON fragments in a depth\u2011aware, stable order.", "A **per\u2011call `RetryPolicy`** exposing `base_delay_ms`, `factor`, `max_attempts`, `max_delay_ms`, `jitter_pct`, and an overall `retry_budget_ms` to avoid retry storms."], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0327", "correct": false, "facts_found": 0, "facts": 2, "quotes": [null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0119", "correct": false, "facts_found": 1, "facts": 2, "quotes": [null, "The service must return an HTTP **503 Service Unavailable** status (with a deterministic error code indicating \u201caudit pipeline not healthy\u201d)."], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0154", "correct": false, "facts_found": 2, "facts": 3, "quotes": [null, "**70\u202f% completion rate** of the pilot.", "**5 active integrations** started within **8 weeks** (about two months)."], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0494", "correct": true, "facts_found": 1, "facts": 1, "quotes": ["The passages you provided do not contain any numeric constants or explicit weight multipliers for full\u2011span traces, kernel\u2011level detailed traces, or payload captures in the TEU (trace\u2011equivalent\u2011unit) definition."], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0312", "correct": false, "facts_found": 1, "facts": 2, "quotes": [null, "(Confluence path: `/pages/PM-55120-runbook`)"], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0334", "correct": false, "facts_found": 2, "facts": 4, "quotes": ["The connections were being closed after roughly **60\u202fseconds** because the edge\u2011proxy (Fastly/Cloudflare\u2011style middlebox) had an **idle\u2011timeout of 60\u202fseconds** for HTTP/SSE streams.", null, "To mitigate this, a **lightweight SSE heartbeat** was added: the server now sends a small keep\u2011alive event (e.g., `\":hb\\n\\n\"`) every **10\u201315\u202fseconds**.", null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0025", "correct": false, "facts_found": 0, "facts": 2, "quotes": [null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0368", "correct": false, "facts_found": 0, "facts": 10, "quotes": [null, null, null, null, null, null, null, null, null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0018", "correct": true, "facts_found": 1, "facts": 1, "quotes": ["kvcache.refcount.negative.count"], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0151", "correct": false, "facts_found": 1, "facts": 4, "quotes": [null, null, null, "As a result, the upload step failed with a \u201cpermission denied\u201d error and exited with code\u202f126."], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0296", "correct": false, "facts_found": 0, "facts": 5, "quotes": [null, null, null, null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0248", "correct": false, "facts_found": 0, "facts": 2, "quotes": [null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0045", "correct": false, "facts_found": 0, "facts": 2, "quotes": [null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0275", "correct": false, "facts_found": 0, "facts": 12, "quotes": [null, null, null, null, null, null, null, null, null, null, null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0286", "correct": false, "facts_found": 0, "facts": 1, "quotes": [null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0482", "correct": true, "facts_found": 1, "facts": 1, "quotes": ["The passages provided do not contain the specific queue\u2011depth threshold or prefill/decode interleaving\u2011ratio cutoffs that are used in production to enable FP8 attention in decode on H100 hosted pools."], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0421", "correct": false, "facts_found": 5, "facts": 6, "quotes": ["The default TTL for the cross\u2011account GPU warm\u2011pool handoff handshake token is **120\u202fseconds**.", null, null, null, null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0165", "correct": false, "facts_found": 0, "facts": 3, "quotes": [null, null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0101", "correct": false, "facts_found": 0, "facts": 1, "quotes": [null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0200", "correct": false, "facts_found": 0, "facts": 2, "quotes": [null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0197", "correct": false, "facts_found": 0, "facts": 6, "quotes": [null, null, null, null, null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0406", "correct": true, "facts_found": 7, "facts": 7, "quotes": ["The span drops were caused by the **span\u2011ingester queue being configured with a low maximum size and a drop\u2011on\u2011full policy**.", "A parallel deployment increased the volume of spans per request (more attributes), pushing the queue into frequent drops during peak load.", "The immediate mitigation was **increasing the number of ingester replicas and raising the queue limits temporarily**, which brought the drop rate back to baseline.", null, null, null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0063", "correct": false, "facts_found": 0, "facts": 1, "quotes": [null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0453", "correct": false, "facts_found": 0, "facts": 2, "quotes": [null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0437", "correct": false, "facts_found": 0, "facts": 2, "quotes": [null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0416", "correct": false, "facts_found": 2, "facts": 6, "quotes": [null, null, null, null, null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0059", "correct": true, "facts_found": 1, "facts": 1, "quotes": ["2026\u201103\u201113\u202fT17:50\u202fZ to 2026\u201103\u201113\u202fT18:20\u202fZ"], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0394", "correct": false, "facts_found": 6, "facts": 16, "quotes": [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0065", "correct": false, "facts_found": 0, "facts": 2, "quotes": [null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0493", "correct": true, "facts_found": 1, "facts": 1, "quotes": ["The passages you provided do not contain the specific Azure Marketplace metering dimension names, units, or the rounding/aggregation policy for Hosted API usage."], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0099", "correct": false, "facts_found": 0, "facts": 3, "quotes": [null, null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0189", "correct": false, "facts_found": 2, "facts": 5, "quotes": [null, "* **Per\u2011component provenance** \u2013 Each entry in the manifest contains:", null, null, "If an artifact is missing its attestation or the attestation fails verification, the indexer aborts and the CI job fails."], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0434", "correct": false, "facts_found": 0, "facts": 3, "quotes": [null, null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0308", "correct": false, "facts_found": 0, "facts": 4, "quotes": [null, null, null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0128", "correct": false, "facts_found": 0, "facts": 3, "quotes": [null, null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0405", "correct": false, "facts_found": 4, "facts": 6, "quotes": ["`x-redwood-fallback-reason`", null, null, null, null, "1. `fallback_token` \u2013 the token (or request identifier) that triggered the fallback"], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0211", "correct": false, "facts_found": 0, "facts": 2, "quotes": [null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0278", "correct": false, "facts_found": 0, "facts": 4, "quotes": [null, null, null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0257", "correct": false, "facts_found": 1, "facts": 4, "quotes": [null, "about 360\u202fmillion tokens per month", null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0117", "correct": false, "facts_found": 0, "facts": 11, "quotes": [null, null, null, null, null, null, null, null, null, null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0028", "correct": true, "facts_found": 5, "facts": 5, "quotes": ["git checkout release/v1.14", "git tag -a v1.14.0 -m \"Release v1.14.0 \u2014 runtime + CLI: perf improvements, bugfixes\"", "git tag -s v1.14.0 -m \"Release v1.14.0\"", "git push origin v1.14.0", "gh release create v1.14.0 dist/* --notes-file CHANGELOG.md --draft"], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0344", "correct": false, "facts_found": 3, "facts": 10, "quotes": [null, "Passage\u202f7 notes that the streaming accounting semantics were corrected in PR\u201119422 and that any back\u2011fills or comparisons across that boundary must be annotated.", "Passage\u202f1 explains that the throughput counters were double\u2011counting streaming tokens, which inflated the reported tokens/sec and could make a deployment appear to miss its committed floor.", null, null, null, null, null, null, "**Communicate** to the customer the reason for the credit, the corrected token counts, and the reference to the PR\u201119422 fix."], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0085", "correct": false, "facts_found": 0, "facts": 4, "quotes": ["The lightweight interaction\u2011tiering model proposes three request quality and cost tiers:\\n\\n1. **micro**  \\n2. **standard**  \\n3. **deep**", null, null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0135", "correct": false, "facts_found": 0, "facts": 6, "quotes": [null, null, null, null, null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0178", "correct": false, "facts_found": 0, "facts": 2, "quotes": [null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0110", "correct": false, "facts_found": 0, "facts": 2, "quotes": [null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0418", "correct": false, "facts_found": 2, "facts": 10, "quotes": [null, null, null, null, null, null, null, null, null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0068", "correct": false, "facts_found": 2, "facts": 3, "quotes": [null, "**Dedicated tier:** default grace window is **10\u202fms**.", "**Hosted tier:** default grace window (wait time) is **5\u202fms**."], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0318", "correct": true, "facts_found": 2, "facts": 2, "quotes": ["2026\u201103\u201109\u202fT02:18:22\u202fZ", "2026\u201103\u201117"], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0491", "correct": true, "facts_found": 1, "facts": 1, "quotes": ["The provided passages do not contain any information about the canonicalization rules, cryptographic signing algorithm, key\u2011rotation cadence, or the endpoint/mechanism that clients use to fetch verification keys for the `X\u2011RW\u2011Prefetch\u2011Hint` header."], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0130", "correct": false, "facts_found": 1, "facts": 3, "quotes": ["median latency of 200\u2011400\u202fms", null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0069", "correct": false, "facts_found": 0, "facts": 1, "quotes": [null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0271", "correct": false, "facts_found": 6, "facts": 10, "quotes": ["Issue a temporary visitor badge valid from\u202f2026\u201103\u201115 to\u202f2026\u201103\u201121 and add the contractor to the lab access group so they can enter the building and lab doors.", "add the contractor to the lab access group so they can enter the building and lab doors.", "Provide a hot\u2011desk with a dual\u2011monitor rig and a secure locker for the prototype hardware.", "Provide a hot\u2011desk with a dual\u2011monitor rig and a secure locker for the prototype hardware.", null, "Secure a chain\u2011of\u2011custody log for the devices.", "Obtain export\u2011control and customs paperwork.", null, null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0002", "correct": false, "facts_found": 0, "facts": 2, "quotes": [null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0391", "correct": false, "facts_found": 5, "facts": 10, "quotes": [null, null, null, null, "1. **Rollback of the TTL/keep\u2011alive change** \u2013 reverted the configuration that had been recently deployed.", null, null, null, null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0439", "correct": false, "facts_found": 3, "facts": 5, "quotes": ["four", "2. 2025\u201102\u201111 \u2013 model fallback for chat\u2011default (postmortem\u202fINC\u20112025\u20110211)", "3. 2025\u201103\u201103 \u2013 region fallback for EU\u2011West capacity shortfall (postmortem\u202fINC\u20112025\u20110303)", null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0029", "correct": true, "facts_found": 5, "facts": 5, "quotes": ["pol\u20112026\u201102\u201127\u20117", "pol\u20112026\u201102\u201127\u20117", "**/Services/NonInteractive**", "That policy change revoked the long\u2011lived refresh tokens used by the service accounts", "invalid_grant"], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0452", "correct": false, "facts_found": 0, "facts": 1, "quotes": [null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0140", "correct": false, "facts_found": 0, "facts": 2, "quotes": [null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0356", "correct": false, "facts_found": 0, "facts": 4, "quotes": [null, null, null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0161", "correct": true, "facts_found": 3, "facts": 3, "quotes": ["1. **`explicit_invocation`** field", "2. **Highest\u2011confidence `tool_choice`**", "3. **Deterministic fallback** to the first available tool that matches the schema."], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0169", "correct": false, "facts_found": 0, "facts": 2, "quotes": [null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0414", "correct": false, "facts_found": 2, "facts": 5, "quotes": [null, null, null, null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0265", "correct": false, "facts_found": 3, "facts": 5, "quotes": ["retention\u2011compaction warm\u2011up", null, "zeroed or stale metric counts", null, "typically 10\u201330\u202fminutes"], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0355", "correct": false, "facts_found": 1, "facts": 7, "quotes": [null, null, null, null, null, null, "Escalate the request to **Legal** (and GRC/Security if the customer insists on written guarantees beyond the standard documentation)."], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0340", "correct": true, "facts_found": 2, "facts": 2, "quotes": ["The support ticket being updated is **#SUP\u20114219**", "request ID that should be included when escalating to infrastructure is **req\u20112026\u201111\u201107\u20119a12b3c4**"], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0292", "correct": false, "facts_found": 0, "facts": 3, "quotes": [null, null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0138", "correct": false, "facts_found": 0, "facts": 1, "quotes": [null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0175", "correct": false, "facts_found": 3, "facts": 4, "quotes": [null, "The widget card itself receives focus when the user tabs to it (or otherwise navigates into the card area). ... `Tab` (or `Shift\u2011Tab` to go backward)", "Once the card is focused, the user can move between the card\u2019s internal controls (e.g., buttons, toggles, dropdowns) using the arrow keys. ... `Arrow\u202fUp / Arrow\u202fDown / Arrow\u202fLeft / Arrow\u202fRight`", "The primary action of the card (or any focused internal control) is triggered with `Enter` or `Space`. ... `Enter` or `Space`"], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0307", "correct": false, "facts_found": 2, "facts": 3, "quotes": ["rdx\u201113b", "a **per\u2011watt performance** metric and a **throughput** metric", null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0106", "correct": false, "facts_found": 0, "facts": 1, "quotes": [null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0333", "correct": false, "facts_found": 1, "facts": 2, "quotes": ["Arcadia Retail\u2019s **p95 latency target for interactive queries is 150\u202fms**", null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0016", "correct": false, "facts_found": 0, "facts": 1, "quotes": [null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0226", "correct": false, "facts_found": 0, "facts": 3, "quotes": [null, null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0360", "correct": false, "facts_found": 1, "facts": 7, "quotes": [null, null, "* The header is added only when the template\u2019s telemetry flag is **enabled**.", null, null, null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0470", "correct": false, "facts_found": 0, "facts": 3, "quotes": [null, null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0280", "correct": false, "facts_found": 1, "facts": 2, "quotes": ["- **Hot retention:** 90\u202fdays", null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0392", "correct": true, "facts_found": 12, "facts": 12, "quotes": ["During the canary the edge\u2011proxy rewrote the `Set\u2011Cookie` header so that the session cookie\u2019s domain was changed from the tenant\u2011specific host (e.g., `api.brightchat.com`) to the parent zone `.redwood.ai`.", "When a long\u2011poll streaming client reused the original host\u2011scoped cookie, the session\u2011manager validated the cookie against the expected domain and considered it a mismatch.", "When a long\u2011poll streaming client reused the original host\u2011scoped cookie, the session\u2011manager validated the cookie against the expected domain and considered it a mismatch. ... The mismatch caused the session\u2011manager to evict the pinned model key, treating the request as unauthenticated for pin reconciliation", "The mismatch caused the session\u2011manager to evict the pinned model key, treating the request as unauthenticated for pin reconciliation", "routing it to the fallback model.", "\u2022 Rolled back the edge\u2011proxy cookie\u2011normalization flag on the affected nodes (2026\u201103\u201111\u202f00:30\u202fUTC).", "\u2022 Instructed affected tenants to force a session refresh (`POST /v1/sessions/refresh`).", null, null, null, null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0188", "correct": true, "facts_found": 2, "facts": 2, "quotes": ["2026\u201105\u201104", "2026\u201105\u201118"], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0430", "correct": false, "facts_found": 2, "facts": 7, "quotes": [null, null, null, null, null, null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0252", "correct": false, "facts_found": 0, "facts": 4, "quotes": [null, null, null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0290", "correct": false, "facts_found": 0, "facts": 2, "quotes": [null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0378", "correct": false, "facts_found": 5, "facts": 13, "quotes": [null, "Cooldown windows (per company per signal_type)", "| Reliability / 429 / latency degradation | **7 days** | A new task for the same signal_type can only be created after 7\u202fdays. |", "| Spend velocity / scale thresholds | **14 days** | Same as above, but 14\u202fdays. |", "| Security/compliance intent (SOC2/VPC/Private) | **30 days** | Same as above, but 30\u202fdays. |", null, "If a HubSpot task with `ri_plg_signal_task = true` exists and was created within the last 14\u202fdays, no new task is created.", null, null, null, null, null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0497", "correct": true, "facts_found": 1, "facts": 1, "quotes": ["The passages provided do not contain any information about the quorum required for a Security Risk Committee vote on a high\u2011risk control exception, nor how tie votes are resolved."], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0263", "correct": false, "facts_found": 0, "facts": 2, "quotes": [null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0193", "correct": false, "facts_found": 0, "facts": 1, "quotes": [null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0104", "correct": false, "facts_found": 0, "facts": 1, "quotes": [null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0143", "correct": false, "facts_found": 0, "facts": 4, "quotes": [null, null, null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0023", "correct": false, "facts_found": 0, "facts": 5, "quotes": [null, null, null, null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0384", "correct": false, "facts_found": 5, "facts": 12, "quotes": [null, null, null, null, null, "`- `runtime_kv_compaction_steps_total` \u2013 should stop increasing.`", null, null, null, null, "- Set **`runtime.kv.compaction.enabled = false`** (or the equivalent `kv_compaction_enabled` flag).", null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0445", "correct": false, "facts_found": 0, "facts": 40, "quotes": [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0168", "correct": true, "facts_found": 2, "facts": 2, "quotes": ["The new service exposes the endpoint **`POST /optimize/v1/suggestions`**", "The new service exposes the endpoint **`POST /optimize/v1/suggestions`**"], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0185", "correct": false, "facts_found": 0, "facts": 4, "quotes": [null, null, null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0293", "correct": false, "facts_found": 0, "facts": 4, "quotes": [null, null, null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0015", "correct": false, "facts_found": 0, "facts": 4, "quotes": [null, null, null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0137", "correct": false, "facts_found": 0, "facts": 2, "quotes": [null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0204", "correct": false, "facts_found": 0, "facts": 6, "quotes": [null, null, null, null, null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0332", "correct": false, "facts_found": 3, "facts": 4, "quotes": ["| 1 | **Inline correlation\u2011ID copy** | \u2022 Copy button with toast + sr\u2011only success text. <br>\u2022 Accessible name (e.g., \u201cCopy correlation id 78ab\u201112\u201d). <br>\u2022 Focusable, keyboard\u2011triggerable, and announces success via an aria\u2011live region. |", "| 2 | **Consent modal for full\u2011trace export** | \u2022 Header \u201cExport full trace\u201d. <br>\u2022 Body explains sensitive data, shows estimated size, and includes a policy link (\u201cHow exports are handled\u2026\u201d) and a cost hint (\u201cMay incur egress charges\u201d). <br>\u2022 Checkbox labeled \u201cI understand and want to download this trace (NDJSON)\u201d. <br>\u2022 Logs a server\u2011side event (user id, trace id, timestamp). |", "| 8 | **Conflict matrix** | \u2022 Publish a matrix of single\u2011letter shortcuts vs. global app shortcuts. |", null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0166", "correct": false, "facts_found": 0, "facts": 1, "quotes": [null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0238", "correct": false, "facts_found": 3, "facts": 12, "quotes": [null, null, null, null, null, null, "* `made\u2011up details` flag (manual or automated check against a fact database)", null, "* `format compliance` (JSON schema validation).", "* `confidence` (model\u2019s self\u2011reported score)", null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0322", "correct": true, "facts_found": 2, "facts": 2, "quotes": ["`runtime.bandwidth_fanout.enabled`", "1. **KV\u2011shard coalescing pass** \u2013 merges KV shards before the allreduce to reduce the number of small allgather operations."], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0132", "correct": false, "facts_found": 0, "facts": 2, "quotes": [null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0370", "correct": false, "facts_found": 0, "facts": 24, "quotes": [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0289", "correct": false, "facts_found": 0, "facts": 5, "quotes": [null, null, null, null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0376", "correct": false, "facts_found": 3, "facts": 13, "quotes": [null, null, null, null, null, null, null, null, null, "**Retention\u2011configuration export** (CSV/JSON) | Confirms request/response logging is enabled and `request_logs.ttl_days = 7` | Internal config\u2011export tool", "**Audit\u2011log export** (last 90\u202fdays) | Covers admin console actions, API\u2011key lifecycle, retention\u2011policy changes, and export actions, confirming that retention changes are logged", "**Purge\u2011lag SLI dashboard snapshot** | Demonstrates `ttl_lag_seconds` for request_logs in us\u2011east has returned to the 0\u20136\u202fh range | Observability dashboard ... **Purge\u2011job error\u2011rate snapshot** | Shows no recent failures during/after the maintenance window | Observability dashboard", null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0158", "correct": false, "facts_found": 0, "facts": 1, "quotes": [null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0147", "correct": false, "facts_found": 0, "facts": 2, "quotes": [null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0451", "correct": true, "facts_found": 1, "facts": 1, "quotes": ["tagged with the model version"], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0236", "correct": false, "facts_found": 0, "facts": 6, "quotes": [null, null, null, null, null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0126", "correct": true, "facts_found": 1, "facts": 1, "quotes": ["15\u201330\u202fminutes"], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0207", "correct": false, "facts_found": 1, "facts": 2, "quotes": [null, "* **Staged rollout schedule** \u2013 10\u202f% of sessions for 48\u202fhours, then ramp to 100\u202f% once the SLI is stable."], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0498", "correct": true, "facts_found": 1, "facts": 1, "quotes": ["The passages provided do not contain the specific Redwood metering coefficients (e.g., USD per GPU\u2011second or per\u2011token factors) that are used to compute the \u201cestimated $/1K generated tokens.\u201d Therefore, I cannot provide those numbers or their source."], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0438", "correct": false, "facts_found": 1, "facts": 3, "quotes": ["The **Eng Infra (GPU fleet & capacity)** team owned the most production incidents involving GPU capacity or quota exhaustion in H1\u202f2025.", null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0266", "correct": false, "facts_found": 0, "facts": 4, "quotes": [null, null, null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0044", "correct": true, "facts_found": 3, "facts": 3, "quotes": ["Acme approved the following response\u2011time commitments for the AWS and Azure marketplace listings: ... - **P1 (critical) incidents:** 4\u202fhours response time", "- **P1 (critical) incidents:** 4\u202fhours response time", "- **P2 (high) incidents:** 8\u202fbusiness hours response time"], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0206", "correct": false, "facts_found": 0, "facts": 1, "quotes": [null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0070", "correct": false, "facts_found": 0, "facts": 3, "quotes": [null, null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0039", "correct": false, "facts_found": 0, "facts": 4, "quotes": [null, null, null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0298", "correct": false, "facts_found": 0, "facts": 2, "quotes": [null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0003", "correct": false, "facts_found": 0, "facts": 6, "quotes": [null, null, null, null, null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0450", "correct": true, "facts_found": 1, "facts": 1, "quotes": ["Eight Fireflies sales\u2011call transcripts explicitly mention a customer requirement for data residency (keeping data in a specific region or country)."], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0220", "correct": false, "facts_found": 0, "facts": 4, "quotes": [null, null, null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0054", "correct": false, "facts_found": 1, "facts": 3, "quotes": [null, null, "Once the canary passes those thresholds, the scheduler is **expanded** to higher\u2011traffic models and additional regions (Phase\u202f4 of the rollout plan)"], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0500", "correct": true, "facts_found": 1, "facts": 1, "quotes": ["The provided passages do not contain any information about a required quorum for the CAB, a tie\u2011break process, or who has final decision authority when the CAB cannot reach consensus on a high\u2011risk production change."], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0381", "correct": false, "facts_found": 6, "facts": 10, "quotes": [null, null, null, null, null, null, null, null, null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0481", "correct": true, "facts_found": 1, "facts": 1, "quotes": ["The provided passages do not contain the names of the specific enterprise accounts that were on the initial allowlist for the us\u2011east rollout, nor do they list per\u2011route\u2011group budget values (RPS, estimated TPS, concurrency) for those accounts."], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0118", "correct": false, "facts_found": 0, "facts": 8, "quotes": [null, null, null, null, null, null, null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0260", "correct": false, "facts_found": 0, "facts": 2, "quotes": [null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0478", "correct": false, "facts_found": 0, "facts": 3, "quotes": [null, null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0094", "correct": false, "facts_found": 0, "facts": 3, "quotes": [null, null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0177", "correct": false, "facts_found": 0, "facts": 3, "quotes": [null, null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0203", "correct": false, "facts_found": 1, "facts": 9, "quotes": [null, null, null, null, null, null, null, null, "*Passage\u202f2* \u2013 \u201cSimulator binary \u2026 produces deterministic bundles \u2026 artifacts are small (<5\u202fMB) \u2026 stored under s3://redwood\u2011evidence\u2011dev/sim\u2011corpus/<release>.\u201d <br> *Passage\u202f5* \u2013 \u201cArtifact creation: create gzipped JSON bundles \u2026 signed hashes \u2026 upload to secure evidence bucket.\u201d"], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0053", "correct": false, "facts_found": 0, "facts": 7, "quotes": [null, null, null, null, null, null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0212", "correct": false, "facts_found": 0, "facts": 13, "quotes": [null, null, null, null, null, null, null, null, null, null, null, null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0011", "correct": true, "facts_found": 1, "facts": 1, "quotes": ["The \u201cTelemetry\u2011Driven Runbook Author (Redwood)\u201d certification is valid for **18 months**."], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0005", "correct": false, "facts_found": 0, "facts": 4, "quotes": [null, null, null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0222", "correct": false, "facts_found": 2, "facts": 3, "quotes": ["The one\u2011stop reference is the **Operations Reference Manual: Access, Change, Data, Procurement & Travel** page in Confluence.", "* Access requests", null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0040", "correct": false, "facts_found": 2, "facts": 3, "quotes": [null, "| **Hot (in\u2011memory cache / indexed store)** | 7\u202fdays |", "| **Cold (archived snapshots)** | 90\u202fdays |"], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0352", "correct": false, "facts_found": 0, "facts": 15, "quotes": ["The caching savings estimator uses a trailing 7-day baseline of compute-cost attribution.", "The estimator assumes 100 percent caching enablement for the shown route and model scope.", null, null, null, "The customer is comparing the Suggestions estimate to net invoiced billing totals, which can include credits, commitment discounts, and non-inference line items, while the estimator is based on compute-cost.", null, null, null, null, null, null, null, null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0089", "correct": false, "facts_found": 0, "facts": 4, "quotes": [null, null, null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0284", "correct": false, "facts_found": 0, "facts": 1, "quotes": [null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0255", "correct": false, "facts_found": 0, "facts": 3, "quotes": [null, null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0066", "correct": false, "facts_found": 0, "facts": 1, "quotes": [null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0357", "correct": false, "facts_found": 0, "facts": 6, "quotes": [null, null, null, null, null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0116", "correct": false, "facts_found": 0, "facts": 2, "quotes": [null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0071", "correct": false, "facts_found": 1, "facts": 2, "quotes": ["backend simulation engine integration", null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0006", "correct": false, "facts_found": 5, "facts": 6, "quotes": ["The draft spec (via ADR\u2011042) proposes the following deterministic priority order for evaluating failure signals when deciding on traffic shift or fail\u2011over:", "1. **Cross\u2011region reachability** (P0 \u2013 highest priority)", "2. **5xx / request\u2011failure burn** (P1)", "3. **Tail\u2011latency burn (p95/p99)** (P2)", "4. **Capacity exhaustion / headroom** (P3 \u2013 lowest priority)", null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0353", "correct": false, "facts_found": 0, "facts": 7, "quotes": [null, null, null, null, null, null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0102", "correct": false, "facts_found": 0, "facts": 3, "quotes": [null, null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0122", "correct": false, "facts_found": 0, "facts": 4, "quotes": [null, null, null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0209", "correct": false, "facts_found": 0, "facts": 2, "quotes": [null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0346", "correct": false, "facts_found": 1, "facts": 7, "quotes": ["\u201c~20\u201330\u202f% reduction in\u202fp95 latency observed in production under typical traffic patterns.\u201d", null, null, null, null, null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0477", "correct": false, "facts_found": 0, "facts": 4, "quotes": [null, null, null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0078", "correct": false, "facts_found": 1, "facts": 2, "quotes": ["The MVP limits the panel to **one** pinned anchor per workspace.", null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0463", "correct": true, "facts_found": 1, "facts": 1, "quotes": ["The lunch\u2011bracket foosball tournament is scheduled to start at **12:30\u202fpm** on Friday."], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0487", "correct": true, "facts_found": 1, "facts": 1, "quotes": ["The passages you provided do not contain the information you\u2019re asking for. They do not describe a full JSON schema for a 409 error that includes a `resume_details` field, nor do they explain how a `kv_crc` value inside a v2 resume token is computed."], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0031", "correct": false, "facts_found": 0, "facts": 4, "quotes": [null, null, null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0186", "correct": false, "facts_found": 0, "facts": 2, "quotes": [null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0026", "correct": false, "facts_found": 0, "facts": 2, "quotes": [null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0492", "correct": true, "facts_found": 1, "facts": 1, "quotes": ["The specific GL account to post that surcharge to is **not mentioned** in the provided documents."], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0264", "correct": false, "facts_found": 0, "facts": 3, "quotes": [null, null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0276", "correct": false, "facts_found": 0, "facts": 5, "quotes": [null, null, null, null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0181", "correct": false, "facts_found": 0, "facts": 4, "quotes": [null, null, null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0055", "correct": false, "facts_found": 1, "facts": 2, "quotes": [null, "Redwood committed to a **365\u2011day audit\u2011log retention** period for pilot customers during the 2027 API model migration."], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0195", "correct": false, "facts_found": 0, "facts": 5, "quotes": [null, null, null, null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0081", "correct": false, "facts_found": 3, "facts": 4, "quotes": ["**GREEN tier:** 30\u202fseconds", "**AMBER tier:** 2\u202fminutes", "**RED tier:** 10\u202fminutes", null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0187", "correct": false, "facts_found": 2, "facts": 3, "quotes": [null, "**Create an incident ticket** \u2013 auto\u2011generate a ticket with the warning data, timestamps, and affected tenants.", "**Escalate to on\u2011call** \u2013 send a pager/Slack alert to the on\u2011call rotation with the incident details and the safety\u2011lead notification."], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0174", "correct": false, "facts_found": 0, "facts": 11, "quotes": [null, null, null, null, null, null, null, null, null, null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0214", "correct": false, "facts_found": 0, "facts": 2, "quotes": [null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0004", "correct": false, "facts_found": 4, "facts": 6, "quotes": ["The GCP team advised that if a new subscription entitlement hasn\u2019t propagated yet, the onboarding UI should **display a \u201cpending\u201d state** rather than a hard error.", "The GCP team advised that if a new subscription entitlement hasn\u2019t propagated yet, the onboarding UI should **display a \u201cpending\u201d state** rather than a hard error.", null, "They suggested showing a message such as \u201cWe\u2019re still syncing your subscription, retry in a few minutes\u201d (with a refresh button) so the user can wait and retry without being blocked.", "They suggested showing a message such as \u201cWe\u2019re still syncing your subscription, retry in a few minutes\u201d (with a refresh button) so the user can wait and retry without being blocked.", null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0239", "correct": false, "facts_found": 1, "facts": 4, "quotes": ["| **SOC\u202f2 Type\u202fII report (or ongoing audit schedule)** | Evidence that the vendor\u2019s controls meet SOC\u202f2 Type\u202fII requirements. |", null, null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0022", "correct": false, "facts_found": 0, "facts": 3, "quotes": [null, null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0363", "correct": false, "facts_found": 0, "facts": 11, "quotes": [null, null, null, null, null, null, null, null, null, null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0354", "correct": false, "facts_found": 0, "facts": 12, "quotes": [null, null, null, null, null, null, null, null, null, null, null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0475", "correct": false, "facts_found": 0, "facts": 4, "quotes": [null, null, null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0496", "correct": true, "facts_found": 1, "facts": 1, "quotes": ["The internal documents you provided do not contain any information about Microsoft\u202fTeams integration, Adaptive\u202fCards, or a payload schema for sending Incident\u202fBot\u202fv2 context cards to Teams. Therefore, I cannot answer that question based on the given passages."], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0013", "correct": false, "facts_found": 0, "facts": 10, "quotes": [null, null, null, null, null, null, null, null, null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0120", "correct": false, "facts_found": 0, "facts": 3, "quotes": [null, null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0237", "correct": true, "facts_found": 3, "facts": 3, "quotes": ["average sustained utilization across the guaranteed GPUs is at least 65\u202f% over a 7\u2011day rolling window", "average sustained utilization across the guaranteed GPUs is at least 65\u202f% over a 7\u2011day rolling window", "after the week\u20114 time\u2011gate"], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0084", "correct": true, "facts_found": 1, "facts": 1, "quotes": ["The goal is to cut the product\u2011manager\u2019s first\u2011touch consolidation time for high\u2011touch enterprise requests to **under 90\u202fminutes per ask**."], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0127", "correct": false, "facts_found": 0, "facts": 5, "quotes": [null, null, null, null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0010", "correct": false, "facts_found": 0, "facts": 5, "quotes": [null, null, null, null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0411", "correct": false, "facts_found": 4, "facts": 5, "quotes": [null, null, null, null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0194", "correct": false, "facts_found": 0, "facts": 6, "quotes": [null, null, null, null, null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0474", "correct": false, "facts_found": 3, "facts": 5, "quotes": ["| **Continuous batching** | The GPU\u2011optimized runtime batches requests continuously to maximize throughput. |", "| **Continuous batching** | The GPU\u2011optimized runtime batches requests continuously to maximize throughput. |", "| **KV / prefix caching** | A key\u2011value cache (and prefix cache) is used to reduce token\u2011generation latency and cost. |", null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0256", "correct": false, "facts_found": 0, "facts": 3, "quotes": [null, null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0459", "correct": true, "facts_found": 1, "facts": 1, "quotes": ["The payment deadline was **2026\u201103\u201105 at 17:00\u202fUTC**."], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0136", "correct": false, "facts_found": 0, "facts": 3, "quotes": [null, null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0435", "correct": false, "facts_found": 1, "facts": 2, "quotes": ["Three weekly status updates for Project\u202fOrion were marked \u201cAt\u202fRisk.\u201d", null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0225", "correct": false, "facts_found": 0, "facts": 4, "quotes": [null, null, null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0233", "correct": false, "facts_found": 0, "facts": 3, "quotes": [null, null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0372", "correct": false, "facts_found": 4, "facts": 13, "quotes": [null, "`409 Conflict`", "```json{ \"error\":{ \"code\":\"residency_policy_violation\", \"message\":\"Request blocked by data residency policy.\", \"details\":{ \"allowed_regions\":[\u2026], \"selected_region\":\"us-east-1\", \"primary_region\":\"eu-west-1\", \"policy_id\":\u2026 }, \"help_url\":\"https://docs.redwoodinference.com/residency\", \"request_id\":\"req_\u2026\"} }```", null, null, null, null, "the stream is **not** started; the gateway returns the JSON error immediately", null, null, "The SDK maps the HTTP 409 + `error.code=residency_policy_violation` to a typed exception `ResidencyPolicyViolationError`.", null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0380", "correct": false, "facts_found": 2, "facts": 5, "quotes": [null, null, "* The telemetry flag is **off by default** (`REDWOOD_TEMPLATE_TELEMETRY=0`).", "* Consequently, the templates do **not** inject the `X-Redwood-Template` or `X-Redwood-Template-Version` headers, so requests pass through strict corporate proxies without being rejected.", null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0221", "correct": false, "facts_found": 0, "facts": 2, "quotes": [null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0358", "correct": false, "facts_found": 0, "facts": 20, "quotes": [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0303", "correct": false, "facts_found": 0, "facts": 3, "quotes": [null, null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0282", "correct": false, "facts_found": 0, "facts": 4, "quotes": [null, null, null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0458", "correct": true, "facts_found": 2, "facts": 2, "quotes": ["Facilities should water common\u2011area snake plants and ZZ plants every **4\u20136 weeks**.", "Facilities should water common\u2011area snake plants and ZZ plants every **4\u20136 weeks**."], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0388", "correct": false, "facts_found": 6, "facts": 10, "quotes": [null, null, null, null, null, null, null, null, null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0305", "correct": false, "facts_found": 0, "facts": 3, "quotes": [null, null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0217", "correct": false, "facts_found": 0, "facts": 3, "quotes": [null, null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0325", "correct": false, "facts_found": 6, "facts": 7, "quotes": ["Full\u2011tenant SSO", "Tenant routing / per\u2011tenant network plumbing", null, "SMS/TOTP deferred to v1", "Embedding\u2011cache (scoped)", "Quantization work (quantized model fallback)", "Minimal 2FA email flow (email\u2011only, SMS/TOTP deferred to v1)"], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0285", "correct": false, "facts_found": 0, "facts": 10, "quotes": [null, null, null, null, null, null, null, null, null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0338", "correct": false, "facts_found": 0, "facts": 3, "quotes": [null, null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0234", "correct": false, "facts_found": 0, "facts": 3, "quotes": [null, null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0146", "correct": false, "facts_found": 0, "facts": 5, "quotes": [null, null, null, null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0247", "correct": false, "facts_found": 0, "facts": 3, "quotes": [null, null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0454", "correct": true, "facts_found": 1, "facts": 1, "quotes": ["The vendor deep\u2011clean of the 4th\u2011floor office kitchen refrigerator is scheduled for **2025\u201106\u201114**."], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0319", "correct": false, "facts_found": 0, "facts": 3, "quotes": [null, null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0115", "correct": false, "facts_found": 0, "facts": 5, "quotes": [null, null, null, null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0408", "correct": true, "facts_found": 10, "facts": 10, "quotes": ["**409\u202fConflict**", "a **dedicated idempotency key** is now required for every rollback call (the key is stored together with the actor ID, scope hash, and target version, and is valid for 24\u202fhours).", "the **rollouts\u2011service** must emit the canonical audit events.", "the audit events are keyed by the **idempotency\u2011key** (plus the actor ID / scope hash that uniquely identifies the rollback operation).", null, null, null, null, null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0058", "correct": false, "facts_found": 0, "facts": 1, "quotes": [null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0254", "correct": false, "facts_found": 6, "facts": 12, "quotes": [null, "Indie dev shop (founder + 2 engineers) building a collaborative coding assistant plugin for their web IDE.", null, "**API secret management** \u2013 struggling to keep secrets safe in a serverless front\u2011end environment.", "**UI responsiveness** \u2013 pushing hard for incremental (streaming) responses to keep the editor snappy.", "**Cost control** \u2013 wants cheap usage and a starter credit before moving from prototype to a paid plan.", null, null, "**Cost control** \u2013 wants cheap usage and a starter credit before moving from prototype to a paid plan.", null, "**Cost control** \u2013 wants cheap usage and a starter credit before moving from prototype to a paid plan.", null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0480", "correct": false, "facts_found": 0, "facts": 1, "quotes": [null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0086", "correct": true, "facts_found": 5, "facts": 5, "quotes": ["Apple\u202fSilicon MacBooks that return from a logic\u2011board repair can get stuck in the first\u2011boot DEP/MDM flow because a legacy, third\u2011party kernel extension (the old VPN client kext) is still present on the corporate image.", "When the device boots after the board swap, the kext loads before the network stack is fully initialized.", "The device checks in with DEP", "the MDM agent cannot complete the profile push (`com.redwood.mdm:install-profile` stalls at 98\u202f%)", "The SSO certificate/profile never installs because the network connection required for the MDM push never becomes ready."], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0179", "correct": false, "facts_found": 0, "facts": 7, "quotes": [null, null, null, null, null, null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0050", "correct": false, "facts_found": 0, "facts": 3, "quotes": [null, null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0153", "correct": false, "facts_found": 0, "facts": 2, "quotes": [null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0429", "correct": true, "facts_found": 8, "facts": 8, "quotes": ["There is no per\u2011request `enable_tool_signal` flag exposed on the public OpenAI\u2011compatible surface.", "tool\u2011signal is automatically enabled whenever tool calls are present (either emitted by the model or included in the request)", "Private deployments can disable it via server config (`openai_compat.tool_signal_enabled=false`)", "openai_compat.tool_signal_enabled=false", null, null, null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0288", "correct": false, "facts_found": 0, "facts": 1, "quotes": [null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0347", "correct": false, "facts_found": 2, "facts": 6, "quotes": [null, null, "if any are missing it stops early and outputs an error such as \u201cno matches for kind \u2026\u201d.", null, "Report the missing CRDs explicitly", null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0213", "correct": false, "facts_found": 0, "facts": 4, "quotes": [null, null, null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0107", "correct": false, "facts_found": 1, "facts": 2, "quotes": ["SCIM provisioning is non\u2011negotiable", null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0192", "correct": false, "facts_found": 0, "facts": 4, "quotes": [null, null, null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0342", "correct": false, "facts_found": 3, "facts": 10, "quotes": [null, null, null, "> \u201cRedwood uses envelope encryption. Data is encrypted with a data\u2011encryption key (DEK) that is wrapped by a customer\u2011managed key\u2011encryption key (KEK) in the customer\u2019s KMS/HSM.", "> For active workloads, Redwood may keep a short\u2011lived, process\u2011local copy of the DEK in memory (default TTL\u202f=\u202f10\u202fmin) to serve requests efficiently.", "> If the customer\u2019s KMS becomes unavailable, Redwood will not attempt to derive a new DEK without a KMS call. In that case the service will return a clear \u201cservice unavailable\u201d error (HTTP\u202f503) rather than attempting to decrypt with stale or guessed keys.", null, null, null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0080", "correct": false, "facts_found": 1, "facts": 6, "quotes": [null, null, "- **Shift a small percentage (e.g., 5\u201310\u202f%) of traffic** to a stable, non\u2011aggressive profile.", null, null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0403", "correct": false, "facts_found": 6, "facts": 7, "quotes": ["```", "Checkpoints are emitted **every ~512 tokens** (the default cadence).", "Checkpoints are kept for **3\u202fhours** before expiring.", null, null, null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0034", "correct": false, "facts_found": 2, "facts": 3, "quotes": ["The micro\u2011rail state is encoded in the URL as a query parameter:", "`?micro=tool:rollout` (e.g., `?micro=tool:rollout`).", null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0464", "correct": false, "facts_found": 0, "facts": 1, "quotes": [null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0331", "correct": false, "facts_found": 1, "facts": 2, "quotes": ["The incident involved the **redwood\u2011open\u2011gpt\u20113.5\u2011v1** rollout.", null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0476", "correct": true, "facts_found": 3, "facts": 3, "quotes": ["Redwood differentiates itself by offering **deterministic, observable, and policy\u2011driven graceful degradation** that is baked into the platform\u2014no extra engineering lift, no manual rollbacks, and clear, auditable outcomes for every failure scenario.", "**Policy\u2011driven routing** \u2013 automatically routes traffic by latency, cost, or customer tier and falls back to a compatible model family when a region or capacity is degraded. ... **Multi\u2011region, automatic failover** \u2013 routes to other regions on outage, with configurable latency/cost priorities. ... **Tiered model fallbacks** \u2013 steps down to lower\u2011fidelity or latency\u2011first variants in a controlled, \u201cstair\u2011case\u201d manner.", "Keeps the most valuable traffic online without manual intervention."], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0229", "correct": false, "facts_found": 0, "facts": 4, "quotes": [null, null, null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0243", "correct": false, "facts_found": 0, "facts": 3, "quotes": [null, null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0152", "correct": false, "facts_found": 0, "facts": 2, "quotes": [null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0092", "correct": false, "facts_found": 1, "facts": 3, "quotes": [null, null, "The planned traffic ramp was **10\u202f% \u2192 50\u202f% \u2192 100\u202f%**"], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0173", "correct": false, "facts_found": 0, "facts": 4, "quotes": [null, null, null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0074", "correct": true, "facts_found": 3, "facts": 3, "quotes": ["The v1 chat compatibility layer validates the tool/function schema that is sent in the request.", "If the schema is invalid (e.g., a parameter type mismatch such as a string where an integer is required), the request is rejected", "with an HTTP **422 Unprocessable Entity** status"], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0157", "correct": false, "facts_found": 0, "facts": 2, "quotes": [null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0091", "correct": false, "facts_found": 0, "facts": 1, "quotes": [null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0385", "correct": false, "facts_found": 6, "facts": 15, "quotes": [null, null, null, null, "1. **Silence paging** for the remainder of the day (1\u202fh) to stop the noise.", null, null, null, null, null, null, null, null, null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0447", "correct": false, "facts_found": 0, "facts": 22, "quotes": [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0196", "correct": false, "facts_found": 0, "facts": 4, "quotes": [null, null, null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0316", "correct": false, "facts_found": 0, "facts": 3, "quotes": [null, null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0035", "correct": false, "facts_found": 0, "facts": 1, "quotes": [null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0144", "correct": true, "facts_found": 1, "facts": 1, "quotes": ["7\u202f% decrease in end\u2011to\u2011end median latency"], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0326", "correct": false, "facts_found": 1, "facts": 2, "quotes": ["REGION\u2011A to REGION\u2011B", null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0341", "correct": false, "facts_found": 4, "facts": 10, "quotes": [null, null, "The 429 responses you saw had the reason code **\u201coverload_shed\u201d** (and occasionally \u201coverload_protection_admission\u201d), indicating that the requests were being rejected by the burst\u2011admission logic rather than by a quota limit.", "indicating that the requests were being rejected by the burst\u2011admission logic rather than by a quota limit.", "A **temporary burst\u2011allowance exception** was granted for Proxima Bank\u2019s enterprise tier. ... This exception increases the burst budget for the affected routes (/v1/chat/completions and /v1/embeddings) for the next few weeks, allowing the customer to continue sending bursty traffic without triggering the overload\u2011protection admission.", null, null, "Check the enterprise\u2011tier latency metrics (p95/p99) on the SLO dashboard for the us\u2011east region; they should stay below the SLA thresholds. ... Verify that the 429 error rate for the enterprise tier does not exceed the allowed SLO error budget.", null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0041", "correct": true, "facts_found": 2, "facts": 2, "quotes": ["Cross\u2011region failover is **not enabled by default** for the hosted endpoint.", "automatic cross\u2011region replication or failover only occurs if the customer explicitly opts in."], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0235", "correct": false, "facts_found": 0, "facts": 4, "quotes": [null, null, null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0270", "correct": true, "facts_found": 5, "facts": 5, "quotes": ["NordBank\u202fAB", "The temporary sign\u2011off allowed normal EU processing but permitted traffic to switch to a US site only during disaster\u2011recovery drills or when the EU cluster was degraded", "with payload logging disabled.", "2025\u201102\u201113", "2025\u201102\u201119"], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0079", "correct": false, "facts_found": 2, "facts": 4, "quotes": [null, null, "The note suggested adding a **10\u202f% reserved burst capacity for their peak windows**", "and **enabling KV\u2011prefix caching on the main inference route**"], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0324", "correct": false, "facts_found": 0, "facts": 3, "quotes": [null, null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0199", "correct": false, "facts_found": 0, "facts": 3, "quotes": [null, null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0349", "correct": false, "facts_found": 2, "facts": 9, "quotes": [null, null, null, null, null, null, null, "- **Updated eu\u2011west lifecycle\u2011trigger config** to use the **regional event\u2011bus endpoint** and rotated the service token scope | `lifecycle-trigger` deployment in eu\u2011west | Restored ability to publish lifecycle events to the correct event bus, re\u2011enabling email sends.", "- **Backfill job** to enqueue missed \u201cEmail #1 (Welcome / Create API key)\u201d for eu\u2011west signups that occurred 01/29\u201301/31 | One\u2011off job run after config fix | Re\u2011sent the missing welcome emails to affected accounts."], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0160", "correct": false, "facts_found": 3, "facts": 5, "quotes": [null, "The change was the **int8 weight prepack module** (src/runtime/kernel/int8_weight_prepack.cc/h)", null, "eliminating intermediate dequant tensors", "reducing GPU memory use while improving first\u2011token latency."], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0407", "correct": false, "facts_found": 5, "facts": 12, "quotes": [null, null, null, null, null, null, null, null, null, null, null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0210", "correct": false, "facts_found": 0, "facts": 8, "quotes": [null, null, null, null, null, null, null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0483", "correct": true, "facts_found": 1, "facts": 1, "quotes": ["The passages provided do not contain any information about the public blockchain network, smart contract address, or auditor verification process for the admin activity chronicle\u2019s daily Merkle\u2011root anchoring."], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0007", "correct": false, "facts_found": 0, "facts": 3, "quotes": [null, null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0090", "correct": false, "facts_found": 0, "facts": 1, "quotes": [null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0446", "correct": false, "facts_found": 2, "facts": 4, "quotes": ["Northwind Analytics has also reported timeouts when using the JSON\u2011schema structured output feature on the hosted API.", "Northwind Analytics has also reported timeouts when using the JSON\u2011schema structured output feature on the hosted API.", null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0061", "correct": false, "facts_found": 0, "facts": 3, "quotes": [null, null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0472", "correct": false, "facts_found": 1, "facts": 2, "quotes": ["as the LLM ecosystem expands, the competitive advantage moves from owning or accessing the best model to being able to serve those models reliably and cost\u2011effectively ... from model custody to serving (predictable latency, cost, and operational controls)", null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0272", "correct": false, "facts_found": 0, "facts": 1, "quotes": [null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0176", "correct": false, "facts_found": 0, "facts": 3, "quotes": [null, null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0083", "correct": false, "facts_found": 0, "facts": 5, "quotes": [null, null, null, null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0082", "correct": false, "facts_found": 0, "facts": 2, "quotes": [null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0030", "correct": false, "facts_found": 2, "facts": 4, "quotes": ["The console feature that compares canary or A\u2011B cohorts and links metric anomalies to request traces is gated by a feature flag that allows **Dedicated tenants** to be included in the beta.", "The console feature that compares canary or A\u2011B cohorts and links metric anomalies to request traces is gated by a feature flag that allows **Dedicated tenants** to be included in the beta.", null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0396", "correct": false, "facts_found": 7, "facts": 8, "quotes": ["After the key was rotated the Console was still pulling data from a **legacy cache prefix (v1)** that is keyed by the old `api_key_id`. ... Because the rotation job does not invalidate those v1 cache entries, the ad\u2011hoc query keeps returning request IDs and trace links that reference the previous key, and the trace URLs resolve to 404s or to traces that belong to the old key.", null, "On 2026\u201103\u201111\u202f02:32\u202fUTC, SRE manually flushed the legacy cache for the affected org on `redis\u2011cluster\u2011prod\u20113` (keys matching `v1:org:brighthealth\u2011ai:*`). This forced the Console to read fresh data from the live index, temporarily restoring correct request IDs and trace links.", null, null, null, null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0087", "correct": false, "facts_found": 0, "facts": 1, "quotes": [null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0241", "correct": false, "facts_found": 0, "facts": 7, "quotes": [null, null, null, null, null, null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0485", "correct": true, "facts_found": 1, "facts": 1, "quotes": ["I\u2019m sorry, but none of the provided passages contain information about the CSRL \u201cdelayed_with_handover\u201d admission response, its queue token format, or the signing/validation mechanism used to prevent cross\u2011tenant or cross\u2011region replay."], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0484", "correct": true, "facts_found": 1, "facts": 1, "quotes": ["The passages provided do not contain a complete mapping of `billing_tag` to Finance GL code (or cost center owner) for the Eval Budget Ledger, nor do they specify where that mapping is maintained."], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0103", "correct": false, "facts_found": 0, "facts": 2, "quotes": [null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0315", "correct": false, "facts_found": 1, "facts": 2, "quotes": [null, "**18\u202fseconds**"], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0300", "correct": false, "facts_found": 0, "facts": 2, "quotes": [null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0495", "correct": true, "facts_found": 1, "facts": 1, "quotes": ["The provided passages do not contain any information about the specific preferred vendors, model SKUs, or shipping capabilities for standing\u2011desk converter loaners in the Remote\u2011first Pilot."], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0240", "correct": false, "facts_found": 0, "facts": 4, "quotes": [null, null, null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0258", "correct": false, "facts_found": 1, "facts": 6, "quotes": [null, null, null, null, "disk\u2011backed cache\u2011write pressure", null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0304", "correct": false, "facts_found": 2, "facts": 3, "quotes": ["PayRight\u2019s initial request was a **24\u2011hour** incident\u2011notification window.", "Redwood\u2019s final wording offered a **48\u2011hour** notification window for incidents affecting personal data.", null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0093", "correct": false, "facts_found": 0, "facts": 2, "quotes": [null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0224", "correct": true, "facts_found": 2, "facts": 2, "quotes": ["Use **`tokenized_actor_id`** instead of a person\u2019s email address.", "Use **`tokenized_actor_id`** instead of a person\u2019s email address."], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0180", "correct": false, "facts_found": 0, "facts": 3, "quotes": [null, null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0404", "correct": false, "facts_found": 5, "facts": 7, "quotes": [null, "**60\u202f%**", "**2048 tokens**", "Set a per\u2011request header that tags the cache\u2011precision version (e.g., `cache-precision-version`).  If the value in the header does **not** match the precision that the runtime is currently using, the runtime will treat the request as a cache miss and will either re\u2011encode the KV cache on the fly or invalidate the local cache and fetch a cold cache.  This effectively forces the request to bypass any cached KV entries.", null, null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0037", "correct": false, "facts_found": 0, "facts": 4, "quotes": [null, null, null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0417", "correct": false, "facts_found": 2, "facts": 6, "quotes": [null, null, null, null, null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0375", "correct": false, "facts_found": 0, "facts": 13, "quotes": [null, null, null, null, null, null, null, null, null, null, null, null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0377", "correct": false, "facts_found": 0, "facts": 15, "quotes": [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0366", "correct": false, "facts_found": 0, "facts": 7, "quotes": [null, null, null, null, null, null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0218", "correct": false, "facts_found": 0, "facts": 2, "quotes": [null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0441", "correct": false, "facts_found": 0, "facts": 45, "quotes": [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0310", "correct": false, "facts_found": 0, "facts": 2, "quotes": [null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0330", "correct": false, "facts_found": 0, "facts": 2, "quotes": [null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0108", "correct": false, "facts_found": 0, "facts": 1, "quotes": [null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0246", "correct": false, "facts_found": 0, "facts": 2, "quotes": [null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0320", "correct": false, "facts_found": 0, "facts": 3, "quotes": [null, null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0383", "correct": true, "facts_found": 8, "facts": 8, "quotes": ["The IdP\u2019s AD\u2011connector upgrade caused the **\u201cgroups\u201d** SAML attribute to be exported with a leading UTF\u20118 BOM (bytes\u202fEF\u202fBB\u202fBF)", "As a result the first group value became an empty string, so the admin group (the first entry) never matched any role\u2011binding and the user was denied with a 403", "The identity\u2011proxy was updated to run a Unicode normalisation step that **strips the BOM and other control characters** from each group value before the split/trim routine.", null, null, null, null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0100", "correct": false, "facts_found": 0, "facts": 4, "quotes": [null, null, null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0012", "correct": false, "facts_found": 0, "facts": 4, "quotes": [null, null, null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0019", "correct": false, "facts_found": 2, "facts": 3, "quotes": [null, "The bridge was set to **NAT mode** (instead of passthrough), causing it to rewrite client source IPs.", "The bridge was set to **NAT mode** (instead of passthrough), causing it to rewrite client source IPs."], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0336", "correct": false, "facts_found": 0, "facts": 2, "quotes": [null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0190", "correct": false, "facts_found": 0, "facts": 2, "quotes": [null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0390", "correct": false, "facts_found": 5, "facts": 13, "quotes": [null, null, null, null, null, null, null, null, null, null, null, null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0365", "correct": false, "facts_found": 0, "facts": 26, "quotes": [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0062", "correct": true, "facts_found": 3, "facts": 3, "quotes": ["GET /v1/traces/{id}?level=grouped|full&time_window=start,end", "`level` \u2013 query parameter that can be `grouped` (returns aggregation metadata for each group) or `full` (returns the complete trace).", "`time_window` \u2013 optional start and end timestamps to limit the returned span data."], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0386", "correct": true, "facts_found": 7, "facts": 7, "quotes": ["A refactor of the autoscaler\u2019s PromQL query changed the label used for matching from `cluster_id` to `cluster`.", "Some clusters only emitted the `cluster_id` label, so the query returned no series for those clusters, preventing any scale\u2011out decisions.", "A hotfix was applied that restored the original label compatibility (re\u2011adding `cluster_id` matching) and added a fallback query to be used when no series are returned.", null, null, null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0311", "correct": false, "facts_found": 0, "facts": 3, "quotes": [null, null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0382", "correct": false, "facts_found": 12, "facts": 14, "quotes": ["The root cause was a deduplication bug in the usage exporter.", "A deduplication bug in the usage exporter treated retried streaming chunks as distinct completions when the request ID changed across retry boundaries", "causing the export to over\u2011count tokens.", "Paused export generation at 18:05\u202fUTC.", null, "Backfilled the correct data after the logic fix. ... Resumed exports with corrected logic at 22:10\u202fUTC.", "Add a reconciliation job that compares the invoice counter vs the export counter per workspace per day, flagging drifts >\u202f0.5\u202f%", "Fix the usage exporter deduplication logic to use a stable trace ID across retries", "Add a contract test in the usage pipeline for streaming retry semantics", null, null, null, null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0400", "correct": false, "facts_found": 5, "facts": 9, "quotes": [null, null, null, null, null, null, null, null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0014", "correct": false, "facts_found": 0, "facts": 3, "quotes": [null, null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0461", "correct": false, "facts_found": 3, "facts": 4, "quotes": ["The kitchen\u2011fridge cleanup is scheduled **every Friday at 4\u202fpm**", "**Checks** items that have been opened for more than 14\u202fdays; if they look or smell off, they are discarded", "The kitchen\u2011fridge cleanup is scheduled **every Friday at 4\u202fpm**.  <br>During that quick tidy the team:", "**Wipes** counters and the fridge interior."], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0395", "correct": false, "facts_found": 5, "facts": 8, "quotes": [null, null, null, null, null, null, null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0274", "correct": false, "facts_found": 0, "facts": 2, "quotes": [null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0294", "correct": false, "facts_found": 0, "facts": 7, "quotes": [null, null, null, null, null, null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0024", "correct": true, "facts_found": 1, "facts": 1, "quotes": ["The default time limit for automatically expiring guest or contractor accounts is **30 days**."], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0335", "correct": false, "facts_found": 1, "facts": 2, "quotes": ["Tanya Bennett, CPO", null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0075", "correct": false, "facts_found": 0, "facts": 2, "quotes": [null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0455", "correct": true, "facts_found": 2, "facts": 2, "quotes": ["Sneakers are acceptable for the first few weeks of the company summer softball league", "cleats are optional and not required right away"], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0442", "correct": false, "facts_found": 0, "facts": 46, "quotes": [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0219", "correct": false, "facts_found": 0, "facts": 1, "quotes": [null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0398", "correct": false, "facts_found": 9, "facts": 13, "quotes": [null, null, "Add the `entitlements` claim to the JWT (even as an empty array)", "modify the policy to explicitly deny when the claim is absent", "A change was made to the policy evaluator so that a missing claim in a `not_in` expression is treated as an empty set", null, null, null, null, null, null, null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0088", "correct": false, "facts_found": 0, "facts": 1, "quotes": [null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0191", "correct": false, "facts_found": 0, "facts": 3, "quotes": [null, null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0113", "correct": false, "facts_found": 0, "facts": 5, "quotes": [null, null, null, null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0345", "correct": false, "facts_found": 5, "facts": 16, "quotes": ["We can commit that all Customer Content (prompts, outputs, model weights, etc.) is processed and stored within the customer\u2011selected U.S. region/VPC.", "We explicitly avoid an absolute \u201cno bytes ever leave the U.S.\u201d clause so that support, telemetry, and backup operations can still be performed in a compliant manner.", null, null, "Instead, we provide a fully\u2011auditable export mechanism (e.g., S3\u2011object\u2011lock/WORM or signed\u2011manifest bundles) that allows Trident to ingest the logs into its own SIEM or storage and retain them for 7\u202fyears (or longer) under Trident\u2019s control.", "Attach the PDF \u201credwood\u2011soc2\u2011summary.pdf\u201d (see passage\u202f4).", null, null, "Provide a sample export schema (JSON/CSV) and a short guide on how to use the export hooks.", null, null, null, null, null, null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0139", "correct": true, "facts_found": 1, "facts": 1, "quotes": ["The prospect set a **5\u202f% false\u2011positive tolerance** for the PR\u2011review assistant\u2019s suggested code\u2011review comments (FP rate\u202f\u2264\u202f5\u202f% on the blind test set)."], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0009", "correct": false, "facts_found": 0, "facts": 5, "quotes": [null, null, null, null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0426", "correct": false, "facts_found": 4, "facts": 7, "quotes": [null, null, null, null, null, null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0419", "correct": false, "facts_found": 5, "facts": 6, "quotes": [null, null, null, null, null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0172", "correct": false, "facts_found": 1, "facts": 3, "quotes": ["**`x-client-type: web-prod`**", null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0323", "correct": false, "facts_found": 1, "facts": 2, "quotes": ["The issue that was filed after **two customer escalations** is **[2] \u201cCustomer escalation: SSO group sync led to permission\u2011denied and over\u2011permission edge cases.\u201d**", null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0393", "correct": false, "facts_found": 4, "facts": 9, "quotes": [null, null, null, null, null, null, null, null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0250", "correct": false, "facts_found": 1, "facts": 2, "quotes": [null, "After a demand spike, any subsequent spikes that occur within 30\u202fminutes are treated as part of the same billable overage event."], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0060", "correct": false, "facts_found": 0, "facts": 3, "quotes": [null, null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0379", "correct": false, "facts_found": 0, "facts": 16, "quotes": [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0422", "correct": false, "facts_found": 2, "facts": 7, "quotes": [null, null, null, null, null, null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0043", "correct": false, "facts_found": 1, "facts": 5, "quotes": [null, null, null, null, "Once the routing table was updated, the P99 latency returned to normal levels."], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0183", "correct": false, "facts_found": 0, "facts": 6, "quotes": [null, null, null, null, null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0329", "correct": false, "facts_found": 0, "facts": 2, "quotes": [null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0339", "correct": true, "facts_found": 4, "facts": 4, "quotes": [">\u202f0.5\u202f% | 2\u202fhours | **Included** ... So the warn level fires when the absolute drift exceeds 0.5\u202f% for a 2\u2011hour window", ">\u202f1.0\u202f% | 1\u202fhour ... the page level fires when it exceeds 1.0\u202f% for a 1\u2011hour window.", "**Included** ... The warn alert includes the `workspace_id` label", "Not included (aggregated by env/region only) ... the page alert does not."], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0427", "correct": false, "facts_found": 6, "facts": 7, "quotes": ["SHA\u2011256 hex digest of the string `PO_NUMBER|PO_LINE_UUID`", "`PO_NUMBER|PO_LINE_UUID` (lower\u2011case hex, no whitespace)", null, "Tuesdays by **07:00\u202fPT**.", null, null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0231", "correct": false, "facts_found": 0, "facts": 2, "quotes": [null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0141", "correct": false, "facts_found": 2, "facts": 3, "quotes": [null, "The target was to reduce the average router queue time for very short token sequences by 10\u202f% from the baseline of 28\u202fms", "aiming for approximately **25\u202fms**"], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0297", "correct": false, "facts_found": 0, "facts": 3, "quotes": [null, null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0215", "correct": false, "facts_found": 3, "facts": 5, "quotes": ["The Apple HTTP proxy (used in the corporate MDM) can insert an \u201cidle\u2011probe\u201d or a \u201cpath\u2011migration\u201d event that coalesces a delayed FIN with a keep\u2011alive.", null, "When this happens, the server receives a **partial close** (`partial_close=true`) and the final chunk of the SSE stream is sent just before the socket is torn down.", null, "The client therefore receives a few seconds of silence, then a truncated JSON fragment that ends mid\u2011token or mid\u2011JSON structure."], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0302", "correct": true, "facts_found": 3, "facts": 3, "quotes": ["AcmeSec should send the HEC endpoint, token, and schema to Sam Torres, who will wire the export, while Kevin will send the pricing quote.", "Sam Torres (Solutions) \u2013 coordinates the Splunk HEC push, configures the forwarder, and ensures field mapping", "Kevin (Sales\u2011Eng) \u2013 prepares the formal pricing quote for the 90\u2011day eval (including any dedicated\u2011pool options if needed)"], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0373", "correct": false, "facts_found": 3, "facts": 11, "quotes": [null, "For an \u201cUnknown\u201d type the mapping falls back to the default **SRE on\u2011call** team and the incident is labeled \u201cneeds\u2011mapping\u201d.", null, null, "The IC (or delegated responder) must set a definitive `incident_type`/`subtype` **within 10\u202fmin** of declaration for Sev\u202f0/1.", null, null, "The SLA timer begins **immediately** when the incident is declared in the tooling (incident\u2011bot).", null, null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0111", "correct": false, "facts_found": 0, "facts": 2, "quotes": [null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0121", "correct": false, "facts_found": 0, "facts": 1, "quotes": [null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0268", "correct": false, "facts_found": 0, "facts": 4, "quotes": [null, null, null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0142", "correct": false, "facts_found": 0, "facts": 4, "quotes": [null, null, null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0269", "correct": false, "facts_found": 0, "facts": 15, "quotes": [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0401", "correct": false, "facts_found": 4, "facts": 9, "quotes": [null, null, null, null, null, null, null, null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0201", "correct": false, "facts_found": 1, "facts": 3, "quotes": [null, null, "This reduced the cascading retries across downstream nodes."], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0350", "correct": false, "facts_found": 0, "facts": 9, "quotes": [null, null, null, null, null, null, null, null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0397", "correct": false, "facts_found": 6, "facts": 16, "quotes": [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0359", "correct": false, "facts_found": 4, "facts": 12, "quotes": [null, "| **HTTP status** | ADR\u2011022, Linear R1, Gateway PR | **409\u202fConflict** |", "| **Top\u2011level error code** | ADR\u2011022, Linear R3, Gateway PR | `residency_policy_violation` |", "2. **`error.code`** \u2013 SDKs should look for the top\u2011level code `residency_policy_violation`.", "\u2022 `residency_region_not_allowed`  <br>\u2022 `residency_cross_region_fallback_blocked`", null, null, null, null, null, null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0409", "correct": false, "facts_found": 7, "facts": 15, "quotes": [null, null, null, null, null, "A rollback/patch was applied to the affected Private clusters to halt the automatic KMS rotation during the window", null, null, null, null, null, null, null, null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0020", "correct": false, "facts_found": 0, "facts": 3, "quotes": [null, null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0077", "correct": false, "facts_found": 0, "facts": 1, "quotes": [null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0067", "correct": false, "facts_found": 0, "facts": 3, "quotes": [null, null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0348", "correct": false, "facts_found": 4, "facts": 11, "quotes": [null, null, "Smart Routing evaluates the tenant\u2019s fallback policy and, if allowed, attempts **exactly one** fallback according to the configured precedence", null, "The request is **not** passed to Smart Routing. ... No fallback is attempted.", "The gateway returns a terminal **503\u202fOVERLOADED** (with a `Retry\u2011After` header if configured).", null, null, null, null, "If you need this, let Support create the flag for you."], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0046", "correct": false, "facts_found": 0, "facts": 1, "quotes": [null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0036", "correct": false, "facts_found": 0, "facts": 7, "quotes": [null, null, null, null, null, null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0244", "correct": false, "facts_found": 1, "facts": 5, "quotes": [null, null, null, null, "As a result, the UI shows the request as \u201cApproved\u201d while the user still receives a forbidden error when accessing the privileged tool."], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0443", "correct": false, "facts_found": 0, "facts": 5, "quotes": [null, null, null, null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0337", "correct": false, "facts_found": 0, "facts": 2, "quotes": [null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0428", "correct": false, "facts_found": 3, "facts": 5, "quotes": [null, null, null, "| **10\u202fM \u2013 49.99\u202fM**   | $0.00072 per token (20\u202f% off baseline) | ... | **50\u202fM \u2013 199.99\u202fM**  | $0.00054 per token (40\u202f% off baseline) | ... | **200\u202fM+**           | $0.00045 per token (50\u202f% off baseline) |", null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0017", "correct": false, "facts_found": 0, "facts": 3, "quotes": [null, null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0096", "correct": false, "facts_found": 0, "facts": 4, "quotes": [null, null, null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0097", "correct": false, "facts_found": 0, "facts": 2, "quotes": [null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0095", "correct": true, "facts_found": 2, "facts": 2, "quotes": ["The repeatable probe harness defines **five** synthetic workload templates:", "1. **chat\u2011short**"], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0149", "correct": false, "facts_found": 0, "facts": 1, "quotes": [null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0124", "correct": false, "facts_found": 0, "facts": 1, "quotes": [null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0295", "correct": false, "facts_found": 0, "facts": 2, "quotes": [null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0163", "correct": false, "facts_found": 0, "facts": 2, "quotes": [null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0499", "correct": true, "facts_found": 1, "facts": 1, "quotes": ["The passages you provided do not contain any information about the current production settings for the `profiling.signals` Kafka topic (such as partition count or message retention time), nor do they reference an approval or change record for the most recent update."], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0306", "correct": false, "facts_found": 0, "facts": 3, "quotes": [null, null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0473", "correct": true, "facts_found": 4, "facts": 4, "quotes": ["Runs inside the customer\u2019s VPC or on\u2011prem network ... Offers an air\u2011gapped bundle for on\u2011prem deployments with network egress disabled by default.", "Runs inside the customer\u2019s VPC or on\u2011prem network; networking, routing, and encryption keys are under customer control.", "Supports customer\u2011managed KMS keys (AWS, GCP, Azure, or external HSM) with key wrapping and envelope encryption; Redwood does not retain key material.", "Request\u2011level audit events (request ID, timestamp, caller identity, model ID, etc.); logs can be forwarded to customer SIEM via S3/GCS/Kafka; default retention 90\u202fdays (configurable up to 180\u202fdays or longer)."], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0228", "correct": false, "facts_found": 3, "facts": 5, "quotes": ["Because the Wi\u2011Fi roam flips the Windows interface metrics, the system re\u2011routes the 10.x internal traffic through the wrong physical adapter.", null, null, "The WireGuard tunnel stays \u201cconnected\u201d (handshake still valid), but the OS\u2019s routing table now points the 10.10.0.0/16 subnet to the guest VLAN, so packets leave on the wrong network and are dropped.", "A reboot restores the correct metrics and routes."], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0148", "correct": false, "facts_found": 1, "facts": 3, "quotes": [null, null, "- **Go SDK:** **0.9.0**"], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0301", "correct": false, "facts_found": 0, "facts": 3, "quotes": [null, null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0399", "correct": false, "facts_found": 6, "facts": 13, "quotes": [null, null, null, "1. **Pause the canary rollout** \u2013 stopped new traffic from being sent to the failing canary.", null, null, null, null, null, null, null, null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0467", "correct": true, "facts_found": 6, "facts": 6, "quotes": ["hackathon\u20112025\u2011inference\u2011ui\u2011demo", "Next.js front\u2011end", "mock serverless backend", "simulates Redwood\u2019s batching behavior", "KV\u2011cache hits/misses, and token throughput", "can be run locally or deployed (e.g., to Vercel) for a quick demo"], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0449", "correct": false, "facts_found": 0, "facts": 4, "quotes": [null, null, null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0277", "correct": false, "facts_found": 3, "facts": 4, "quotes": ["**\u2264\u202f200\u202fms median**", null, "**<\u202f800\u202fms**", "2\u2011week hosted trial"], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0488", "correct": true, "facts_found": 1, "facts": 1, "quotes": ["The provided passages do not contain any information about the specific BIOS settings (such as Secure Boot, Above\u20114G Decoding, Resizable BAR, etc.) that are included in Redwood\u2019s \u201csafe mode boot\u201d profile for A100/H100 nodes, nor do they list default values for those settings."], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0440", "correct": false, "facts_found": 0, "facts": 28, "quotes": [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0064", "correct": true, "facts_found": 3, "facts": 3, "quotes": ["7\u202fdays to remediation (hot\u2011patch or emergency rollout)", "14\u202fdays to remediation", "30\u202fdays (next minor release)"], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0469", "correct": true, "facts_found": 2, "facts": 2, "quotes": ["The company considers **45\u201355\u202fdB** to be the normal ambient noise range in the cafeteria during daylight hours.", "For short\u2011term peaks at lunch, a maximum of **65\u202fdB** is allowed."], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0150", "correct": false, "facts_found": 0, "facts": 1, "quotes": [null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0448", "correct": false, "facts_found": 0, "facts": 3, "quotes": [null, null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0155", "correct": false, "facts_found": 0, "facts": 7, "quotes": [null, null, null, null, null, null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0056", "correct": false, "facts_found": 1, "facts": 2, "quotes": [null, "The team suspected that the shortened idle\u2011timeout on the load balancer was contributing to the NCCL watchdog timeouts and Xid errors after the driver update."], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0251", "correct": false, "facts_found": 1, "facts": 2, "quotes": [null, "For the interactive search, the target is an **80\u2013120\u202fms end\u2011to\u2011end latency** for the top\u2011ten similarity\u2011rerank results."], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0261", "correct": false, "facts_found": 0, "facts": 5, "quotes": [null, null, null, null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0164", "correct": false, "facts_found": 0, "facts": 3, "quotes": [null, null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0042", "correct": false, "facts_found": 0, "facts": 2, "quotes": [null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0047", "correct": false, "facts_found": 0, "facts": 2, "quotes": [null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0230", "correct": false, "facts_found": 0, "facts": 7, "quotes": [null, null, null, null, null, null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0279", "correct": false, "facts_found": 0, "facts": 2, "quotes": [null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0468", "correct": true, "facts_found": 1, "facts": 1, "quotes": ["kill -9 purr"], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0073", "correct": false, "facts_found": 0, "facts": 1, "quotes": [null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0412", "correct": false, "facts_found": 4, "facts": 5, "quotes": ["~96\u202f%", "~89\u202f%", null, null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0123", "correct": true, "facts_found": 1, "facts": 1, "quotes": ["72\u2011hour (3\u2011day) proof\u2011of\u2011concept"], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0114", "correct": true, "facts_found": 6, "facts": 6, "quotes": ["ClearSight\u2019s security lead defined PHI for this integration as any data that could be tied back to a patient", "- **Patient name**", "- **Date of birth (DOB)**", "- **Medical record number (MRN)**", "- **Invoice numbers**", "- **Full addresses**"], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0291", "correct": false, "facts_found": 0, "facts": 3, "quotes": [null, null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0098", "correct": true, "facts_found": 3, "facts": 3, "quotes": ["Redwood proposed **per\u2011tenant deterministic pseudonymization**: each tenant receives a unique KMS\u2011wrapped salt, and the trace/request ID is hashed with **HMAC\u2011SHA256 + that salt** and then truncated to 16\u202fbytes (base64). This keeps IDs consistent for correlation inside the tenant but prevents cross\u2011customer correlation.", "each tenant receives a unique KMS\u2011wrapped salt", "trace/request ID is hashed with **HMAC\u2011SHA256 + that salt** and then truncated to 16\u202fbytes (base64)"], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0033", "correct": false, "facts_found": 0, "facts": 1, "quotes": [null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0361", "correct": false, "facts_found": 0, "facts": 11, "quotes": [null, null, null, null, null, null, null, null, null, null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0167", "correct": false, "facts_found": 1, "facts": 2, "quotes": ["The configuration option added is **`allow_dind`** (or `allow_dind: true`) to let repositories explicitly allow Docker\u2011in\u2011Docker during the staged rollout.", null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0490", "correct": true, "facts_found": 1, "facts": 1, "quotes": ["I couldn\u2019t find any numeric BGP community values for the \u201credwood\u2011shield\u201d policy or specific MED/local\u2011preference values for failover scenarios in the passages you provided."], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0125", "correct": false, "facts_found": 0, "facts": 3, "quotes": [null, null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0171", "correct": false, "facts_found": 0, "facts": 2, "quotes": [null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0424", "correct": false, "facts_found": 5, "facts": 10, "quotes": [null, null, null, null, null, null, null, null, "| **Very Long** | 4,097+ tokens | L |", null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0253", "correct": false, "facts_found": 0, "facts": 2, "quotes": [null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0314", "correct": false, "facts_found": 0, "facts": 4, "quotes": [null, null, null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0001", "correct": true, "facts_found": 2, "facts": 2, "quotes": ["- **Per\u2011file (per\u2011part) limit:** **10\u202fMiB**", "- **Total request size limit:** **50\u202fMiB**"], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0321", "correct": false, "facts_found": 0, "facts": 2, "quotes": [null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0343", "correct": false, "facts_found": 4, "facts": 16, "quotes": [null, null, null, null, null, null, "The \u201c$/day\u201d estimate shown in ... Because the estimator fell back to the catalog price (see logs in passage\u202f4 and\u202f8) and did not use Arkadia\u2019s effective token price, the dollar estimate was inflated.", "Add a clear disclaimer ... that the \u201c$/day\u201d figure is a *compute\u2011cost estimate* based on the current token price and does **not** include discounts, credits, or committed\u2011use pricing.", null, null, null, "Add a \u201cbilling\u2011basis\u201d toggle ... or a link to the console\u2019s Usage Analytics page so users can compare apples\u2011to\u2011apples.", "Expose the price source ... in the API payload (e.g., `price_source: \"catalog_fallback\"` or `price_source: \"effective_token_price\"`).", null, null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0489", "correct": true, "facts_found": 1, "facts": 1, "quotes": ["I\u2019m sorry, but the provided passages do not contain that information."], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0423", "correct": false, "facts_found": 3, "facts": 5, "quotes": [null, null, null, null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0364", "correct": false, "facts_found": 0, "facts": 14, "quotes": [null, null, null, null, null, null, null, null, null, null, null, null, null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0205", "correct": false, "facts_found": 0, "facts": 6, "quotes": [null, null, null, null, null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0431", "correct": false, "facts_found": 0, "facts": 12, "quotes": [null, null, null, null, null, null, null, null, null, null, null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0369", "correct": false, "facts_found": 0, "facts": 9, "quotes": [null, null, null, null, null, null, null, null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0048", "correct": false, "facts_found": 0, "facts": 1, "quotes": [null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0008", "correct": true, "facts_found": 1, "facts": 1, "quotes": ["with a worst\u2011case limit of **under 10\u202fminutes**."], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0281", "correct": false, "facts_found": 0, "facts": 2, "quotes": [null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0413", "correct": false, "facts_found": 5, "facts": 8, "quotes": [null, null, "The infra manager approves terminating STALE\u2011ORPHAN test instances after the 72\u2011hour grace window.", "The infra manager approves terminating STALE\u2011\u2011ORPHAN test instances after the 72\u2011\u2011hour grace window.", null, null, null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0032", "correct": false, "facts_found": 0, "facts": 1, "quotes": [null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0134", "correct": false, "facts_found": 1, "facts": 2, "quotes": ["The brief p99 latency spikes on the hosted chat inference route during small burst traffic were suspected to be caused by a **KV\u2011cache eviction storm**.", null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0267", "correct": false, "facts_found": 0, "facts": 4, "quotes": [null, null, null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0444", "correct": false, "facts_found": 0, "facts": 43, "quotes": [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0227", "correct": false, "facts_found": 0, "facts": 3, "quotes": [null, null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0486", "correct": true, "facts_found": 1, "facts": 1, "quotes": ["The provided passages do not contain any information about how CO\u2082e is calculated, invoiced, or exposed in the Hosted API usage API/export schema."], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0283", "correct": false, "facts_found": 0, "facts": 3, "quotes": [null, null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0105", "correct": false, "facts_found": 0, "facts": 5, "quotes": [null, null, null, null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0328", "correct": false, "facts_found": 0, "facts": 2, "quotes": [null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0313", "correct": false, "facts_found": 1, "facts": 2, "quotes": [null, "The default request sampling rate for full emission\u2011span tracing is **0.5\u202f%** of all requests (cluster\u2011wide)."], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0162", "correct": false, "facts_found": 0, "facts": 5, "quotes": [null, null, null, null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0223", "correct": false, "facts_found": 3, "facts": 5, "quotes": ["an IAM policy tightening added attribute\u2011based conditional rules on service\u2011account impersonation roles.", null, null, "The new conditions caused the AWS\u202f\u2192\u202fGCP federation bridge to deny the service\u2011account impersonation", "This resulted in missing metrics and traces for about a day in the US\u202fEast and EU\u202fWest regions."], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0182", "correct": false, "facts_found": 0, "facts": 2, "quotes": [null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0052", "correct": true, "facts_found": 3, "facts": 3, "quotes": ["**High\u2011priority routes** (`route.metadata.telemetry.priority == high`) \u2013 **always sampled**.", "**Medium\u2011priority routes** \u2013 **probabilistic sample at 1\u202f%**.", "**Low\u2011priority routes** \u2013 **adaptive sampling** (rate\u2011limited with burst tokens)."], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0287", "correct": false, "facts_found": 0, "facts": 3, "quotes": [null, null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0242", "correct": false, "facts_found": 0, "facts": 1, "quotes": [null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0170", "correct": false, "facts_found": 0, "facts": 1, "quotes": [null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0351", "correct": false, "facts_found": 0, "facts": 11, "quotes": [null, null, null, null, null, null, null, null, null, null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0436", "correct": false, "facts_found": 2, "facts": 3, "quotes": ["The **Python SDK** has the highest number of customer\u2011reported auth\u2011related bug reports.", null, "- **SUP\u20114821**"], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0038", "correct": true, "facts_found": 2, "facts": 2, "quotes": ["median latency of 45\u202fms", "p95 latency of 120\u202fms"], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0374", "correct": false, "facts_found": 1, "facts": 13, "quotes": [null, null, null, null, "1. **Watchdog trigger count** \u2013 if the watchdog fires more than **5 times per hour** in the canary cluster.", null, null, null, null, null, null, null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0051", "correct": false, "facts_found": 0, "facts": 6, "quotes": [null, null, null, null, null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0159", "correct": false, "facts_found": 0, "facts": 2, "quotes": [null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0076", "correct": false, "facts_found": 5, "facts": 6, "quotes": ["Some newly\u2011provisioned Okta users are being denied access to the Model\u202fObservability metrics or dashboard because the RBAC role lookup in the auth\u2011service cannot match their group claims.", null, "The root cause is a recent Okta mapping change that switched the **group identifier type from a string to an integer**.", "when the token contains integer IDs (e.g., `[123456, 234567]`)", "The auth\u2011service\u2019s role\u2011index expects group IDs as strings", "the lookup fails and no roles are returned, resulting in a 403 response."], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0462", "correct": false, "facts_found": 4, "facts": 5, "quotes": ["The intermittent \u201cCard read error\u201d and brief freeze at the courtyard entrance badge kiosk were caused by a change in the vendor\u2019s NFC firmware (v1.4.2)", "that was deployed on 2025\u201103\u201102.", null, "The new firmware interacts poorly with certain badge batches,", "leading to the errors and temporary unresponsiveness."], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0309", "correct": false, "facts_found": 1, "facts": 3, "quotes": ["The deploy\u2011bot reported that the production site was successfully published:", null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0415", "correct": true, "facts_found": 10, "facts": 10, "quotes": ["`--do_sample` | `false`", "`--temperature` | `0.0`", "`--top_k` | `1`", "`--top_p` | `1.0`", "`--num_beams` | `1` (unless the suite explicitly tests beam search)", "`Explicit \\`torch.Generator\\` must be passed to the generation API`", "`Stable batching order \u2013 no data\u2011loader shuffling; examples sorted deterministically by \\`example_id\\``", null, null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0362", "correct": false, "facts_found": 0, "facts": 13, "quotes": [null, null, null, null, null, null, null, null, null, null, null, null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0273", "correct": false, "facts_found": 0, "facts": 3, "quotes": [null, null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0466", "correct": true, "facts_found": 2, "facts": 2, "quotes": ["Marcus\u202fChen volunteered to be the captain and help organize practices.", "Marcus\u202fChen volunteered to be the captain and help organize practices."], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0129", "correct": false, "facts_found": 2, "facts": 3, "quotes": [null, "The temporary workaround was to **force the locale to `en_US.UTF-8`** by setting the environment variables `LANG` and `LC_COLLATE` to `en_US.UTF-8`", "This wrapper prevents the script from failing under legacy locale collation settings."], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0410", "correct": false, "facts_found": 4, "facts": 9, "quotes": [null, null, null, null, "We increased the header\u2011buffer limit in the EU ingress so that large", null, null, null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0317", "correct": false, "facts_found": 0, "facts": 3, "quotes": [null, null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0049", "correct": false, "facts_found": 0, "facts": 1, "quotes": [null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0387", "correct": true, "facts_found": 8, "facts": 8, "quotes": ["the identity\u2011proxy cached the RBAC role set that was returned for a SAML session (keyed by the `session_index`).", "When the IdP performed a group\u2011membership sync, the user\u2019s groups changed but the cached entry was not invalidated because the `session_index` stayed the same. Consequently, an active session kept the stale role set and the RBAC engine denied requests that required the newly\u2011granted roles.", "We also exposed a short\u2011lived \u201cforce\u2011refresh\u201d endpoint that can be called by support to clear a user\u2019s cached roles if a problem is observed.", "Implemented a server\u2011side change in the identity\u2011proxy/RBAC service to **invalidate or refresh the role cache entry whenever an IdP group\u2011sync notification is processed**, ensuring that any active session immediately reflects the latest group membership without requiring the user to log out.", null, null, null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0479", "correct": false, "facts_found": 0, "facts": 3, "quotes": [null, null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0145", "correct": false, "facts_found": 0, "facts": 1, "quotes": [null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0072", "correct": false, "facts_found": 0, "facts": 5, "quotes": [null, null, null, null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0259", "correct": false, "facts_found": 3, "facts": 4, "quotes": [null, "**`manifest.json`** \u2013 the signed inventory of all artifacts.", "**`manifest.sig`** \u2013 the signature that verifies the manifest.", "**`README.txt`** \u2013 the human\u2011readable instructions and summary."], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0112", "correct": false, "facts_found": 0, "facts": 1, "quotes": [null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0465", "correct": false, "facts_found": 1, "facts": 2, "quotes": ["Thursday at 18:00", null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0457", "correct": true, "facts_found": 4, "facts": 4, "quotes": ["* **Approval required** for any item that is a floor\u2011standing planter, a freestanding sculpture, or a wall\u2011hung installation that is **larger than 30\u202finches in any dimension**.", "**What to include in the request email to people\u2011ops@redwood.com**", "1. **Location** \u2013 exact room or area in the office.", "5. **Owner & contact** \u2013 name and phone/email."], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0299", "correct": false, "facts_found": 0, "facts": 2, "quotes": [null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0184", "correct": false, "facts_found": 0, "facts": 2, "quotes": [null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0245", "correct": false, "facts_found": 0, "facts": 4, "quotes": [null, null, null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0156", "correct": false, "facts_found": 0, "facts": 3, "quotes": [null, null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0425", "correct": false, "facts_found": 4, "facts": 8, "quotes": [null, "`integrity`", "The answer must state that v1 no longer uses an embedded `signature` field in the manifest.", null, null, null, null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0402", "correct": false, "facts_found": 3, "facts": 15, "quotes": [null, null, null, null, null, null, null, null, null, null, null, "kubectl exec -n redwood sts/postgres-0 -- psql -c \\", null, null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0471", "correct": false, "facts_found": 0, "facts": 1, "quotes": [null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0208", "correct": false, "facts_found": 0, "facts": 2, "quotes": [null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0249", "correct": false, "facts_found": 0, "facts": 12, "quotes": [null, null, null, null, null, null, null, null, null, null, null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0262", "correct": false, "facts_found": 0, "facts": 10, "quotes": [null, null, null, null, null, null, null, null, null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0133", "correct": false, "facts_found": 0, "facts": 4, "quotes": [null, null, null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0021", "correct": false, "facts_found": 0, "facts": 1, "quotes": [null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0216", "correct": false, "facts_found": 0, "facts": 5, "quotes": [null, null, null, null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0456", "correct": false, "facts_found": 0, "facts": 2, "quotes": [null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0389", "correct": false, "facts_found": 4, "facts": 9, "quotes": [null, "After saving a linked sub-report, the sub-report post-save handler dispatched a global presets:clear event. -> the editor modal\u2019s **post\u2011save handler** (added in PR\u202f4521) started dispatching a global `presets:clear` event whenever a linked sub\u2011report was saved.", "Dispatching presets:clear reset the dashboard Redux filter preset state back to Default, making saved filter presets appear to revert immediately. -> That event reset the dashboard\u2019s filter\u2011preset state to the default, so any selected preset was lost immediately after editing the sub\u2011report.", null, "The hotfix fixed it by scoping the post-save behavior to the editor or local state so saving a linked sub-report no longer dispatched presets:clear to the global store. -> A hotfix branch was deployed (see the staging build on 2026\u201103\u201114) that stops the modal save from propagating the `presets:clear` event to the global store.", null, null, null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0198", "correct": false, "facts_found": 0, "facts": 3, "quotes": [null, null, null], "judge": "gemini-3.5-flash-lite"}
+{"question_id": "qst_0433", "correct": false, "facts_found": 0, "facts": 12, "quotes": [null, null, null, null, null, null, null, null, null, null, null, null], "judge": "gemini-3.5-flash-lite"}

@@ -73,6 +73,8 @@ def publish_evidence(technique: str, retrievals: list[Retrieval]) -> None:
     run, out = RUNS / technique, RESULTS_DIR / technique
     for name in ("answers.jsonl", "grades.jsonl"):
         write_jsonl(out / name, read_jsonl(run / name))
+    if (run / "queries.jsonl").exists():  # what query rewriting searched for
+        write_jsonl(out / "queries.jsonl", read_jsonl(run / "queries.jsonl"))
     write_jsonl(
         out / "retrieved.jsonl",
         (

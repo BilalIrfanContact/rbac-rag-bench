@@ -65,6 +65,17 @@ judge is right.
 
 The marks are in [results/judge-check/](../results/judge-check/).
 
+## How consistent it is
+
+Sometimes the baseline's and hybrid's answers contain the same words that prove a fact. A consistent
+judge would then give both the same mark. Over all 500 questions that happened for 114 facts, and it
+gave the same mark on 93 (82%). Of the other 21 it missed the fact in the baseline 15 times, 7 of
+them in one question (`qst_0364`), and in hybrid 6 times. That is spread over 8 and 5 questions, so
+it is no clear lean towards either.
+
+For example, in `qst_0223` both answers use almost the same sentences, but the baseline got 3 of 5
+facts and hybrid 1 of 5. The match is on words only, so a few of the 114 may be coincidences.
+
 ## How to read the results
 
 - **A gap of less than about 5 points in accuracy is noise.** With 500 questions, luck in which

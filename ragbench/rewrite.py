@@ -10,7 +10,7 @@ Colab runs these prompts (notebooks/rewrite_questions.ipynb).
 from ragbench.corpus import load_questions
 from ragbench.runs import RUNS, write_jsonl
 
-# A draft until the sample is approved; then frozen before any hit rate is looked at.
+# Frozen on 2026-12-23, after 5 examples were approved and before any hit rate was looked at.
 INSTRUCTIONS = """\
 You help search a company's internal documents: chats, emails, tickets, wiki pages, meeting notes \
 and code. They often use other words than the question does. Write 3 search queries for the \

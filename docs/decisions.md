@@ -289,4 +289,5 @@ quoted phrases and technical terms stay exactly as the question has them.
 - **Saved:** the 3 queries and the retrieved document ids for every question.
 - **Rejected:** three plain rewordings. The 5 examples mostly swapped single words, and one renamed
   the "cost penalty catalog".
-- **Status:** I look at 5 new examples before the other questions run.
+- **Status:** I approved 5 new examples the same day. The prompt is frozen, before any hit rate was
+  looked at, and runs on all 500 questions.

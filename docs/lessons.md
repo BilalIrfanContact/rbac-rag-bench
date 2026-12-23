@@ -100,6 +100,21 @@ Hybrid alone (70.2% hit rate) beats the baseline with re-ranking (56.2%). A re-r
 from its shortlist, and the baseline's 50 passages held a right document for only 59.4% of the
 questions.
 
+### Rewriting the question did not help the search
+
+We expected query rewriting to beat the baseline, above all on questions worded differently from the
+document. It got 46.4% against 47.0%, so no real difference, and on those "semantic" questions it
+found 13 of 125 against 16.
+
+- **Checked for a bug first:** a separate recount gave the same number, and the part that searches
+  with the original question matches the baseline on all 500.
+- **Why:** each written query finds less than the original question does. At least one of the 4
+  searches finds a right document for 57.2% of the questions, but joining the lists gives the three
+  weaker ones as much say as the question, which pushes about as many right documents out as it brings
+  in. The model also has to guess titles and answers without knowing the company.
+- **Not tuned afterwards:** giving the question more weight might help, but choosing that after seeing
+  the result would flatter this technique.
+
 ## Practical limits
 
 - **The re-ranker was too slow for the laptop:** 34 seconds a question, against about 0.6 on a Colab

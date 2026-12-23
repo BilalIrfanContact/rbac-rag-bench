@@ -36,7 +36,7 @@ saved, so leaks can be worked out later without searching again.
 
 I hand-checked 30 random answers against the first judge and agreed with its verdict on 27. Hybrid's
 check later showed that it was too lenient, so it was replaced (see [lessons.md](lessons.md)). The
-hand-check of the frozen judge, on 30 fresh answers, is still to come and goes in [judge.md](judge.md).
+frozen judge was checked on 30 fresh answers by another AI, not by hand: see [judge.md](judge.md).
 
 ## Why answers failed in that sample
 

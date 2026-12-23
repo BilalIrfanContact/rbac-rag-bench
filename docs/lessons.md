@@ -16,8 +16,8 @@ with 11 of 13.
   those were marked wrong, so there was little room for leniency to show.
 - **What changes:** the judge must copy the sentence that states each fact, a script checks that the
   quote is really in the answer, and the script gives the verdict. Not final yet.
-- **Effect:** with the frozen judge the baseline fell from 28.0% to 16.0% correct. Hybrid's 48.2% is
-  still the lenient judge's until its regrade is done.
+- **Effect:** with the frozen judge the baseline fell from 28.0% to 16.0% correct and hybrid from
+  48.2% to 27.4%. Hybrid still wins clearly, so the lenient judge had the order right.
 
 ### The first fix was too strict
 

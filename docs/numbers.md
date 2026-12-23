@@ -100,20 +100,20 @@ Re-ranking gained 53 and lost 10 against the baseline. On top of hybrid it gaine
 
 ## Answering and grading
 
-> **Hybrid is being regraded (2026-12-23), so do not compare it with the baseline yet.** Its accuracy
-> and key facts still come from the first judge, which was too lenient. The baseline's come from the
-> [frozen judge](judge.md); the first one had given it 28.0% (140) and 34.9% (847). A gap of less than
+> Graded with the [frozen judge](judge.md). The first judge, which was too lenient, had given the
+> baseline 28.0% (140) and 34.9% (847), and hybrid 48.2% (241) and 55.3% (1,343). A gap of less than
 > about 5 points in accuracy is noise. The hit rate, speed and cost do not depend on the judge.
 
 | Technique | Correct | Key facts found | Typical answer | Units for 500 answers |
 |---|---:|---:|---:|---:|
 | Baseline | 16.0% (80) | 25.4% (617 of 2,427) | 3.6 s | about 2.2 |
-| Hybrid | 48.2% (241) | 55.3% (1,343 of 2,427) | 3.7 s | about 2.2 |
+| Hybrid | 27.4% (137) | 37.1% (901 of 2,427) | 3.7 s | about 2.2 |
 | Re-ranking | not graded yet | not graded yet | 3.7 s | 1.9, plus setup |
 | Hybrid + re-ranking | not graded yet | not graded yet | 3.8 s | 2.0, plus setup |
 
 Gemini's free tier allows 500 gradings a day, 15 a minute. I checked 30 of the first judge's baseline
-grades by hand and agreed with 27.
+grades by hand and agreed with 27. The frozen judge and Claude
+gave the same mark on 82% of 154 facts (126).
 
-Hybrid's last 13 grades were made with a second Gemini key after the first reached its daily limit.
+Under the first judge, hybrid's last 13 grades were made with a second Gemini key after the first reached its daily limit.
 The model and instructions were the same.

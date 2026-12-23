@@ -36,11 +36,21 @@ def test_a_fact_counts_only_with_a_real_quote_and_a_rule_only_without_one():
     assert grade_answer(question, answer, [None, None, "It may be slow."]) == [False, False, False]
 
 
-def test_a_reply_must_have_one_line_per_item():
+def test_the_judges_numbered_lines_are_read_one_per_item():
     assert parse_quotes("1: a: b\n2: NOT FOUND\n", 2) == ["a: b", None]
+    assert parse_quotes("1: a\n2. b", 2) == ["a", "b"]  # the judge mixes styles at times
     assert parse_quotes("NOT FOUND", 1) == [None]
     with pytest.raises(ValueError):
-        parse_quotes("1: a", 2)
+        parse_quotes("I cannot check this.", 2)
+
+
+def test_a_numbered_list_inside_a_quote_is_not_taken_for_the_judges_own_lines():
+    assert parse_quotes("1: NOT FOUND\n2: 1. x\n  2. y\n  3. z\n3: c", 3) == [None, "1. x", "c"]
+
+
+def test_a_skipped_item_counts_as_not_found_and_an_extra_one_is_ignored():
+    assert parse_quotes("1: a\n3: c", 3) == ["a", None, "c"]
+    assert parse_quotes("1: a\n2: b", 1) == ["a"]
 
 
 def test_the_judge_is_asked_again_after_a_server_hiccup(monkeypatch: pytest.MonkeyPatch):

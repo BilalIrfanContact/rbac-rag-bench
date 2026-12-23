@@ -7,7 +7,7 @@ answer is correct only if every fact is found. The judge gives no verdict of its
 
 Frozen on 2026-12-23: the instructions, the rule list, the quote check and the model stay as they
 are, so every technique is measured the same way. A change means regrading every technique. How
-good the judge is: docs/judge.md.
+good the judge is: docs/judge.md. (Later that day only the reading of its numbered lines was fixed.)
 
 Gemini only: the usual fallback would reach Groq, which serves the very model being graded.
 A busy or unreachable server is waited out. When the daily limit is used up this stops; run it
@@ -94,14 +94,32 @@ def ask_judge(client: LLMClient, messages: list[ChatCompletionMessageParam]) -> 
     return client.chat(messages, max_tokens=MAX_TOKENS)
 
 
+def _numbered_lines(reply: str, items: int, marks: str) -> dict[int, str]:
+    """The lines that start "<number><mark> ", as long as the numbers go up."""
+    lines: dict[int, str] = {}
+    last = 0
+    for line in reply.splitlines():
+        match = re.match(rf"\s*(\d+)[{marks}]\s+(.+?)\s*$", line)
+        if match and last < int(match[1]) <= items:
+            last = int(match[1])
+            lines[last] = match[2]
+    return lines
+
+
 def parse_quotes(reply: str, items: int) -> list[str | None]:
-    """The judge's quote for each item, or None where it found none."""
+    """The judge's quote for each item, or None where it found none or skipped the item.
+
+    A quote can hold a numbered list of its own ("2. ..."), so "2:" is what starts an item. The
+    judge sometimes writes "2." itself; that counts only if no line after the first has a colon.
+    """
     if items == 1 and not re.match(r"\s*1[:.]", reply):
         reply = f"1: {reply.strip()}"  # the judge sometimes leaves out the only number
-    lines = dict(re.findall(r"^\s*(\d+)[:.]\s*(.+?)\s*$", reply, re.MULTILINE))
-    if set(lines) != {str(number) for number in range(1, items + 1)}:
+    lines = _numbered_lines(reply, items, ":")
+    if len(lines) < 2:
+        lines = _numbered_lines(reply, items, ":.")
+    if not lines:
         raise ValueError(f"expected {items} numbered lines, got {reply!r}")
-    quotes = [lines[str(number)] for number in range(1, items + 1)]
+    quotes = [lines.get(number, NOT_FOUND) for number in range(1, items + 1)]
     return [None if NOT_FOUND in quote else quote for quote in quotes]
 
 

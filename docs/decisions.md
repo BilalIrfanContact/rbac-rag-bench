@@ -253,3 +253,13 @@ regraded with it, and any later change means regrading everything.
   read beside the judge's numbers.
 - **Rejected:** a third wording, where the judge writes a short note on each fact first, and a
   stronger judge model.
+
+## 2026-12-23: Fix how the script reads the judge's replies, without regrading
+
+The script mistook numbered lists inside quotes for the judge's own numbering, in 5 of 425 replies.
+I approved fixing that and restarting the grading.
+
+- **Why this does not break the freeze:** the judge's model, instructions and replies are untouched.
+  Every saved reply is reread with the same corrected script, so all techniques are still measured
+  the same way.
+- **Details:** in [lessons.md](lessons.md).

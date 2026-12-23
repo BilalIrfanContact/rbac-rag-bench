@@ -45,7 +45,7 @@ specifics match. Same 30 questions, same judge (`gemini-3.5-flash-lite`):
 | | Correct: old, first, second | Facts of 206: old, first, second |
 |---|---:|---:|
 | Baseline | 6, 3, 3 | 64, 29, 39 |
-| Hybrid | 14, 4, 9 | 100, 44, 70 |
+| Hybrid | 14, 4, 8 | 100, 44, 69 |
 
 Hybrid's #17 went from 0 to 7 of 7, and #3 and #24 stay wrong, as they should. But reading the
 quotes against the answers showed mistakes in both directions:
@@ -63,6 +63,23 @@ The script can only check that a quote is in the answer, not that it proves the 
 - **Lesson:** a real quote is not yet a right one, so the totals alone do not show whether a grader
   works. Someone has to read the quotes.
 - **Evidence:** `quotes-v2.jsonl` in [results/grader-trials/](../results/grader-trials/)
+
+### A list inside a quote was taken for the judge's own numbering
+
+The judge answers in numbered lines, one per fact. When it quoted a numbered list from our answer,
+our script took the list's "2." for the judge's line for fact 2. That hit 5 of the first 425 replies:
+three could not be read at all (one of them because the judge skipped a line, one because it added
+one), and two were silently misread.
+
+- **How we noticed:** the baseline could not finish because of the unreadable replies. Looking for
+  the cause turned up the two misread ones, which had raised no error.
+- **What changes:** "2:" starts a fact, and "2." only when the judge uses no colons after its first
+  line. A skipped fact counts as not found, and extra lines are ignored. The judge and its replies
+  stay the same, so rereading them cost no Gemini calls. Only those 5 grades changed.
+- **Correction:** hybrid's second trial above first said 9 correct and 70 facts. One was a misread
+  reply (`qst_0396`), so it is 8 and 69. The file in `results/grader-trials/` still has the old reading.
+- **Lesson:** our first fix for this misread another reply. Comparing old and new grades on every
+  saved reply caught it; the tests alone did not.
 
 ### Some facts cannot be quoted
 

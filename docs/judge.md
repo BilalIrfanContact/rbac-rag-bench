@@ -76,6 +76,42 @@ it is no clear lean towards either.
 For example, in `qst_0223` both answers use almost the same sentences, but the baseline got 3 of 5
 facts and hybrid 1 of 5. The match is on words only, so a few of the 114 may be coincidences.
 
+## A second look: 30 random questions, baseline next to hybrid
+
+Reviewed by Claude, an AI, from the judge's quotes on 2026-12-23. It read every mark and quote but not
+every full answer, so this is not a hand-check. The questions are fresh ones, picked with
+`random.Random(30)`, leaving out the 60 already used to tune or check the judge.
+
+**Consistent across techniques.** Where baseline and hybrid say the same thing, the judge marks them
+the same: #2, #5, #11, #19, #22, #29 and all the rules in #30. Its mistakes fall on both sides at a
+similar rate. Two exceptions, where near-identical statements got different marks, are #12
+(`qst_0223`) and fact 1 of #17 (`qst_0259`).
+
+**Mostly too lenient in this sample:**
+
+- **Wrong or loose numbers pass.** Baseline #20 (`qst_0139`): 5% passed for "below 8%". Baseline #15
+  (`qst_0080`): "5 to 10%" passed for 10%.
+- **Thin or unrelated quotes pass.** Baseline #11 (`qst_0029`): a bare policy ID as proof of a cause.
+  Hybrid #21 (`qst_0015`): a latency quote filed under the "50 sessions" fact. Hybrid #17 (`qst_0259`),
+  fact 1: a quote about something else. Hybrid #16 (`qst_0048`) and #26 (`qst_0347`): partial quotes.
+- **Missing names pass.** #4 (`qst_0355`), fact 7, on both sides: "escalate to Legal" without the named
+  people.
+
+**Sometimes too strict.** Hybrid #1 (`qst_0314`) is fully correct but marked wrong. The judge missed the
+7 days and the go-live date, which are both in its one sentence.
+
+**About 3 of the 60 verdicts should flip:** baseline #20 and hybrid #17 to wrong, hybrid #1 to correct.
+They roughly cancel out, so hybrid's 12 of 30 against the baseline's 8 of 30 stands. The script-checked
+numbers agree: of the 25 questions that name a document, hybrid found a right one for 23 and the
+baseline for 14.
+
+**Decided after this review:**
+
+- The judge stays frozen. No more tuning.
+- Gaps of a few points between techniques are treated as noise.
+- The judge's numbers are reported next to the script-checked right-document numbers.
+- The agreement score still needs a real check by a person, which I will do later.
+
 ## How to read the results
 
 - **A gap of less than about 5 points in accuracy is noise.** With 500 questions, luck in which

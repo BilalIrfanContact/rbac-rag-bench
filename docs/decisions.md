@@ -276,3 +276,17 @@ I had Claude mark the 30 fresh answers and did not check its marks one by one.
 
 For query rewriting, `gpt-oss-20b` first rewords 5 questions in its own Colab notebook. I look at them
 and approve the instruction before the other questions run.
+
+## 2026-12-23: Query rewriting searches with three different kinds of query
+
+For each question `gpt-oss-20b` writes a keyword search, a likely document title, and one sentence as
+the document might state the answer (the HyDE idea). Guesses are fine in the last two. IDs, names,
+quoted phrases and technical terms stay exactly as the question has them.
+
+- **Search:** the original question and the 3 queries each go through the baseline's search. The 4
+  lists are joined with reciprocal rank fusion into as many passages as the baseline gets.
+- **Still one technique:** one answer and one grade per question, one results row, the same judge.
+- **Saved:** the 3 queries and the retrieved document ids for every question.
+- **Rejected:** three plain rewordings. The 5 examples mostly swapped single words, and one renamed
+  the "cost penalty catalog".
+- **Status:** I look at 5 new examples before the other questions run.

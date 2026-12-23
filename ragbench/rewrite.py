@@ -1,8 +1,9 @@
-"""Prepare the prompts that make the answering model reword each question for the search.
+"""Prepare the prompts that make the answering model write search queries for each question.
 
     uv run python -m ragbench.rewrite
 
-Only the search uses the rewordings. The answering prompt keeps the original question.
+Three queries of different kinds, because plain rewordings came out nearly the same as the
+question. Only the search uses them. The answering prompt keeps the original question.
 Colab runs these prompts (notebooks/rewrite_questions.ipynb).
 """
 
@@ -12,12 +13,18 @@ from ragbench.runs import RUNS, write_jsonl
 # A draft until the sample is approved; then frozen before any hit rate is looked at.
 INSTRUCTIONS = """\
 You help search a company's internal documents: chats, emails, tickets, wiki pages, meeting notes \
-and code. Rewrite the question in 3 different ways, so that the search also finds documents that \
-use other words than the question does.
-- Use the words such a document would probably use, and vary them between the 3 rewrites.
-- Keep the meaning. Keep every name, date, number and product term exactly as written.
-- Do not answer the question. Do not add facts, names or numbers that are not in it.
-Reply with the 3 rewrites, one per line, and nothing else."""
+and code. They often use other words than the question does. Write 3 search queries for the \
+question, each of a different kind:
+- KEYWORDS: a short keyword search. A few words, not a full sentence.
+- TITLE: the title of a document that would answer the question. A guess is fine.
+- PASSAGE: one sentence as that document might state the answer. A guess is fine.
+
+Copy IDs, names, quoted phrases and technical terms exactly as the question writes them. Change \
+only the wording around them.
+Reply with these 3 lines and nothing else:
+KEYWORDS: <keyword search>
+TITLE: <document title>
+PASSAGE: <sentence>"""
 
 
 def main() -> None:

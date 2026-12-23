@@ -8,7 +8,8 @@ measured and the same for every technique, not a perfect one.
 `gemini-3.5-flash-lite` on Google's free tier, temperature 0, one request per answer. It is a
 different model from the one that writes the answers (`gpt-oss-20b`), so no model grades itself.
 
-**Frozen on 2026-12-23**, in commit `7d4c68d`. Every technique is graded with exactly this version.
+**Frozen on 2026-12-23**, in commit `7d4c68d`. Commit `129003b` then fixed only how our script reads its
+numbered replies, not the judge itself. Every technique is graded with exactly this version.
 If it ever changes, every technique is regraded.
 
 ## What it checks

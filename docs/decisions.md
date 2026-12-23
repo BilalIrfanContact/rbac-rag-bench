@@ -263,3 +263,16 @@ I approved fixing that and restarting the grading.
   Every saved reply is reread with the same corrected script, so all techniques are still measured
   the same way.
 - **Details:** in [lessons.md](lessons.md).
+
+## 2026-12-23: Claude marked the 30-answer check, not me
+
+I had Claude mark the 30 fresh answers and did not check its marks one by one.
+
+- **Changes:** the check was to be done by hand. It now shows how far two AIs agree, and
+  [judge.md](judge.md) says so. Which Claude model did it was not recorded.
+- **Result:** the same mark on 126 of 154 facts (82%), with no lean towards baseline or hybrid.
+
+## 2026-12-23: Colab writes example rewordings before all 500
+
+For query rewriting, `gpt-oss-20b` first rewords 5 questions in its own Colab notebook. I look at them
+and approve the instruction before the other questions run.

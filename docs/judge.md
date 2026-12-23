@@ -43,9 +43,27 @@ Read it as a way to compare techniques, not as the exact share of right answers.
 
 ## How often it is right
 
-Not measured yet. 30 fresh questions, none from the 30 used to tune the judge, are being checked by
-hand: 15 baseline answers and 15 hybrid answers, 154 facts. The judge's marks are hidden during the
-check, so they cannot sway it. The agreement goes here.
+**Not checked by a person yet.** Claude, a different AI, marked 30 fresh answers without seeing the
+judge's marks: 15 baseline and 15 hybrid, 154 facts, none from the 30 questions used to tune the
+judge. I did not check its marks one by one, so this shows how far two AIs agree, not how often the
+judge is right.
+
+| | Same mark | Only Claude found it | Only the judge found it |
+|---|---:|---:|---:|
+| All facts | 82% (126 of 154) | 14 | 14 |
+| Baseline | 80% (64 of 80) | 8 | 8 |
+| Hybrid | 84% (62 of 74) | 6 | 6 |
+
+- **It is not kinder to one technique.** It is too strict as often as too lenient, in both. Thirty
+  answers can show a big bias, not a small one.
+- **It is not guessing.** Corrected for luck, the agreement is 0.61 (Cohen's kappa), where 0 is
+  chance and 1 is perfect.
+- **Whole answers:** both gave the same verdict on 28 of 30. Most were easy, since 23 were wrong for
+  both. Of the 7 answers the judge passed, Claude passed 5.
+- **The judge's clearest mistakes are wrong numbers.** It accepted "14 days" for a fact that says 30
+  (#11), and "under 500 ms" for one that says 150 to 250 (#16).
+
+The marks are in [results/judge-check/](../results/judge-check/).
 
 ## How to read the results
 

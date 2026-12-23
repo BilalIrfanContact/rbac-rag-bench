@@ -116,8 +116,14 @@ the title 178, the passage 170. At least one of them finds a right document for 
 |---|---:|---:|---:|---:|
 | Baseline | 16.0% (80) | 25.4% (617 of 2,427) | 3.6 s | about 2.2 |
 | Hybrid | 27.4% (137) | 37.1% (901 of 2,427) | 3.7 s | about 2.2 |
-| Re-ranking | not graded yet | not graded yet | 3.7 s | 1.9, plus setup |
-| Hybrid + re-ranking | not graded yet | not graded yet | 3.8 s | 2.0, plus setup |
+| Re-ranking | 19.4% (97) | 30.9% (749 of 2,427) | 3.7 s | 1.9, plus setup |
+| Hybrid + re-ranking | 453 of 500 graded | 453 of 500 graded | 3.8 s | 2.0, plus setup |
+
+Re-ranking got 36 questions right that the baseline got wrong, and lost 19. The gap is 3.4 points (95%
+range 0.4 to 6.2), which is within our noise rule. Hybrid is 8.0 points ahead of re-ranking (5.0 to 11.2).
+
+Hybrid + re-ranking has no score until all 500 are graded. On the 453 graded so far (2026-12-24),
+correct answers are: baseline 74, re-ranking 92, hybrid 127, hybrid + re-ranking 128.
 
 Gemini's free tier allows 500 gradings a day, 15 a minute. I checked 30 of the first judge's baseline
 grades by hand and agreed with 27. The frozen judge and Claude

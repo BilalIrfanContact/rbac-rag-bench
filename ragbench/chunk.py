@@ -11,7 +11,7 @@ SIZE = 1500  # characters; stays under bge-small's 512 tokens for nearly all tex
 OVERLAP = 200
 
 HEADER_SIZE = 100  # characters; longer ones push chunks past the 512 tokens
-URL = re.compile(r"(\w+://|www\.)[^\s)>\]]+"  # also s3:// and the like)
+URL = re.compile(r"(\w+://|www\.)[^\s)>\]]+")  # also s3:// and the like
 # Most Slack titles are a channel name. The rest are numbers, file names or whole sentences.
 SLACK_CHANNEL = re.compile(r"[a-z][a-z0-9]*(-[a-z0-9]+)*")
 

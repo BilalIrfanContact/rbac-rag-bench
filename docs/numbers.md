@@ -35,6 +35,29 @@ Timed on 5,005 chunks, then projected to all of them.
 
 The real run, with the timing tests, took 2.95 units. A G4 was asked for twice and not available.
 
+## Contextual chunk headers
+
+The chunks stay the same as the baseline's. Only the text given to the embedding model changes.
+
+| Source | Documents | Chunks | Chunks a document |
+|---|---:|---:|---:|
+| Slack | 285,605 | 878,701 | 3.1 |
+| Gmail | 121,390 | 825,729 | 6.8 |
+| Linear | 35,308 | 182,539 | 5.2 |
+| Google Drive | 25,108 | 168,546 | 6.7 |
+| HubSpot | 15,017 | 45,169 | 3.0 |
+| Fireflies | 10,173 | 104,038 | 10.2 |
+| GitHub | 8,052 | 36,432 | 4.5 |
+| Jira | 6,120 | 33,085 | 5.4 |
+| Confluence | 5,189 | 47,133 | 9.1 |
+
+Every Slack document is one conversation, 956 million characters in all. 95.8% of them (273,613) name a
+channel. The other titles are numbers, file names or sentences, so those headers have no channel.
+
+Headers are cut at 200 characters. On 6,000 random documents (27,251 chunks) they raise the average
+chunk from 340 to 370 tokens. Chunks past the model's 512-token limit go from 0.45% to 2.48%, half of
+them by 16 tokens or fewer.
+
 ## Keyword search tool
 
 Speed test on the first 40,000 documents (301,194 chunks, 13% of the corpus). Nothing here measures

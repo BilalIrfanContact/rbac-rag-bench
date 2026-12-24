@@ -310,3 +310,14 @@ written or graded.
 - **How it is reported:** as a real result, "search didn't improve over baseline, so answers weren't
   run". It has no accuracy figure, and none is implied.
 - **Next:** contextual chunk headers, explained before it starts.
+
+## 2026-12-24: Contextual chunk headers use only what the data already has
+
+Every chunk is embedded behind one line that names its document. No AI writes any header for now.
+
+- **Everything but Slack:** source type and title, such as "jira: Bursting 5xx errors caused by ...".
+- **Slack:** "Slack #<channel>: <first line of the thread>". I also asked for the date, but the data
+  has no date field, and dates inside a message are often about something else.
+- **Order:** I see 5 example Slack headers before anything is embedded, and approve the Colab units.
+- **Maybe later:** AI headers for Slack, one per conversation and not per chunk. The counts for judging
+  that are in [numbers.md](numbers.md).

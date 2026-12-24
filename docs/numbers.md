@@ -170,9 +170,10 @@ the title 178, the passage 170. At least one of them finds a right document for 
 | Hybrid | 27.4% (137) | 37.1% (901 of 2,427) | 3.7 s | about 2.2 |
 | Re-ranking | 19.4% (97) | 30.9% (749 of 2,427) | 3.7 s | 1.9, plus setup |
 | Hybrid + re-ranking | **28.0% (140)** | **39.3% (954 of 2,427)** | 3.8 s | 2.0, plus setup |
-| Query rewriting | not run | not run | | |
+| Query rewriting | 15.4% (77) | 26.0% (631 of 2,427) | 3.6 s | 1.9, plus setup |
 
-Query rewriting's search didn't improve over the baseline, so its answers weren't run.
+Query rewriting got 22 questions right that the baseline got wrong, and lost 25. The gap is -0.6 points (95%
+range -3.4 to 2.2), so it is noise. For key facts it is 0.6 points (-1.9 to 3.1).
 
 Re-ranking got 36 questions right that the baseline got wrong, and lost 19. The gap is 3.4 points (95%
 range 0.4 to 6.2), which is within our noise rule. Hybrid is 8.0 points ahead of re-ranking (5.0 to 11.2).
@@ -182,8 +183,8 @@ Hybrid + re-ranking got 38 questions right that hybrid got wrong, and lost 35. T
 the baseline (8.2 to 15.8).
 
 When a right document was found, the answer was correct for 22% of the questions with the baseline (49
-of 221), 25% with re-ranking (67 of 264), 32% with hybrid (107 of 330) and 33% with hybrid +
-re-ranking (117 of 359).
+of 221), 23% with query rewriting (50 of 218), 25% with re-ranking (67 of 264), 32% with
+hybrid (107 of 330) and 33% with hybrid + re-ranking (117 of 359).
 
 Gemini's free tier allows 500 gradings a day, 15 a minute. I checked 30 of the first judge's baseline
 grades by hand and agreed with 27. The frozen judge and Claude

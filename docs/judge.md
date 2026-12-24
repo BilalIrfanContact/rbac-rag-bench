@@ -43,7 +43,7 @@ Read it as a way to compare techniques, not as the exact share of right answers.
 
 ## How often it is right
 
-**Not checked by a person yet.** Claude, a different AI, marked 30 fresh answers without seeing the
+**Checked by an AI, not by a person.** Claude, a different AI, marked 30 fresh answers without seeing the
 judge's marks: 15 baseline and 15 hybrid, 154 facts, none from the 30 questions used to tune the
 judge. I did not check its marks one by one, so this shows how far two AIs agree, not how often the
 judge is right.
@@ -110,7 +110,8 @@ baseline for 14.
 - The judge stays frozen. No more tuning.
 - Gaps of a few points between techniques are treated as noise.
 - The judge's numbers are reported next to the script-checked right-document numbers.
-- The agreement score still needs a real check by a person, which I will do later.
+- The agreement score stays an AI check. I first planned to check it by hand and dropped that on
+  2026-12-24.
 
 ## How to read the results
 

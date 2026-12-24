@@ -291,3 +291,11 @@ quoted phrases and technical terms stay exactly as the question has them.
   the "cost penalty catalog".
 - **Status:** I approved 5 new examples the same day. The prompt is frozen, before any hit rate was
   looked at, and runs on all 500 questions.
+
+## 2026-12-24: The judge's check stays an AI check
+
+I will not mark the 30 answers by hand. The write-up says plainly that an AI (Claude) checked the
+frozen judge, with the same mark on 82% of 154 facts, and that no person did.
+
+- **Replaces:** the plan to hand-check 30 fresh answers, made when the judge was frozen.
+- **Still true:** I hand-checked 30 baseline answers for the first judge, which was later replaced.

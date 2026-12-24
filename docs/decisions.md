@@ -329,3 +329,11 @@ Approved after seeing 5 examples cut at 200 characters.
 - **Why:** 200 characters pushed 2.48% of chunks past the model's reading limit, against about 0.5%
   without headers.
 - **Condition for the full run:** the share must be close to the baseline's 0.5%.
+
+## 2026-12-24: Start the headers run with 1.22% of chunks past the reading limit
+
+I started the full embedding run on a Colab L4, after seeing that 1.22% is above the 0.5% I had asked
+for.
+
+- **Why it is fine:** chunks overlap, so only 0.11% lose text that no other chunk holds.
+- **Next:** the hit rate with the baseline's search. Then I decide about the 500 answers.

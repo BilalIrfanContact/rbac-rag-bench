@@ -24,10 +24,12 @@ def top_chunks(matrix: np.ndarray, query: np.ndarray, k: int) -> np.ndarray:
     return best[np.argsort(scores[best])[::-1]]
 
 
-def search(questions: list[Question], k: int) -> tuple[Found, pa.Table]:
+def search(
+    questions: list[Question], k: int, folder: Path = DATA / "vectors"
+) -> tuple[Found, pa.Table]:
     """The k best chunks per question, and the table their row numbers point into."""
     queries = query_vectors([q.text for q in questions], DATA / "question_vectors.npz")
-    vectors = load_vectors(DATA / "vectors")
+    vectors = load_vectors(folder)
 
     found = []
     for query, embed_s in queries:

@@ -18,7 +18,7 @@ import numpy as np
 import pyarrow as pa
 import pyarrow.parquet as pq
 
-from ragbench.chunk import OVERLAP, SIZE, chunk_spans, document_text
+from ragbench.chunk import OVERLAP, SIZE, chunk_header, chunk_spans, document_text
 
 MODEL = "BAAI/bge-small-en-v1.5"
 MODEL_REVISION = "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a"
@@ -38,9 +38,18 @@ class Vectors:
 
 
 def embed_corpus(
-    documents: pa.Table, out: Path, encode: Encoder, *, part_documents: int = PART_DOCUMENTS
+    documents: pa.Table,
+    out: Path,
+    encode: Encoder,
+    *,
+    headers: bool = False,
+    part_documents: int = PART_DOCUMENTS,
 ) -> None:
-    """Write the missing parts for a table with doc_id, title and content columns."""
+    """Write the missing parts for a table with doc_id, source_type, title and content columns.
+
+    With headers, each chunk is embedded behind its document's header. The chunks themselves
+    stay the same, so row i means the same chunk with or without headers.
+    """
     out.mkdir(parents=True, exist_ok=True)
     manifest = {
         "model": MODEL,
@@ -50,6 +59,8 @@ def embed_corpus(
         "documents": documents.num_rows,
         "part_documents": part_documents,
     }
+    if headers:  # left out otherwise, to match the manifest of the first vectors
+        manifest["headers"] = True
     manifest_path = out / "manifest.json"
     if manifest_path.exists() and json.loads(manifest_path.read_text()) != manifest:
         raise ValueError(f"{out} holds vectors made with other settings; use another folder")
@@ -61,7 +72,7 @@ def embed_corpus(
         if _is_complete(path):
             continue
         began = time.perf_counter()
-        count = _write_part(path, documents.slice(first, part_documents), first, encode)
+        count = _write_part(path, documents.slice(first, part_documents), first, encode, headers)
         seconds = time.perf_counter() - began
         print(f"part {number + 1}/{len(starts)}: {count} chunks in {seconds:.0f}s", flush=True)
 
@@ -99,7 +110,19 @@ def _is_complete(path: Path) -> bool:
     return True
 
 
-def _write_part(path: Path, documents: pa.Table, first_row: int, encode: Encoder) -> int:
+def embedded_texts(document: dict[str, str], headers: bool) -> list[str]:
+    """What the model reads for each chunk of a document."""
+    text = document_text(document["title"], document["content"])
+    prefix = ""
+    if headers:
+        header = chunk_header(document["source_type"], document["title"], document["content"])
+        prefix = f"{header}\n\n"
+    return [prefix + text[start:end] for start, end in chunk_spans(text)]
+
+
+def _write_part(
+    path: Path, documents: pa.Table, first_row: int, encode: Encoder, headers: bool
+) -> int:
     rows: list[int] = []
     doc_ids: list[str] = []
     spans: list[tuple[int, int]] = []
@@ -110,7 +133,7 @@ def _write_part(path: Path, documents: pa.Table, first_row: int, encode: Encoder
             rows.append(row)
             doc_ids.append(document["doc_id"])
             spans.append((start, end))
-            texts.append(text[start:end])
+        texts += embedded_texts(document, headers)
 
     vectors = np.ascontiguousarray(encode(texts), dtype=np.float16)  # half the size on Drive
     if vectors.shape != (len(texts), DIMENSIONS):

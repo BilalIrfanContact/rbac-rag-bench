@@ -9,7 +9,12 @@ from ragbench.vectors import DIMENSIONS, embed_corpus, load_vectors
 
 LONG = "A paragraph about deployments.\n\n" * 200
 DOCUMENTS = pa.table(
-    {"doc_id": ["a", "b", "c"], "title": ["One", "Two", "Three"], "content": [LONG, "Hi", LONG]}
+    {
+        "doc_id": ["a", "b", "c"],
+        "source_type": ["jira", "jira", "jira"],
+        "title": ["One", "Two", "Three"],
+        "content": [LONG, "Hi", LONG],
+    }
 )
 
 
@@ -44,3 +49,22 @@ def test_dropped_run_resumes_and_loads_in_order(tmp_path: Path):
         assert chunk["doc_id"] == "abc"[chunk["row"]]
         assert vector[0] == len(texts[chunk["row"]][chunk["start"] : chunk["end"]])
     assert loaded.chunks["row"].to_pylist() == sorted(loaded.chunks["row"].to_pylist())
+
+
+def test_headers_change_what_is_embedded_but_not_the_chunks(tmp_path: Path):
+    seen: dict[bool, list[str]] = {False: [], True: []}
+    for headers, texts in seen.items():
+        out = tmp_path / str(headers)
+        embed_corpus(
+            DOCUMENTS, out, lambda t: texts.extend(t) or fake_encode(t), headers=headers
+        )
+    assert load_vectors(tmp_path / "True").chunks == load_vectors(tmp_path / "False").chunks
+
+    first = len(chunk_spans(document_text("One", LONG)))
+    titles = ["One"] * first + ["Two"] + ["Three"] * first
+    assert seen[True] == [
+        f"jira: {title}\n\n{text}" for title, text in zip(titles, seen[False], strict=True)
+    ]
+
+    with pytest.raises(ValueError, match="other settings"):
+        embed_corpus(DOCUMENTS, tmp_path / "False", fake_encode, headers=True)

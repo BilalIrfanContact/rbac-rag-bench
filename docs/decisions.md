@@ -337,3 +337,13 @@ for.
 
 - **Why it is fine:** chunks overlap, so only 0.11% lose text that no other chunk holds.
 - **Next:** the hit rate with the baseline's search. Then I decide about the 500 answers.
+
+## 2026-12-25: Query rewriting and headers get their answers after all
+
+Both are answered by `gpt-oss-20b` and graded, so every technique in the table is measured to the end.
+Query rewriting goes first, then headers, in one Colab session. Grading follows in the same order.
+
+- **Why:** the results will be public, and the project is meant to show careful work to employers. A
+  table with "not run" in it invites questions, and a day of Gemini or a few units is cheap next to that.
+- **Replaces:** closing query rewriting without its answers.
+- **Same as before:** the model, its settings, the prompt and the frozen judge.

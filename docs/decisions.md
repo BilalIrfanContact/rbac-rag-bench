@@ -321,3 +321,11 @@ Every chunk is embedded behind one line that names its document. No AI writes an
 - **Order:** I see 5 example Slack headers before anything is embedded, and approve the Colab units.
 - **Maybe later:** AI headers for Slack, one per conversation and not per chunk. The counts for judging
   that are in [numbers.md](numbers.md).
+
+## 2026-12-24: Headers are capped at 100 characters, without URLs
+
+Approved after seeing 5 examples cut at 200 characters.
+
+- **Why:** 200 characters pushed 2.48% of chunks past the model's reading limit, against about 0.5%
+  without headers.
+- **Condition for the full run:** the share must be close to the baseline's 0.5%.

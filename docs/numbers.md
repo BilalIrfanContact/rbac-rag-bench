@@ -54,9 +54,22 @@ The chunks stay the same as the baseline's. Only the text given to the embedding
 Every Slack document is one conversation, 956 million characters in all. 95.8% of them (273,613) name a
 channel. The other titles are numbers, file names or sentences, so those headers have no channel.
 
-Headers are cut at 200 characters. On 6,000 random documents (27,251 chunks) they raise the average
-chunk from 340 to 370 tokens. Chunks past the model's 512-token limit go from 0.45% to 2.48%, half of
-them by 16 tokens or fewer.
+Longer headers push more chunks past the model's 512-token limit. The end of such a chunk is not read.
+
+| Header | Chunks past the limit | Average chunk |
+|---|---:|---:|
+| None | 0.42% | 340 tokens |
+| Up to 200 characters | 2.48% | 370 tokens |
+| **Up to 100, no URLs (chosen)** | 1.22% | 361 tokens |
+| Up to 100, not on a document's first chunk | 0.88% | |
+| Up to 80 | 1.06% | |
+| Up to 60 | 0.87% | |
+| Up to 40 | 0.65% | |
+
+Measured on 12,000 random documents (54,475 chunks), except the 200-character row and the averages,
+which are from 6,000 (27,251). Chunks overlap by 200 characters, so most of what is cut off is also in
+the next chunk. Chunks that lose text no other chunk holds: 0.11% with 100-character headers, 0.04%
+without headers.
 
 ## Keyword search tool
 

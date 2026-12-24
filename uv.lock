@@ -926,6 +926,7 @@ dependencies = [
 [package.dev-dependencies]
 dev = [
     { name = "pytest" },
+    { name = "scipy" },
 ]
 
 [package.metadata]
@@ -940,7 +941,10 @@ requires-dist = [
 ]
 
 [package.metadata.requires-dev]
-dev = [{ name = "pytest", specifier = ">=9.2.0" }]
+dev = [
+    { name = "pytest", specifier = ">=9.2.0" },
+    { name = "scipy", specifier = ">=1.18.1" },
+]
 
 [[package]]
 name = "regex"

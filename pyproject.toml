@@ -21,6 +21,7 @@ testpaths = ["tests"]
 [dependency-groups]
 dev = [
     "pytest>=9.2.0",
+    "scipy>=1.18.1",
 ]
 
 # CPU-only torch: the laptop has no GPU, and the default wheel drags in gigabytes of CUDA.

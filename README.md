@@ -24,11 +24,13 @@ uv run pytest
 uv run python -m ragbench.dataset        # download the dataset, 1.4 GB
 uv run python -m ragbench.baseline       # search; needs the vectors in data/vectors
 uv run python -m ragbench.hybrid         # the same, plus keyword search
+uv run python -m ragbench.words          # keyword search alone
 uv run python -m ragbench.rerank         # prints the steps for re-ranking
 uv run python -m ragbench.headers        # needs its own vectors in data/vectors-headers
 # then answer data/runs/baseline/prompts.jsonl with notebooks/generate_answers.ipynb on Colab
 uv run --env-file .env python -m ragbench.grade baseline
 uv run python -m ragbench.results baseline   # adds the row to results/results.csv, evidence to results/baseline/
+PYTHONPATH=. uv run python site/build.py   # rebuilds the results page, site/index.html, from results/
 uv run --env-file .env python -m ragbench.smoke   # spends a few real requests
 ```
 

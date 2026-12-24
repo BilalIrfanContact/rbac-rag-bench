@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>500 questions</title>
+<meta name="description" content="500 questions about a company's files, and how many an AI gets right.">
+<style>
+@font-face{font-family:Figtree;src:url(data:font/woff2;base64,{{font}}) format("woff2");font-weight:300 900}
+:root{--red:#c8321a;--cream:#ffefd8;--dark:#2e0a04}
+*{box-sizing:border-box;margin:0}
+html{background:var(--red);color:var(--cream);font:500 18px/1.45 Figtree,system-ui,sans-serif;-webkit-text-size-adjust:100%}
+body{overflow-x:clip}
+#story{height:calc(6*118vh + 100vh);height:calc(6*118lvh + 100lvh);position:relative}
+#stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+canvas{display:block;width:100%;height:100%}
+#stage>canvas{position:absolute;inset:0}
+.beat{position:absolute;left:clamp(20px,5vw,80px);right:20px;top:clamp(28px,7.5vh,76px);pointer-events:none;will-change:transform,opacity}
+.beat:not(:first-of-type){opacity:0}
+h1,h2{font-weight:800;font-size:clamp(34px,min(4.7vw,7.8vh),76px);line-height:1.02;letter-spacing:-.03em;max-width:15em;text-wrap:balance}
+.beat p{margin-top:14px;font-size:clamp(17px,1.45vw,22px);max-width:31em;text-wrap:balance}
+.beat b{font-weight:800}
+#side{position:absolute;pointer-events:none;font-size:15px;line-height:1.25;opacity:0;text-align:right}
+#card{position:absolute;left:0;top:0;width:min(330px,calc(100vw - 32px));background:var(--cream);color:var(--dark);border-radius:14px;padding:14px 16px;font-size:15px;line-height:1.38;pointer-events:none;opacity:0;transition:opacity .16s;will-change:transform}
+#card.on{opacity:1}
+#card span{display:block;margin-top:8px;font-weight:700}
+#end{background:var(--dark);padding:clamp(56px,9vw,120px) clamp(20px,5vw,80px) 48px;position:relative}
+#end h2{font-size:clamp(30px,3.4vw,50px)}
+#end>p{max-width:37em;margin-top:18px}
+table{border-collapse:collapse;width:100%;max-width:900px;margin-top:36px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:12px 16px 12px 0;border-bottom:1px solid #ffefd833;vertical-align:bottom}
+thead th{font-weight:500;font-size:15px;color:#f3c9ae}
+tbody th{font-weight:700}
+td i{font-style:normal;color:#f3c9ae}
+tr.pick th,tr.pick td{font-weight:800}
+footer{margin-top:64px;font-size:16px;color:#f3c9ae}
+.still #story{height:auto}
+.still #stage{position:static;height:auto;overflow:visible}
+.still #stage>canvas,.still #side,.still #card{display:none}
+.still .beat{position:static;opacity:1!important;transform:none!important;padding:64px clamp(20px,5vw,80px) 0}
+.still .beat canvas{height:min(74vh,640px);width:100%;margin-top:20px}
+@media(max-width:600px){th,td{padding-right:10px;font-size:15px}thead th{font-size:13px}#side{font-size:14px}}
+</style>
+</head>
+<body>
+<main>
+<section id="story"><div id="stage">
+<canvas id="c" aria-hidden="true"></canvas>
+<div class="beat"><h1>500 questions. How many can AI get right?</h1><p>Each bead is one question about a company’s files. <span id="how">Stir them, then scroll.</span></p></div>
+<div class="beat"><h2>First, find the right document.</h2><p><b>{{named}}</b> of the 500 questions have one to find.</p></div>
+<div class="beat"><h2>Search by meaning.</h2><p>It finds a right document for <b>{{meaning}}</b> of {{named}}. The other {{meaning_missed}} drop.</p></div>
+<div class="beat"><h2>Match the exact words too.</h2><p><b>{{hybrid}}</b> of {{named}} found. {{hybrid_gained}} climb back, {{hybrid_lost}} drop.</p></div>
+<div class="beat"><h2>Then put the best results first.</h2><p><b>{{best}}</b> of {{named}} found. {{best_gained}} climb back, {{best_lost}} drop.</p></div>
+<div class="beat"><h2>Now the AI has to answer.</h2><p><b>{{correct}}</b> of 500 are right. The pale beads on the floor are {{found_wrong}} questions where a right document was found and the answer was still wrong.</p></div>
+<div class="beat"><h2>Next: will it show you a file you may not open?</h2><p><b>Not measured yet.</b> That test is still being planned.</p></div>
+<div id="side">{{unnamed}} have no right<br>document to find</div>
+<div id="card" role="status"></div>
+</div></section>
+<section id="end">
+<h2>All {{count}} searches</h2>
+<p>Every search looked through the same 511,962 documents and passed on ten passages. “Found” means at least one right document was among them.</p>
+<table><thead><tr><th scope="col">Search</th><th scope="col">Right document found, of {{named}}</th><th scope="col">Answered correctly, of 500</th></tr></thead><tbody>
+{{rows}}
+</tbody></table>
+<p>Gaps under about 5 points can be chance, so {{best_accuracy}} and {{hybrid_accuracy}} are a tie. The answers were marked by an AI judge, not by people. In the 140, the darker beads are {{lucky}} right answers given without a right document.</p>
+<footer>[Your name] · [Link to the code]</footer>
+</section>
+</main>
+<script>
+"use strict";
+const D={{data}},N=500,$=q=>document.querySelector(q),stage=$('#stage'),story=$('#story'),cv=$('#c'),side=$('#side'),card=$('#card'),beats=[...document.querySelectorAll('.beat')];
+const bit=(i,k)=>D.b[i]>>k&1; // 0 has a right document, 1 found by meaning, 2 with exact words, 3 re-ordered, 4 answered correctly
+const LAST=6,UP='500',still=matchMedia('(prefers-reduced-motion: reduce)');
+// what each bead is doing at each beat: 1 in the number, 2 on the side shelf, 0 on the floor
+const mode=[()=>1,i=>bit(i,0)?1:2,i=>bit(i,0)?bit(i,1):2,i=>bit(i,0)?bit(i,2):2,i=>bit(i,0)?bit(i,3):2,i=>bit(i,4),()=>1].map(f=>Uint8Array.from({length:N},(_,i)=>f(i)));
+// colour: 0 pale (still in play, or right document found), 1 dark (right document not found)
+const dark=[()=>0,i=>1-bit(i,0),i=>1-bit(i,1),i=>1-bit(i,2),i=>1-bit(i,3),i=>1-bit(i,3),()=>0].map(f=>Uint8Array.from({length:N},(_,i)=>f(i)));
+const shelf=new Int16Array(N).fill(-1);{let n=0;for(let i=0;i<N;i++)if(!bit(i,0))shelf[i]=n++}
+let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+const jit=Float32Array.from({length:N},rnd),jit2=Float32Array.from({length:N},rnd);
+const clamp=(v,a=0,b=1)=>v<a?a:v>b?b:v,ease=t=>t*t*(3-2*t);
+
+const FLAT=Object.fromEntries(Object.entries(D.s).map(([k,v])=>[k,v.map(a=>Float32Array.from(a,q=>q===null?NaN:q/50))]));
+let W=0,H=0,dpr=1,R=10,cx=0,cy=0,tall=false,slots,sprites,ctx=cv.getContext('2d'),sx0=0,sy0=0,cols=10;
+const SHADE=9;
+function layout(w,h){
+  tall=w/h<.82;const ex=tall?40.6:51,ey=tall?30:24;
+  const r=Math.min(w*(tall?.95:.9)/2/ex,h*(tall?.5:.56)/2/ey);
+  return{r,cx:w/2,cy:h*(tall?.53:.6),s:FLAT[tall?'1.55':'1']};
+}
+function makeSprites(r,k){
+  const pad=Math.ceil(r*k*1.1)+2,c=document.createElement('canvas'),x=c.getContext('2d'),w=pad*2;c.width=w*(SHADE+1);c.height=w;const mix=(a,b,t)=>a.map((v,i)=>Math.round(v+(b[i]-v)*t));
+  const hi=[[255,250,238],[132,38,20]],mid=[[255,236,208],[98,24,11]],lo=[[226,176,136],[56,12,5]];
+  for(let j=0;j<=SHADE;j++){ // one strip of beads from pale to dark; the last picture is the shadow
+    x.setTransform(1,0,0,1,j*w,0);
+    if(j===SHADE){const g=x.createRadialGradient(pad,pad,r*k*.35,pad,pad,r*k*1.08);g.addColorStop(0,'rgba(70,10,2,.42)');g.addColorStop(1,'rgba(70,10,2,0)');x.fillStyle=g;x.fillRect(0,0,pad*2,pad*2)}
+    else{const t=j/(SHADE-1),g=x.createRadialGradient(pad-r*k*.34,pad-r*k*.42,0,pad-r*k*.1,pad-r*k*.12,r*k*1.12),f=a=>`rgb(${mix(a[0],a[1],t)})`;
+      g.addColorStop(0,f(hi));g.addColorStop(.5,f(mid));g.addColorStop(1,f(lo));x.fillStyle=g;x.beginPath();x.arc(pad,pad,r*k*.985,0,7);x.fill()}}
+  return{c,w};
+}
+function resize(){
+  const w=stage.clientWidth,h=stage.clientHeight;if(!w||!h)return;
+  const k=w/(W||w),oldH=H;W=w;H=h;dpr=Math.min(devicePixelRatio||1,quality);
+  cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);
+  const l=layout(W,H);R=l.r;cx=l.cx;cy=l.cy;slots=l.s;sprites=makeSprites(R,dpr);
+  cols=tall?15:10;const sp=R*2.5;sx0=W-(tall?20:Math.max(20,Math.min(80,W*.05)))-(cols-1)*sp-R;sy0=tall?H*.73:H*.13;
+  side.style.right=(tall?20:Math.max(20,Math.min(80,W*.05)))+'px';side.style.top=sy0+(30/cols-1)*sp+R+8+'px';
+  if(oldH)for(let i=0;i<N;i++){x[i]*=k;y[i]+=H-oldH}
+  dirty=true;
+}
+
+/* ---- beads ---- */
+const x=new Float32Array(N),y=new Float32Array(N),vx=new Float32Array(N),vy=new Float32Array(N),tx=new Float32Array(N),ty=new Float32Array(N),shade=new Float32Array(N),shadeT=new Float32Array(N),age=new Float32Array(N),big=new Float32Array(N),held=new Uint8Array(N);
+let dirty=true,quality=2;
+const at=(k,i,a)=>slots[k][i*2+a]*R;
+// Where bead i belongs at scroll position u (beats). Pure function of u, so scrolling back undoes everything.
+function aim(u){
+  const k=Math.min(LAST-1,Math.floor(u)),q=clamp((u-k-.1)/.76);
+  for(let i=0;i<N;i++){
+    const a=mode[k][i],b=mode[k+1][i];let m,px=0,py=0;
+    const ax=a===1?at(k,i,0):null,bx=b===1?at(k+1,i,0):null;
+    if(a===1&&b===1){
+      const d=.22+.2*clamp(ax/(R*90)+.5)+.08*jit[i],e=ease(clamp((q-d)/.42));
+      px=ax+(bx-ax)*e;py=at(k,i,1)+(at(k+1,i,1)-at(k,i,1))*e;px+=cx;py+=cy;m=1;
+    }else{
+      const leaving=b===0||(a===1&&b===2);
+      const th=leaving?.02+.42*clamp((a===1?ax:0)/(R*96)+.5)+.2*jit[i]:.36+.56*jit[i];
+      const s=q>th?b:a,kk=q>th?k+1:k;m=s;
+      if(s===1){px=cx+at(kk,i,0);py=cy+at(kk,i,1)}
+      if(s===2){px=sx0+R+(shelf[i]%cols)*R*2.5;py=sy0+Math.floor(shelf[i]/cols)*R*2.5}
+    }
+    const sth=.25+.4*jit2[i];shadeT[i]=(a===1&&b===0?(m===0):q>sth)?dark[k+1][i]:dark[k][i];
+    if(m&&!held[i]){held[i]=1;age[i]=0;if(started){vy[i]-=R*(14+22*jit[i]);vx[i]+=R*26*(jit2[i]-.5)}}
+    else if(!m&&held[i]){held[i]=0;vx[i]+=R*18*(jit2[i]-.5);vy[i]-=R*8*jit[i]}
+    tx[i]=px;ty[i]=py;
+  }
+}
+const ptr={x:-999,y:-999,vx:0,vy:0,on:false,t:0,rest:0};let pick=-1,started=false,ripple=null,nextRipple=3.2;
+let cell,head=new Int32Array(1),next=new Int32Array(N),touch=new Uint8Array(N);
+function step(dt,time){
+  const g=Math.max(R*230,H*2.2),sp=Math.hypot(ptr.vx,ptr.vy),PR=Math.max(R*6.5,44),kick=Math.min(sp,2600);
+  for(let i=0;i<N;i++){
+    if(held[i]){
+      age[i]+=dt;const s=clamp(age[i]/.55),K=26+124*s*s,C=2*Math.sqrt(K)*.72;
+      let gx=tx[i]+Math.sin(time*.9+ty[i]*.013)*R*.13,gy=ty[i]+Math.sin(time*1.1+tx[i]*.011)*R*.2;
+      if(ripple){const dx=tx[i]-ripple.x,dy=ty[i]-ripple.y,d=Math.hypot(dx,dy)+1,w=1-Math.abs(d-ripple.r)/(R*7);if(w>0){const f=ripple.a*w*w*R/d;gx+=dx*f;gy+=dy*f}}
+      vx[i]+=(K*(gx-x[i])-C*vx[i])*dt;vy[i]+=(K*(gy-y[i])-C*vy[i])*dt;
+    }else{vy[i]+=g*dt;vx[i]*=1-.5*dt}
+    if(ptr.on&&kick>50&&i!==pick){const dx=x[i]-ptr.x,dy=y[i]-ptr.y,d=Math.hypot(dx,dy);if(d<PR){const f=(1-d/PR)*kick*dt*9,q=1/(d+1);vx[i]+=dx*q*f*1.5+ptr.vx*(1-d/PR)*dt*9;vy[i]+=dy*q*f*1.5+ptr.vy*(1-d/PR)*dt*9;if(age[i]>.1)age[i]=.1}}
+    const v=Math.hypot(vx[i],vy[i]),mx=R*260;if(v>mx){vx[i]*=mx/v;vy[i]*=mx/v}
+  }
+  // loose beads: move, then push overlaps apart and read the velocity back from the move
+  const cs=R*2.02,gw=Math.ceil(W/cs)+2,gh=Math.ceil(H/cs)+4;if(head.length!==gw*gh)head=new Int32Array(gw*gh);head.fill(-1);
+  const ox=step.ox,oy=step.oy;
+  for(let i=0;i<N;i++){touch[i]=0;ox[i]=x[i];oy[i]=y[i];x[i]+=vx[i]*dt;y[i]+=vy[i]*dt}
+  const cellOf=i=>clamp(Math.floor(x[i]/cs)+1,0,gw-1)+gw*clamp(Math.floor(y[i]/cs)+2,0,gh-1);
+  for(let i=0;i<N;i++)if(!held[i]&&y[i]>-R*2){const c=cellOf(i);next[i]=head[c];head[c]=i}
+  const D2=R*2*R*2;
+  for(let it=0;it<3;it++){
+    for(let i=0;i<N;i++){if(held[i]||y[i]<-R*2)continue;
+      const gxi=clamp(Math.floor(x[i]/cs)+1,0,gw-1),gyi=clamp(Math.floor(y[i]/cs)+2,0,gh-1);
+      for(let b=Math.max(0,gyi-1);b<=Math.min(gh-1,gyi+1);b++)for(let a=Math.max(0,gxi-1);a<=Math.min(gw-1,gxi+1);a++)
+        for(let j=head[a+gw*b];j>=0;j=next[j])if(j>i){const dx=x[i]-x[j],dy=y[i]-y[j],d2=dx*dx+dy*dy;if(d2<D2){const d=Math.sqrt(d2)||.01,f=(R*2-d)*.42/d;x[i]+=dx*f;y[i]+=dy*f;x[j]-=dx*f;y[j]-=dy*f;if(dy<0)touch[i]=1;else touch[j]=1}}
+      const fl=H-R-2;if(y[i]>fl){y[i]=fl;touch[i]=1}if(x[i]<R)x[i]=R+jit[i]*.4;else if(x[i]>W-R)x[i]=W-R-jit[i]*.4;
+    }}
+  const inv=1/dt;
+  for(let i=0;i<N;i++){if(held[i])continue;
+    const fast=vy[i];let nx=(x[i]-ox[i])*inv,ny=(y[i]-oy[i])*inv;
+    const cap=R*40;if(ny<-cap&&fast>=0)ny=-cap;
+    if(y[i]>=H-R-3){if(fast>R*30)ny=-fast*(.24+.16*jit[i]);nx*=1-3*dt}
+    const wall=y[i]<H-R*4&&(x[i]<R*2?1:x[i]>W-R*2?-1:0);if(wall)nx+=wall*R*(2+3*jit[i]);
+    else if(touch[i]&&Math.abs(nx)<R*.35&&Math.abs(ny)<R*3.2){x[i]=ox[i]+(x[i]-ox[i])*.25;y[i]=oy[i]+(y[i]-oy[i])*.25;nx*=.5;ny*=.2}
+    vx[i]=nx*(1-1.2*dt);vy[i]=ny;
+  }
+}
+step.ox=new Float32Array(N);step.oy=new Float32Array(N);
+function draw(){
+  ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,cv.width,cv.height);
+  const{c:A,w:s}=sprites,o=R*.34*dpr,put=(j,X,Y,w)=>ctx.drawImage(A,j*s,0,s,s,X-w/2,Y-w/2,w,w);
+  for(let i=0;i<N;i++)put(SHADE,x[i]*dpr+o,y[i]*dpr+o*1.5,s);
+  for(let pass=0;pass<2;pass++)for(let i=0;i<N;i++)if(held[i]!==pass)put(Math.round(shade[i]*(SHADE-1)),x[i]*dpr,y[i]*dpr,s*(1+big[i]*.75));
+  if(pick>=0)put(Math.round(shade[pick]*(SHADE-1)),x[pick]*dpr,y[pick]*dpr,s*(1+big[pick]*.75));
+}
+function words(u){
+  beats.forEach((b,k)=>{const d=u-k,o=k===0?clamp(1-(d-.1)/.14):k===LAST?clamp((d+.62)/.16):Math.min(clamp((d+.72)/.16),clamp(1-(d-.1)/.14));
+    if(b._o!==o){b._o=o;b.style.opacity=o;b.style.transform=`translate3d(0,${(d<0?(1-o)*26:-(1-o)*26).toFixed(1)}px,0)`;b.style.visibility=o?'visible':'hidden'}});
+  const so=Math.min(clamp((u-.55)/.2),clamp(1-(u-4.15)/.15));if(side._o!==so)side.style.opacity=side._o=so;
+}
+function read(i,force){
+  if(i===pick&&!force)return;pick=i;card.classList.toggle('on',i>=0);
+  if(i<0)return;
+  card.textContent=D.q[i];const s=document.createElement('span');
+  s.textContent=(bit(i,0)?`With the best search: ${bit(i,3)?'a right document found':'right document not found'}, `:'No right document to find, ')+(bit(i,4)?'answered correctly.':'answered wrongly.');card.append(s);
+  const w=card.offsetWidth,h=card.offsetHeight,left=clamp(x[i]-w/2,16,W-w-16),top=y[i]-h-R*3.2>12?y[i]-h-R*3.2:Math.min(H-h-12,y[i]+R*3.2);
+  card.style.transform=`translate3d(${left}px,${top}px,0)`;
+}
+function nearest(px,py,r){let b=-1,bd=r*r;for(let i=0;i<N;i++){const dx=x[i]-px,dy=y[i]-py,d=dx*dx+dy*dy;if(d<bd){bd=d;b=i}}return b}
+
+/* ---- loop: native scroll sets the goal, the scene glides after it ---- */
+let u=0,goal=0,prev=0,time=0,acc=0,slow=0,seen=true;const DT=1/120;
+const readScroll=()=>{const r=story.offsetHeight-stage.offsetHeight;goal=clamp((scrollY-story.offsetTop)/r)*LAST};
+function frame(now){
+  requestAnimationFrame(frame);if(!seen){prev=now;return}
+  const raw=(now-prev)/1000;prev=now;const dt=clamp(raw,.001,.05);time+=dt;
+  if(raw<.2){slow+=raw>.024?1:slow>0?-.25:0;if(slow>40&&quality>1){quality=Math.max(1,quality-.5);slow=0;resize()}}
+  const old=u;u+=(goal-u)*(1-Math.exp(-dt/.13));if(Math.abs(goal-u)<.0004)u=goal;
+  if(u!==old||dirty){aim(u);words(u);dirty=false}
+  ptr.vx*=Math.exp(-dt/.05);ptr.vy*=Math.exp(-dt/.05);
+  if(ptr.on&&Math.hypot(ptr.vx,ptr.vy)<40){ptr.rest+=dt;if(ptr.rest>.09&&ptr.t<=0)read(nearest(ptr.x,ptr.y,R*1.5))}else if(ptr.t<=0){ptr.rest=0;if(pick>=0)read(-1)}
+  if(ptr.t>0){ptr.t-=dt;if(ptr.t<=0)read(-1)}
+  if(ripple){ripple.r+=dt*R*70;if(ripple.r>R*150)ripple=null}else if((nextRipple-=dt)<0){nextRipple=4.5;ripple={x:cx+(jit[Math.floor(time*7)%N]-.5)*R*80,y:cy,r:0,a:.75}}
+  acc=Math.min(acc+dt,DT*5);while(acc>=DT){step(DT,time);acc-=DT}
+  for(let i=0;i<N;i++){shade[i]+=(shadeT[i]-shade[i])*(1-Math.exp(-dt*7));const b=i===pick?1:0;big[i]+=(b-big[i])*(1-Math.exp(-dt*16))}
+  draw();
+}
+function start(){
+  resize();readScroll();u=goal;aim(u);words(u);
+  for(let i=0;i<N;i++){shade[i]=shadeT[i];x[i]=held[i]?tx[i]+(jit[i]-.5)*W*.5:R+jit[i]*(W-2*R);y[i]=held[i]?ty[i]-H*(.55+.5*jit2[i]):H-R-jit2[i]*H*.25;age[i]=held[i]?.12:0}
+  started=true;prev=performance.now();requestAnimationFrame(frame);
+  addEventListener('scroll',()=>{readScroll();if(ptr.t>0)ptr.t=.001},{passive:true});new ResizeObserver(()=>{resize();readScroll()}).observe(stage);
+  new IntersectionObserver(e=>{seen=e[0].isIntersecting}).observe(stage);
+  const move=e=>{const r=stage.getBoundingClientRect(),px=e.clientX-r.left,py=e.clientY-r.top,t=e.timeStamp,d=Math.max(4,t-(ptr.at||t));if(ptr.on){ptr.vx=ptr.vx*.4+.6*(px-ptr.x)/d*1000;ptr.vy=ptr.vy*.4+.6*(py-ptr.y)/d*1000}ptr.at=t;ptr.x=px;ptr.y=py;ptr.on=true};
+  stage.addEventListener('pointermove',move);
+  stage.addEventListener('pointerdown',e=>{ptr.on=false;ptr.vx=ptr.vy=0;move(e);ptr.dn=[ptr.x,ptr.y,e.timeStamp]});
+  // a press sends a burst through the beads; the one under the finger stays and shows its question
+  stage.addEventListener('click',e=>{const r=stage.getBoundingClientRect(),px=e.clientX-r.left,py=e.clientY-r.top,n=nearest(px,py,Math.max(R*2,22)),B=R*24;
+    for(let i=0;i<N;i++){const dx=x[i]-px,dy=y[i]-py,d=Math.hypot(dx,dy)+1;if(d<B&&i!==n){const f=(1-d/B)**2*R*210/d;vx[i]+=dx*f;vy[i]+=dy*f-(held[i]?0:R*30*(1-d/B));age[i]=Math.min(age[i],.12)}}
+    read(n);ptr.t=n>=0?3.2:0});
+  stage.addEventListener('pointerleave',()=>{ptr.on=false;ptr.vx=ptr.vy=0;if(ptr.t<=0)read(-1)});
+  addEventListener('pointerup',e=>{if(e.pointerType!=='mouse')ptr.on=false});addEventListener('pointercancel',()=>{ptr.on=false});
+}
+/* Reduced motion: every beat drawn once, finished, one under the other. */
+function drawStill(){
+  document.documentElement.classList.add('still');$('#how').textContent='';
+  beats.forEach((b,k)=>{let c=b.querySelector('canvas');if(!c){c=document.createElement('canvas');c.setAttribute('aria-hidden','true');b.append(c)}
+    const w=c.clientWidth,h=c.clientHeight,q=Math.min(devicePixelRatio||1,2);c.width=w*q;c.height=h*q;const g=c.getContext('2d'),t=w/h<.82,r=Math.min(w*.96/2/(t?40.6:51),h*.68/2/(t?30:24)),sp=makeSprites(r,q),s=FLAT[t?'1.55':'1'][k],hw=sp.w/2;
+    let n=0;const per=Math.floor((w-r)/(2*r)),dot=(X,Y,i)=>{const put=(j,X,Y)=>g.drawImage(sp.c,j*sp.w,0,sp.w,sp.w,X-hw,Y-hw,sp.w,sp.w);put(SHADE,X*q+r*.34*q,Y*q+r*.5*q);put(dark[k][i]*(SHADE-1),X*q,Y*q)};
+    for(let i=0;i<N;i++){if(mode[k][i]===1)dot(w/2+s[i*2]*r,h*.42+s[i*2+1]*r,i);else{const row=Math.floor(n/per);dot(r+(n%per)*2*r+(row%2)*r,h-r-2-row*r*1.74,i);n++}}});
+}
+if(still.matches){drawStill();addEventListener('resize',drawStill)}else start();
+still.addEventListener('change',()=>location.reload());
+</script>
+</body></html>

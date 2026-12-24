@@ -347,3 +347,12 @@ Query rewriting goes first, then headers, in one Colab session. Grading follows 
   table with "not run" in it invites questions, and a day of Gemini or a few units is cheap next to that.
 - **Replaces:** closing query rewriting without its answers.
 - **Same as before:** the model, its settings, the prompt and the frozen judge.
+
+## 2026-12-25: The results page is the bead design
+
+One page to share publicly once all results are in: 500 beads, one per question, that rearrange into each
+big number as you scroll. It was picked over an earlier set of concepts and a second finalist made of
+lights. The design is settled, and improvements to it continue.
+
+- **Where:** `site/`. `site/index.html` is a single file that loads nothing else, so it opens anywhere.
+- **Numbers:** a script fills them in from `results/`, and a test fails if the page falls behind.

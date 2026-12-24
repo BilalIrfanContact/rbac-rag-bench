@@ -129,6 +129,7 @@ found 13 of 125 against 16.
 
 A chunk from the middle of a document often doesn't say what it is about, so we expected a header with
 the document's name to help clearly. It found 48.9% against 47.0%, a gap small enough to be chance.
+18.8% of its answers were correct against 16.0%, which is also within our noise rule.
 
 - **Checked for a bug first:** the chunks are identical to the baseline's, and every file matches the
   one Colab saved. Only the headers differ.
@@ -155,6 +156,9 @@ half of hybrid alone found a right document for 72.8% of the questions, against 
   behind a running one cost about 10 minutes and a restart. No answers were lost.
 - **Gemini's free limit of 500 a day sets the pace.** One technique uses a full day of it, and so
   does every regrade.
+- **We guessed wrong about when grading could go on.** Gemini refused at 01:55 on 25 December, and we
+  expected nothing until midnight Pacific time, 13:00 here. It answered again at 01:56. The file with
+  the API keys had been saved in between, so a changed key is the likely reason, not a reset.
 - **Moving files by hand caused mistakes:** a folder called `re-rank` instead of `rerank`, and one
   score file taken for the other. Checks on names and contents caught both before they could affect a
   result. Files now move with `rclone`.

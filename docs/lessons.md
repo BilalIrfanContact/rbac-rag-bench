@@ -157,8 +157,8 @@ half of hybrid alone found a right document for 72.8% of the questions, against 
 - **Gemini's free limit of 500 a day sets the pace.** One technique uses a full day of it, and so
   does every regrade.
 - **We guessed wrong about when grading could go on.** Gemini refused at 01:55 on 25 December, and we
-  expected nothing until midnight Pacific time, 13:00 here. It answered again at 01:56. The file with
-  the API keys had been saved in between, so a changed key is the likely reason, not a reset.
+  expected nothing until midnight Pacific time, 13:00 here. It answered again at 01:56, because I had
+  changed the Gemini key in between, not because of a reset. The judge model stayed the same.
 - **Moving files by hand caused mistakes:** a folder called `re-rank` instead of `rerank`, and one
   score file taken for the other. Checks on names and contents caught both before they could affect a
   result. Files now move with `rclone`.

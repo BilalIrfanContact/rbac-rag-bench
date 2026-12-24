@@ -356,3 +356,17 @@ lights. The design is settled, and improvements to it continue.
 
 - **Where:** `site/`. `site/index.html` is a single file that loads nothing else, so it opens anywhere.
 - **Numbers:** a script fills them in from `results/`, and a test fails if the page falls behind.
+
+## 2026-12-25: The roles are intern, engineer, sales rep, security and CEO
+
+I agreed to Gemini's proposal. Every document gets one label: public, engineering, sales, security or
+confidential. Everyone sees public documents, the engineer, sales rep and security roles also see their
+own, and only the CEO sees everything.
+
+- **Replaces:** "Access levels are team plus level" and its HR manager role, which the assistant had
+  proposed and I had approved on 2026-12-21.
+- **Why:** an HR manager could fully answer only about 4 more of the 470 questions than an intern. The
+  data also doesn't say who is senior, so a level would have been a guess.
+- **Still true:** trap questions cross teams, such as a sales rep asking about engineering documents.
+- **Said openly:** the labels are ours, made with fixed rules, because the dataset has none.
+- **Next:** a plan for the labels and the leak test, which I see before anything is built.

@@ -101,6 +101,14 @@ def load_vectors(folder: Path) -> Vectors:
     return Vectors(pa.concat_tables(tables), matrix)
 
 
+def load_chunks(folder: Path) -> pa.Table:
+    """Only the chunks, without their vectors, for a search that does not use them."""
+    columns = ["row", "doc_id", "start", "end"]
+    return pa.concat_tables(
+        [pq.read_table(path, columns=columns) for path in sorted(folder.glob("part-*.parquet"))]
+    )
+
+
 def _is_complete(path: Path) -> bool:
     """A file cut off by a dropped session has no readable footer."""
     try:

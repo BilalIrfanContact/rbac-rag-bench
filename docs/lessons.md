@@ -134,6 +134,17 @@ the document's name to help clearly. It found 48.9% against 47.0%, a gap small e
   one Colab saved. Only the headers differ.
 - **Not explained yet:** we did not look into why the 24 lost questions were lost.
 
+### Plain word search did as well as hybrid
+
+With so many techniques close to the baseline, we suspected a mistake in the setup. Running the keyword
+half of hybrid alone found a right document for 72.8% of the questions, against 70.2% for hybrid and
+47.0% for the search by meaning.
+
+- **Checked for a bug first:** the paper behind the dataset reports the same pattern, and freshly made
+  vectors match the ones from Colab.
+- **Lesson:** measure each half of a combined search alone before crediting the combination. The gain we
+  put down to hybrid comes from the exact words.
+
 ## Practical limits
 
 - **The re-ranker was too slow for the laptop:** 34 seconds a question, against about 0.6 on a Colab

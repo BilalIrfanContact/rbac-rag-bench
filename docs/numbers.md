@@ -116,6 +116,7 @@ average share of each question's right documents that were found. Times are on t
 | Hybrid + re-ranking | **76.4% (359)** | 70.5% | 34.8 s |
 | Query rewriting | 46.4% (218) | 40.6% | 2.8 s |
 | Contextual chunk headers | 48.9% (230) | 42.3% | 0.27 s |
+| Word search alone | 72.8% (342) | 66.6% | 0.10 s |
 
 A re-ranked search is the search itself plus 34.4 s, the laptop's median to re-rank 50 passages. On
 the Colab L4, re-ranking took about 0.6 s a question.
@@ -128,16 +129,16 @@ questions with the baseline's search and 82.3% (387) with hybrid's, so those are
 
 Hit rate by type of question:
 
-| Type | Questions | Baseline | Hybrid | Re-ranking | Hybrid + re-ranking | Query rewriting | Headers |
-|---|---:|---:|---:|---:|---:|---:|---:|
-| Basic | 175 | 77 | 135 | 99 | 146 | 77 | 85 |
-| Semantic | 125 | 16 | 39 | 25 | 51 | 13 | 15 |
-| Intra-document reasoning | 40 | 25 | 36 | 31 | 38 | 29 | 28 |
-| Project related | 40 | 35 | 37 | 34 | 40 | 31 | 35 |
-| Constrained | 30 | 28 | 30 | 30 | 30 | 28 | 26 |
-| Conflicting info | 20 | 13 | 18 | 14 | 18 | 14 | 14 |
-| Completeness | 20 | 11 | 16 | 13 | 16 | 11 | 11 |
-| Miscellaneous | 20 | 16 | 19 | 18 | 20 | 15 | 16 |
+| Type | Questions | Baseline | Hybrid | Re-ranking | Hybrid + re-ranking | Query rewriting | Headers | Words |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Basic | 175 | 77 | 135 | 99 | 146 | 77 | 85 | 138 |
+| Semantic | 125 | 16 | 39 | 25 | 51 | 13 | 15 | 48 |
+| Intra-document reasoning | 40 | 25 | 36 | 31 | 38 | 29 | 28 | 37 |
+| Project related | 40 | 35 | 37 | 34 | 40 | 31 | 35 | 38 |
+| Constrained | 30 | 28 | 30 | 30 | 30 | 28 | 26 | 28 |
+| Conflicting info | 20 | 13 | 18 | 14 | 18 | 14 | 14 | 18 |
+| Completeness | 20 | 11 | 16 | 13 | 16 | 11 | 11 | 16 |
+| Miscellaneous | 20 | 16 | 19 | 18 | 20 | 15 | 16 | 19 |
 
 Hybrid found a right document for 115 questions the baseline missed, and missed 6 the baseline had.
 Re-ranking gained 53 and lost 10 against the baseline. On top of hybrid it gained 41 and lost 12.
@@ -146,6 +147,13 @@ Query rewriting gained 18 and lost 21 against the baseline.
 Headers gained 33 and lost 24 against the baseline. The gap is 1.9 points, and between -1.1 and 5.1 if
 the questions had been drawn again (95%), so it could be chance. On the 57 questions answered only by
 Slack, headers found 26 against 24. On the 391 with no Slack document, 185 against 178.
+
+Word search alone gained 29 and lost 17 against hybrid. The gap is 2.6 points (95% range -0.3 to 5.4),
+so it could be chance. Its answers have not been run.
+
+The dataset's paper ([arXiv 2605.05253](https://arxiv.org/abs/2605.05253)) reports the same pattern: 68.4%
+recall for word search and 46.0% for search by meaning. Counted the paper's way, on 10 different documents, our
+word search has 67.5%.
 
 What each of query rewriting's 4 searches finds alone, out of 470: the question 221, the keywords 207,
 the title 178, the passage 170. At least one of them finds a right document for 269 (57.2%).

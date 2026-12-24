@@ -123,6 +123,7 @@ found 13 of 125 against 16.
   in. The model also has to guess titles and answers without knowing the company.
 - **Not tuned afterwards:** giving the question more weight might help, but choosing that after seeing
   the result would flatter this technique.
+- **Stopped there:** the search didn't improve over the baseline, so the answers weren't run.
 
 ## Practical limits
 

@@ -118,6 +118,9 @@ the title 178, the passage 170. At least one of them finds a right document for 
 | Hybrid | 27.4% (137) | 37.1% (901 of 2,427) | 3.7 s | about 2.2 |
 | Re-ranking | 19.4% (97) | 30.9% (749 of 2,427) | 3.7 s | 1.9, plus setup |
 | Hybrid + re-ranking | **28.0% (140)** | **39.3% (954 of 2,427)** | 3.8 s | 2.0, plus setup |
+| Query rewriting | not run | not run | | |
+
+Query rewriting's search didn't improve over the baseline, so its answers weren't run.
 
 Re-ranking got 36 questions right that the baseline got wrong, and lost 19. The gap is 3.4 points (95%
 range 0.4 to 6.2), which is within our noise rule. Hybrid is 8.0 points ahead of re-ranking (5.0 to 11.2).

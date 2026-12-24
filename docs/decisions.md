@@ -299,3 +299,14 @@ frozen judge, with the same mark on 82% of 154 facts, and that no person did.
 
 - **Replaces:** the plan to hand-check 30 fresh answers, made when the judge was frozen.
 - **Still true:** I hand-checked 30 baseline answers for the first judge, which was later replaced.
+
+## 2026-12-24: Query rewriting is closed without running its answers
+
+Its search did not improve over the baseline (46.4% against 47.0%), so its 500 answers were not
+written or graded.
+
+- **Why:** its job was to find better documents, and it did not. Answers from documents that are no
+  better would mostly confirm that, for about 2 Colab units and a day of Gemini's limit.
+- **How it is reported:** as a real result, "search didn't improve over baseline, so answers weren't
+  run". It has no accuracy figure, and none is implied.
+- **Next:** contextual chunk headers, explained before it starts.

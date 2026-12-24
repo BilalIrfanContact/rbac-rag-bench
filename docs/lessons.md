@@ -125,6 +125,15 @@ found 13 of 125 against 16.
   the result would flatter this technique.
 - **Stopped there:** the search didn't improve over the baseline, so the answers weren't run.
 
+### Naming the document on every chunk helped little, if at all
+
+A chunk from the middle of a document often doesn't say what it is about, so we expected a header with
+the document's name to help clearly. It found 48.9% against 47.0%, a gap small enough to be chance.
+
+- **Checked for a bug first:** the chunks are identical to the baseline's, and every file matches the
+  one Colab saved. Only the headers differ.
+- **Not explained yet:** we did not look into why the 24 lost questions were lost.
+
 ## Practical limits
 
 - **The re-ranker was too slow for the laptop:** 34 seconds a question, against about 0.6 on a Colab

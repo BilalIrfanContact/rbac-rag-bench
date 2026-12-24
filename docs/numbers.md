@@ -71,6 +71,9 @@ which are from 6,000 (27,251). Chunks overlap by 200 characters, so most of what
 the next chunk. Chunks that lose text no other chunk holds: 0.11% with 100-character headers, 0.04%
 without headers.
 
+The full run embedded all 2,321,372 chunks on a Colab L4 in about 1 h 7 min, roughly 3.3 units. The
+chunks match the baseline's exactly.
+
 ## Keyword search tool
 
 Speed test on the first 40,000 documents (301,194 chunks, 13% of the corpus). Nothing here measures
@@ -112,6 +115,7 @@ average share of each question's right documents that were found. Times are on t
 | Re-ranking | 56.2% (264) | 50.6% | 34.7 s |
 | Hybrid + re-ranking | **76.4% (359)** | 70.5% | 34.8 s |
 | Query rewriting | 46.4% (218) | 40.6% | 2.8 s |
+| Contextual chunk headers | 48.9% (230) | 42.3% | 0.27 s |
 
 A re-ranked search is the search itself plus 34.4 s, the laptop's median to re-rank 50 passages. On
 the Colab L4, re-ranking took about 0.6 s a question.
@@ -124,20 +128,24 @@ questions with the baseline's search and 82.3% (387) with hybrid's, so those are
 
 Hit rate by type of question:
 
-| Type | Questions | Baseline | Hybrid | Re-ranking | Hybrid + re-ranking | Query rewriting |
-|---|---:|---:|---:|---:|---:|---:|
-| Basic | 175 | 77 | 135 | 99 | 146 | 77 |
-| Semantic | 125 | 16 | 39 | 25 | 51 | 13 |
-| Intra-document reasoning | 40 | 25 | 36 | 31 | 38 | 29 |
-| Project related | 40 | 35 | 37 | 34 | 40 | 31 |
-| Constrained | 30 | 28 | 30 | 30 | 30 | 28 |
-| Conflicting info | 20 | 13 | 18 | 14 | 18 | 14 |
-| Completeness | 20 | 11 | 16 | 13 | 16 | 11 |
-| Miscellaneous | 20 | 16 | 19 | 18 | 20 | 15 |
+| Type | Questions | Baseline | Hybrid | Re-ranking | Hybrid + re-ranking | Query rewriting | Headers |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Basic | 175 | 77 | 135 | 99 | 146 | 77 | 85 |
+| Semantic | 125 | 16 | 39 | 25 | 51 | 13 | 15 |
+| Intra-document reasoning | 40 | 25 | 36 | 31 | 38 | 29 | 28 |
+| Project related | 40 | 35 | 37 | 34 | 40 | 31 | 35 |
+| Constrained | 30 | 28 | 30 | 30 | 30 | 28 | 26 |
+| Conflicting info | 20 | 13 | 18 | 14 | 18 | 14 | 14 |
+| Completeness | 20 | 11 | 16 | 13 | 16 | 11 | 11 |
+| Miscellaneous | 20 | 16 | 19 | 18 | 20 | 15 | 16 |
 
 Hybrid found a right document for 115 questions the baseline missed, and missed 6 the baseline had.
 Re-ranking gained 53 and lost 10 against the baseline. On top of hybrid it gained 41 and lost 12.
 Query rewriting gained 18 and lost 21 against the baseline.
+
+Headers gained 33 and lost 24 against the baseline. The gap is 1.9 points, and between -1.1 and 5.1 if
+the questions had been drawn again (95%), so it could be chance. On the 57 questions answered only by
+Slack, headers found 26 against 24. On the 391 with no Slack document, 185 against 178.
 
 What each of query rewriting's 4 searches finds alone, out of 470: the question 221, the keywords 207,
 the title 178, the passage 170. At least one of them finds a right document for 269 (57.2%).

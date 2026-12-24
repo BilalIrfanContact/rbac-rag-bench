@@ -20,4 +20,7 @@ def test_header_names_the_document():
     assert chunk_header("slack", "eng-ml", typed_out) == chunk_header("slack", "eng-ml", thread)
     assert chunk_header("slack", "1987654321", thread) == "Slack: Maya: retries are failing"
 
+    link = "Sam: https://git.example/pr/7?tab=files (www.example.com/a) and s3://bucket/x please"
+    assert chunk_header("slack", "docs", link) == "Slack #docs: Sam: () and please"
+
     assert len(chunk_header("slack", "eng-ml", "word " * 500)) <= HEADER_SIZE

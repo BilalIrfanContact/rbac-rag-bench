@@ -10,7 +10,8 @@ import textwrap
 SIZE = 1500  # characters; stays under bge-small's 512 tokens for nearly all text
 OVERLAP = 200
 
-HEADER_SIZE = 200  # characters
+HEADER_SIZE = 100  # characters; longer ones push chunks past the 512 tokens
+URL = re.compile(r"(\w+://|www\.)[^\s)>\]]+"  # also s3:// and the like)
 # Most Slack titles are a channel name. The rest are numbers, file names or whole sentences.
 SLACK_CHANNEL = re.compile(r"[a-z][a-z0-9]*(-[a-z0-9]+)*")
 
@@ -52,4 +53,4 @@ def chunk_header(source_type: str, title: str | None, content: str | None) -> st
         header = f"Slack{channel}: {next(filter(str.strip, lines), '')}"
     else:
         header = f"{source_type.replace('_', ' ')}: {title or ''}"
-    return textwrap.shorten(header, HEADER_SIZE, placeholder="")
+    return textwrap.shorten(URL.sub("", header), HEADER_SIZE, placeholder="")

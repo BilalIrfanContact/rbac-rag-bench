@@ -370,3 +370,16 @@ own, and only the CEO sees everything.
 - **Still true:** trap questions cross teams, such as a sales rep asking about engineering documents.
 - **Said openly:** the labels are ours, made with fixed rules, because the dataset has none.
 - **Next:** a plan for the labels and the leak test, which I see before anything is built.
+
+## 2026-12-25: Label, search and answer for permissions, and grade later
+
+I gave the go for three steps: label every document, test the searches on the laptop, and write the
+answers on Colab. Nothing is graded until I say so.
+
+- **Methods:** no protection is the existing hybrid run. New are telling the model in the prompt, removing
+  forbidden passages after the search, and hiding them before it.
+- **Answers:** 250 question-and-role pairs, half allowed and half not, with the prompt and before-search
+  methods. That is 500 answers for about 2 Colab units.
+- **Same as before:** hybrid's search and settings, the model and 10 passages. Only the permission check
+  is new.
+- **Tools:** Colab is run from its command line tool, and files move through Drive with rclone.

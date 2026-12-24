@@ -100,6 +100,15 @@ Hybrid alone (70.2% hit rate) beats the baseline with re-ranking (56.2%). A re-r
 from its shortlist, and the baseline's 50 passages held a right document for only 59.4% of the
 questions.
 
+### Finding more documents did not mean more correct answers
+
+Re-ranking on top of hybrid found a right document for 29 more questions (76.4% against 70.2%), but
+only 3 more answers were correct (28.0% against 27.4%). It fixed 38 answers and lost 35.
+
+- **Lesson:** the hit rate alone would have crowned hybrid + re-ranking. Techniques have to be compared
+  on the answers too.
+- **Not explained yet:** we did not look into why the 35 answers were lost.
+
 ### Rewriting the question did not help the search
 
 We expected query rewriting to beat the baseline, above all on questions worded differently from the

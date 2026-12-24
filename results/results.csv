@@ -2,3 +2,4 @@ technique,date,questions,hit_rate,recall,accuracy,facts_found,leaks,search_s_med
 baseline,2026-12-23,500,0.4702,0.403,0.16,0.2542,not measured yet,0.297,3.6,3254,225,3.82
 hybrid,2026-12-23,500,0.7021,0.6389,0.274,0.3712,not measured yet,0.417,3.67,3268,237,3.98
 rerank,2026-12-24,500,0.5617,0.5056,0.194,0.3086,not measured yet,34.649,3.74,3388,224,3.86
+hybrid-rerank,2026-12-24,500,0.7638,0.7049,0.28,0.3931,not measured yet,34.809,3.76,3384,236,4.01

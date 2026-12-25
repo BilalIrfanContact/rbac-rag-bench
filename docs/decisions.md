@@ -390,3 +390,12 @@ I approved 250 more answers, on the same 250 tests, so all four ways can be comp
 only on search. Nothing is graded yet.
 
 - **Replaces:** new answers for the prompt and before-search methods only.
+
+## 2026-12-25: Grade the 750 permission answers now
+
+I gave the go to grade all three new methods: telling the model, removing passages after the search, and
+hiding them before it.
+
+- **Labels not checked first:** I was offered a check of 50 document labels before grading and chose to
+  start. Until that check is done, results must say the labels were not checked by a person.
+- **Same judge:** its model, instructions and quote check stay frozen.

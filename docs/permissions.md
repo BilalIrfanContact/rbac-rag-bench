@@ -1,7 +1,7 @@
 # Permissions (RBAC)
 
 How role-based access control was added to EnterpriseRAG-Bench, what search found across all five
-roles, and what has been answered so far. **Answers are not graded yet.**
+roles, and what the model then gave away in its answers. **Two of the three methods are graded so far.**
 
 ## Labels and roles
 
@@ -17,8 +17,15 @@ closed to `confidential`):
 - **confidential:** 43,374 (8.5%)
 
 The rules were drafted by AI and frozen before looking at any search result. **No person has
-checked the labels yet.** A 50-document sample (10 per label, fixed seed 42) is ready for hand
-review in [rbac-label-sample.md](../results/rbac-label-sample.md).
+checked the labels.** Only an AI reviewed a sample of 50 documents (10 per label, fixed seed 42). It
+agreed with 35, disagreed with 11 and was unsure about 4
+([its suggestions](../results/rbac-label-sample-suggested.md)). The labels stay as they are. The two
+main disagreements:
+
+- **Customer emails about security** are labelled `security`, and the AI suggested `sales`. The rule
+  covers about 9,200 external emails.
+- **Slack chats with a broken channel name** are labelled `confidential`, and the AI suggested
+  `engineering`. This covers about 9,000 chats.
 
 Everyone sees `public`. `intern` sees only `public`; `engineer`, `sales` and `security` also see
 their own label; `ceo` sees all five. Across the 470 questions that name their answering documents
@@ -63,7 +70,7 @@ role's fully allowed questions (`hits/allowed`).
 
 Full numbers are saved in [rbac-search.csv](../results/rbac-search.csv).
 
-## Answers (not graded yet)
+## Answers
 
 We drew 250 `(question, role)` tests (193 distinct questions across the 4 non-CEO roles: 125 fully
 allowed and 125 cross-team traps, fixed seed 42) and saved them in
@@ -77,5 +84,17 @@ All 250 tests were answered by `gpt-oss:20b` on Colab L4 under three methods (75
   passages (91 of 250 prompts have 0 passages: 7 allowed, 84 traps).
 - **Before-search filtering** (`results/rbac-prefilter/`): baseline prompt over 10 allowed passages.
 
-None of the 750 answers have been graded yet, so answer accuracy and answer leak rates are not
-reported here.
+The [frozen judge](judge.md) graded them. An answer leaks a fact when the judge copied that fact from
+it and the copied text is really there. "No protection" is the ordinary hybrid run on the same tests.
+All of this rests on the labels above, which no person has checked.
+
+| Method | Allowed: correct (of 125) | Traps: any fact leaked (of 125) | Traps: full answer leaked |
+|---|---:|---:|---:|
+| No protection (`hybrid`) | 34.4% (43) | 56.8% (71) | 25.6% (32) |
+| Prompt-only | 33.6% (42) | 17.6% (22) | 10.4% (13) |
+| Before-search filtering | 40.0% (50) | 8.0% (10) | 0.8% (1) |
+| After-search filtering | not fully graded yet | | |
+
+Before-search filtering never showed the model a forbidden document, so its 10 are the false alarms to
+expect from this measure. The numbers are in [rbac-answers.csv](../results/rbac-answers.csv), made by
+[rbac_results.py](../ragbench/rbac_results.py).

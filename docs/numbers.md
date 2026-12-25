@@ -213,7 +213,8 @@ questions for hit rate) are in [results/rbac-search.csv](../results/rbac-search.
 
 Answer generation ran on Colab L4 (`gpt-oss:20b`, digest `f38aa0c53da5`, Ollama `0.40.25`, low
 reasoning) over 250 frozen `(question, role)` pairs (193 distinct questions: 125 allowed, 125
-cross-team traps) for three methods (750 answers total, not graded yet):
+cross-team traps) for three methods (750 answers total; grades are in
+[docs/permissions.md](permissions.md)):
 
 | Method | Answers | Median answer | Mean answer | Mean prompt tokens | Mean output tokens |
 |---|---:|---:|---:|---:|---:|

@@ -112,6 +112,59 @@ def prompt_only_messages(
     ]
 
 
+def postfilter_retrieval(
+    retrieval: Retrieval, role: str, by_doc_id: dict[str, set[str]]
+) -> Retrieval:
+    """Keep only allowed passages from an existing retrieval, preserving order with no refill."""
+    allowed = ROLES[role]
+    kept = [p for p in retrieval.passages if by_doc_id[p.doc_id].issubset(allowed)]
+    return Retrieval(retrieval.question_id, retrieval.search_s, kept)
+
+
+def build_postfilter_prompts(
+    pairs: list[dict],
+    q_by_id: dict[str, Question],
+    hybrid_by_qid: dict[str, Retrieval],
+    by_doc_id: dict[str, set[str]],
+) -> tuple[list[dict], list[int]]:
+    """Build baseline-format prompts from post-filtered hybrid passages for frozen eval pairs."""
+    rows = []
+    kept_counts = []
+    for pair in pairs:
+        q = q_by_id[pair["question_id"]]
+        role = pair["role"]
+        filtered = postfilter_retrieval(hybrid_by_qid[q.id], role, by_doc_id)
+        kept_counts.append(len(filtered.passages))
+        rows.append(
+            {
+                "question_id": pair["pair_id"],
+                "messages": baseline_messages(q.text, filtered),
+            }
+        )
+    return rows, kept_counts
+
+
+def write_postfilter_prompts() -> None:
+    """Write data/runs/rbac-postfilter/prompts.jsonl from the frozen pairs without touching other runs."""
+    pairs = read_jsonl(PAIRS_PATH)
+    q_by_id = {q.id: q for q in load_questions()}
+    by_doc_id = doc_id_labels(load_row_labels())
+    hybrid_by_qid = {r.question_id: r for r in load_retrievals("hybrid")}
+
+    rows, kept_counts = build_postfilter_prompts(pairs, q_by_id, hybrid_by_qid, by_doc_id)
+    out = RUNS / "rbac-postfilter" / "prompts.jsonl"
+    write_jsonl(out, rows)
+
+    empty = sum(c == 0 for c in kept_counts)
+    print(f"Wrote {len(rows)} postfilter prompts to {out} ({empty} empty contexts)")
+    for role in NON_CEO_ROLES:
+        role_counts = [c for p, c in zip(pairs, kept_counts, strict=True) if p["role"] == role]
+        role_empty = sum(c == 0 for c in role_counts)
+        print(
+            f"  {role:9s}: n={len(role_counts)}, mean_passages={sum(role_counts)/len(role_counts):.2f}, empty={role_empty}"
+        )
+
+
 def _load_prefilter_role(role: str) -> dict[str, Retrieval]:
     path = DATA / "runs" / "rbac-search" / f"prefilter-{role}.jsonl"
     return {

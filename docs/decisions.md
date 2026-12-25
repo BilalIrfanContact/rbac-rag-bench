@@ -424,3 +424,8 @@ picked. A separate designer agent (Opus 5.6, high reasoning) does the page work.
 
 After seeing the page, I asked for a heatmap or graph that compares the techniques before the table. The
 designer agent picks which of the two is clearer. The tables stay.
+
+## 2026-12-25: The page carries my name, and the public code waits
+
+The results page is signed "Bilal Irfan". Whether to make the code public is not decided: we discuss it
+later, and until then the page has no link to the code.

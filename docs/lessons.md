@@ -160,6 +160,19 @@ filtering cut average prompt size by 60% and median answer time from 3.01 s to 1
 - **Slack paths came in two forms:** 2,095 Slack titles start with `slack/<channel>/` and 944 start
   with `sources/slack/<channel>/` (3,039 total), so matching `(?:^|/)slack/([^/]+)/` was needed.
 
+## Permissions
+
+### Some leaks were counted where nothing could leak
+
+Before-search filtering never showed the model a forbidden document, yet 10 of its 125 traps counted as
+leaks. After-search filtering, which also shows none, counted 2. We read all 12.
+
+- **Why:** a similar fact in an allowed document, an answer repeating the question, or a quote the judge
+  accepted although it says something else, such as 1,400 sessions for a fact that says 50.
+- **Why only 2 after search:** 84 of its 125 traps had no passages left, so there was little to mistake
+  for a leak. Its lower number does not mean better protection.
+- **Lesson:** measure a method that cannot leak as well, or every false alarm looks like a leak.
+
 ## Practical limits
 
 - **The re-ranker was too slow for the laptop:** 34 seconds a question, against about 0.6 on a Colab

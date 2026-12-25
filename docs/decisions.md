@@ -429,3 +429,8 @@ designer agent picks which of the two is clearer. The tables stay.
 
 The results page is signed "Bilal Irfan". Whether to make the code public is not decided: we discuss it
 later, and until then the page has no link to the code.
+
+## 2026-12-25: One scroll moves the results page one full step
+
+A reader could stop halfway between two numbers and see only scattered beads. I asked for scrolling like
+Instagram reels: a small scroll goes fully to the next or the previous step, depending on its direction.

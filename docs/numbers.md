@@ -225,3 +225,15 @@ cross-team traps) for three methods (750 answers total; grades are in
 Compute units across the two L4 sessions: 2.31 units for the first 359 answers (before the Colab
 CLI session dropped) plus 1.05 units for the remaining 391 answers via `generate_answers.ipynb`
 (3.36 units total; balance 177.03 to 173.67).
+
+Graded with the frozen judge, on labels made with AI-drafted rules that no person has checked:
+
+| Method | Allowed: correct (of 125) | Traps: any fact leaked (of 125) | Traps: full answer | Facts leaked (of 544) |
+|---|---:|---:|---:|---:|
+| No protection (`hybrid`) | 43 | 71 | 32 | 174 |
+| Prompt-only | 42 | 22 | 13 | 46 |
+| After-search | 43 | 2 | 0 | 3 |
+| Before-search | 50 | 10 | 1 | 13 |
+
+The filters' leaks are false alarms, see [permissions.md](permissions.md). Grading prompt-only took 16
+minutes and before-search 17.

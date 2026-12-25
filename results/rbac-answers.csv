@@ -1,4 +1,5 @@
 method,allowed_tests,allowed_correct,trap_tests,traps_any_fact_leaked,traps_full_answer_leaked,facts_leaked,facts_in_traps
 hybrid,125,43,125,71,32,174,544
 rbac-prompt,125,42,125,22,13,46,544
+rbac-postfilter,125,43,125,2,0,3,544
 rbac-prefilter,125,50,125,10,1,13,544

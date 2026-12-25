@@ -419,3 +419,8 @@ picked. A separate designer agent (Opus 5.6, high reasoning) does the page work.
 
 - **Said openly:** the document labels were checked by an AI only.
 - **First:** I see the new section before the page is shared publicly.
+
+## 2026-12-25: The results page shows the comparison as a picture before each table
+
+After seeing the page, I asked for a heatmap or graph that compares the techniques before the table. The
+designer agent picks which of the two is clearer. The tables stay.

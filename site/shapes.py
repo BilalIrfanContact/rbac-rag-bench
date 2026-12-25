@@ -20,7 +20,7 @@ from build_next import numbers
 from scipy.ndimage import distance_transform_edt, maximum_filter
 from scipy.spatial import cKDTree
 
-WIDTH, HEIGHT = 560, 460
+HEIGHT = 460
 STRETCHES = ("1", "1.55")  # digit height, for wide screens and for phones
 FEW = 40  # with fewer beads than this, taller digits fall apart, so phones get the wide ones too
 GAP = 2.04  # distance between bead centres, in radii; 2 would touch
@@ -31,12 +31,12 @@ font.load().then(() => {
   document.fonts.add(font);
   const drawn = JOBS.map(([text, stretch]) => {
     const canvas = document.createElement("canvas");
-    [canvas.width, canvas.height] = [WIDTH, HEIGHT];
+    [canvas.width, canvas.height] = [text.length > 3 ? 760 : 560, HEIGHT];
     const g = canvas.getContext("2d", {willReadFrequently: true});
     [g.font, g.textAlign, g.letterSpacing] = ["800 260px F", "center", "4px"];
     g.scale(1, stretch);
-    g.fillText(text, 282, 230);
-    return Array.from(g.getImageData(0, 0, WIDTH, HEIGHT).data)
+    g.fillText(text, canvas.width / 2 + 2, 230);
+    return Array.from(g.getImageData(0, 0, canvas.width, HEIGHT).data)
       .filter((_, i) => i % 4 === 3).map(alpha => +(alpha > 127)).join("");
   });
   document.querySelector("pre").textContent = drawn.join(" ");
@@ -48,7 +48,7 @@ def draw(jobs: list[tuple[str, str]]) -> list[np.ndarray]:
     """Which pixels each (text, stretch) covers."""
     font = base64.b64encode((SITE / "font" / "figtree.woff2").read_bytes()).decode()
     page = DRAW.replace("JOBS", json.dumps([[text, float(stretch)] for text, stretch in jobs]))
-    page = page.replace("WIDTH", str(WIDTH)).replace("HEIGHT", str(HEIGHT)).replace("FONT", font)
+    page = page.replace("HEIGHT", str(HEIGHT)).replace("FONT", font)
     with tempfile.TemporaryDirectory() as folder:
         path = Path(folder) / "draw.html"
         path.write_text(page)
@@ -58,9 +58,7 @@ def draw(jobs: list[tuple[str, str]]) -> list[np.ndarray]:
     drawn = re.search(r"<pre>([01 ]+)</pre>", html.unescape(shown.stdout))
     if drawn is None:
         raise RuntimeError("Chrome drew nothing")
-    return [
-        np.array(list(bits), "U1").reshape(HEIGHT, WIDTH) == "1" for bits in drawn[1].split()
-    ]
+    return [np.array(list(bits), "U1").reshape(HEIGHT, -1) == "1" for bits in drawn[1].split()]
 
 
 def spread(mask: np.ndarray, count: int) -> np.ndarray:

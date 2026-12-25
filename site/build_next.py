@@ -19,10 +19,13 @@ from build import (
     UNPROTECTED,
     correct,
     found,
+    label_check,
     leaked,
     nothing_to_read,
     permission_tests,
+    score,
     secrets_shown,
+    share,
     shorten,
 )
 from build import ROLES as WHO
@@ -165,6 +168,7 @@ def search_views(order: list[int]) -> list[dict]:
                 "big": int((states == (RIGHT if graded else FOUND)).sum()),
                 "graded": graded,
                 "seconds": seconds[technique],
+                "where": "laptop + rented GPU" if technique == "rewrite" else "on a laptop",
                 "note": search_note(technique),
                 "states": "".join(map(str, states)),
             }
@@ -248,6 +252,59 @@ def numbers() -> dict[str, int]:
     return texts
 
 
+def bead_line(view: dict) -> str:
+    """A technique's line in the side-by-side chart. One bead is 2 in every 100."""
+    states, total = view["states"], len(view["states"])
+    lit = states.count("1" if "said" in view else str(RIGHT))
+    half = 0 if "said" in view else states.count(str(FOUND))
+    lit_end, half_end = (2 * round(50 * part / total) for part in (lit, lit + half))
+    if view.get("filter"):
+        value = "<b>0</b> reached the AI"
+    elif "said" in view:
+        value = f"<b>{lit}</b> got out"
+    else:
+        value = f"<b>{lit}</b> right" if view["graded"] else f"<b>{half}</b> found, answers not run"
+    return (
+        f"<span><b>{view['name']}</b> <i>{view['words']}</i></span><span>{value}</span>"
+        '<svg viewBox="0 0 100 2" aria-hidden="true">'
+        f'<path fill="url(#hole)" d="M{half_end} 0H100V2H{half_end}z"/>'
+        f'<path fill="url(#half)" d="M{lit_end} 0H{half_end}V2H{lit_end}z"/>'
+        f'<path fill="url(#pale)" d="M0 0H{lit_end}V2H0z"/></svg>'
+    )
+
+
+def chart(views: list[dict], first: int) -> str:
+    return "\n".join(
+        f'<li><button data-view="{first + k}">{bead_line(view)}</button></li>'
+        for k, view in enumerate(views)
+    )
+
+
+def search_table() -> str:
+    named = sum(bool(q.expected_doc_ids) for q in load_questions())
+    seconds, rows = search_seconds(), []
+    for technique, (name, _) in SEARCHES.items():
+        right = correct(technique)
+        answered = "<i>not run</i>" if right is None else share(right, len(right))
+        rows.append(
+            f'<tr><th scope="row">{name}</th><td>{share(found(technique), named)}</td>'
+            f"<td>{answered}</td><td>{seconds[technique]} s</td></tr>"
+        )
+    return "\n".join(rows)
+
+
+def secret_table() -> str:
+    rows = []
+    for way, (name, _) in WAYS.items():
+        row, _ = score(way)
+        note = " <i>false alarms</i>" if way in FILTERS else ""
+        rows.append(
+            f'<tr><th scope="row">{name}</th><td>{row["traps_any_fact_leaked"]}{note}</td>'
+            f"<td>{row['allowed_correct']}</td></tr>"
+        )
+    return "\n".join(rows)
+
+
 def build() -> str:
     kinds, order = places()
     questions = load_questions()
@@ -272,7 +329,36 @@ def build() -> str:
         "best": list(SEARCHES).index(BEST),
         "views": search_views(order) + secret_views(tests),
     }
+    searches, secrets = data["views"][: len(SEARCHES)], data["views"][len(SEARCHES) :]
+    right = {view["name"]: view["big"] for view in searches}
+    best, hybrid, plainest = (SEARCHES[t][0] for t in (BEST, "hybrid", "baseline"))
+    traps, allowed = len(tests), len(permission_tests("allowed"))
+    empty, empty_allowed = nothing_to_read()
+    after, before = (int(leaked(way).sum()) for way in FILTERS)
     values = {
+        "search_chart": chart(searches, 0),
+        "secret_chart": chart(secrets, len(searches)),
+        "search_table": search_table(),
+        "secret_table": secret_table(),
+        "hybrid": right[hybrid],
+        "plainest": right[plainest],
+        "best": right[best],
+        "best_share": f"{right[best] / len(questions):.1%}",
+        "hybrid_share": f"{right[hybrid] / len(questions):.1%}",
+        "found": found(BEST).sum(),
+        "named": sum(bool(q.expected_doc_ids) for q in questions),
+        "chance": CHANCE * len(questions) // 100,
+        "asked": secrets[1]["big"],
+        "unprotected": secrets[0]["big"],
+        "traps": traps,
+        "allowed": allowed,
+        "tests": traps + allowed,
+        "after": after,
+        "before": before,
+        "alarms": after + before,
+        "empty": empty,
+        "empty_allowed": empty_allowed,
+        **label_check(),
         "font": base64.b64encode((SITE / "font" / "figtree.woff2").read_bytes()).decode(),
         "data": json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/"),
     }

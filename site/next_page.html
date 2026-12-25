@@ -24,9 +24,10 @@ canvas{display:block;position:absolute;inset:0;width:100%;height:100%}
 /* the two opening screens: words on top, beads in the whole width below */
 .open #ui{grid-template:"panel" auto "field" minmax(0,1fr) "foot" auto "dock" auto/minmax(0,1fr)}
 .open #panel{padding-right:var(--side)}
-.open #field{margin:12px var(--side)}
+.open #field{margin:clamp(12px,5vh,56px) var(--side) 16px}
 h1,h2{font-weight:800;line-height:1.02;letter-spacing:-.03em;text-wrap:balance}
 h1{font-size:clamp(34px,min(4.7vw,7.8vh),76px);max-width:16em}
+h1 span{display:block;text-wrap:balance}
 h2{font-size:clamp(28px,min(3.3vw,7vh),56px)}
 #panel p{margin-top:10px;font-size:clamp(16px,1.4vw,21px);text-wrap:balance}
 #panel .big{display:flex;align-items:center;gap:14px;margin-top:clamp(8px,3vh,32px);line-height:1.15}
@@ -49,6 +50,15 @@ h2{font-size:clamp(28px,min(3.3vw,7vh),56px)}
 #labels button,.play button{font-size:16px;font-weight:700;line-height:1;padding:11px 16px;border-radius:99px;box-shadow:inset 0 0 0 2px var(--cream)}
 .play .main{background:var(--cream);color:var(--dark)}
 .play b{margin-right:4px}
+/* where the guess ends. The range input is the same thing for a keyboard. */
+#labels .grip{width:0;border-left:3px solid var(--dark)}
+.grip::after{content:"";position:absolute;left:-15px;top:50%;width:27px;height:27px;margin-top:-13px;border-radius:50%;background:var(--dark);box-shadow:0 0 0 3px var(--cream)}
+.grip span{position:absolute;bottom:100%;left:0;background:var(--dark);color:var(--cream);padding:7px 14px;border-radius:99px;font-size:22px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
+#ui #guess{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+#ui:has(#guess:focus-visible) .grip span{outline:3px solid var(--cream);outline-offset:3px}
+.done .main{visibility:hidden}
+.open .play{justify-content:center}
+.open .play .main{font-size:18px;padding:15px 24px}
 .with-play{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:10px 24px}
 .fine{font-size:14px;color:#ffdcc4;text-align:right}
 .late{opacity:0;transition:opacity .5s}
@@ -101,8 +111,29 @@ h2{font-size:clamp(28px,min(3.3vw,7vh),56px)}
 .tall #dock button{font-size:15px;padding:12px 14px}
 .tall #dock span{font-size:13px;margin-bottom:5px}
 #end{background:var(--dark);padding:clamp(56px,9vw,120px) var(--side) 48px;position:relative}
-footer{font-size:16px;color:var(--soft)}
-@media(hover:hover){#dock button:not([aria-current]):hover{background:#ffefd833}#labels button:hover,.play button:hover{background:var(--cream);color:var(--dark)}}
+#end h2{font-size:clamp(30px,3.4vw,50px)}
+.hint{margin-top:10px;color:var(--soft)}
+#end h3{font-weight:800;font-size:22px}
+#end i{font-style:normal;color:var(--soft)}
+.charts{display:grid;grid-template-columns:1fr 1fr;gap:40px clamp(32px,5vw,80px);margin-top:36px}
+.charts ul{list-style:none;padding:0;margin:14px 0 18px}
+.charts button{display:grid;grid-template-columns:1fr auto;gap:0 12px;align-items:end;width:100%;text-align:left;padding:9px 10px;margin:0 -10px;border-radius:12px;font-size:17px;line-height:1.3;font-variant-numeric:tabular-nums}
+.charts button i{margin-left:6px;font-size:15px}
+.charts svg{grid-column:1/-1;width:100%;margin-top:7px;overflow:visible}
+.charts .legend{justify-content:flex-start}
+.charts .dark{background:#8a5545;transform:scale(.4)}
+.lessons{display:grid;grid-template-columns:repeat(3,1fr);gap:32px clamp(24px,4vw,64px);list-style:none;padding:0;margin:clamp(56px,8vw,110px) 0}
+.lessons b{display:block;font-weight:800;font-size:clamp(26px,2.5vw,38px);line-height:1.08;letter-spacing:-.02em;text-wrap:balance;margin-bottom:12px}
+details{border-top:1px solid #ffefd833;padding-top:20px;max-width:900px}
+summary{font-weight:700;font-size:20px;cursor:pointer}
+details p{margin-top:18px;max-width:38em;font-size:17px}
+table{border-collapse:collapse;width:100%;margin-top:26px;font-variant-numeric:tabular-nums;font-size:16px}
+th,td{text-align:left;padding:10px 14px 10px 0;border-bottom:1px solid #ffefd833;vertical-align:baseline}
+thead th{font-weight:500;font-size:14px;color:var(--soft);vertical-align:bottom}
+tbody th{font-weight:700}
+footer{margin-top:64px;font-size:20px;font-weight:700}
+@media(max-width:760px){.charts,.lessons{grid-template-columns:1fr}.charts button i{display:block;margin:0}th,td{font-size:14px;padding-right:8px}}
+@media(hover:hover){.charts button:hover{background:#ffefd81a}#dock button:not([aria-current]):hover{background:#ffefd833}#labels button:hover,.play button:hover{background:var(--cream);color:var(--dark)}}
 @media(prefers-reduced-motion:reduce){.late,#card{transition:none}.speed i{animation:none}}
 </style>
 </head>
@@ -214,6 +245,34 @@ function map(v,tumbling){
     else send(i,AWAY,0,0,1,.3*jit[i]);
 }
 
+/* ---- the guess: drag across the beads to fill them, then see how many were really right ---- */
+let guess=N/2,checked=false,places=[];
+const REAL=VIEWS[D.best].big;
+function ask500(){checked=false;places=blocks([['',N]],[[[0,tall?20:10]]]);labels.innerHTML='<div class="grip"><span></span></div>';fill(guess)}
+function fill(n){
+  guess=clamp(Math.round(n),0,N);checked=false;
+  for(let i=0;i<N;i++)send(i,PLACE,...places[i],i<guess?0:1,gone[i]||!there?.05+.4*jit[i]:0);
+  there=true;tellGuess();if(calm)rest();
+}
+const ASK='<h1><span>500 questions.</span> <span>How many will AI get right?</span></h1><p>Now each bead is one question about those documents. Drag to guess.</p>';
+let there=false; // whether the beads already lie in their rows
+// The beads guessed too many fall out of the rows. If the guess was too low, the missing ones light up.
+function check(){
+  checked=true;
+  for(let i=0;i<N;i++)if(i>=REAL&&i<guess)send(i,calm?PLACE:FLOOR,...places[i],1,.1+1.1*(guess-i)/(guess-REAL)+.2*jit[i]);
+    else if(i>=guess&&i<REAL)send(i,PLACE,...places[i],0,.1+.9*(i-guess)/(REAL-guess));
+  tellGuess();if(calm)rest();
+}
+function tellGuess(){
+  const p=places[0],q=places[N-1],pitch=2*ST/.92,x=p[0]-pitch/2+(q[0]-p[0]+pitch)*guess/N,g=$('.grip');
+  g.style.cssText=`left:${x}px;top:${p[1]-pitch/2-8}px;height:${q[1]-p[1]+pitch+16}px`;g.firstChild.textContent=checked?`You: ${guess}`:guess;
+  g.firstChild.style.transform=`translateX(${clamp(x,50,W-50)-x}px) translateX(-50%)`;
+  const off=Math.abs(guess-REAL);
+  if(checked)panel.innerHTML=`<h1><span>Only ${REAL}.</span> <span>${off<=10?'Good guess.':guess>REAL?`You hoped for ${off} more.`:'Still more than you thought.'}</span></h1><p>That is our best technique. Scroll to see what makes the difference.</p>`;
+  else if(panel.innerHTML!==ASK)panel.innerHTML=ASK;
+  foot.classList.toggle('done',checked);$('#guess').value=guess;
+}
+
 /* ---- the secrets game: be someone, and ask for what they may not know ---- */
 // One role's beads, all closed.
 function deal(tumbling){
@@ -253,18 +312,18 @@ const LEGEND={
 function write(){
   const v=VIEWS[view];labels.innerHTML='';
   if(view==='open')panel.innerHTML=`<h1>Half a million company documents. Can AI find the right one?</h1><p>One bead is about 1,000 documents. ${calm?'':'Stir them, then scroll.'}</p>`;
-  else if(view==='guess')panel.innerHTML='<h1>500 questions. How many will AI get right?</h1><p>Now each bead is one question about those documents.</p>';
+  else if(view==='guess')panel.innerHTML=ASK;
   else{
     const unit=isSecret(view)?(v.filter?`secret documents<br>reached the AI`:`of ${TESTS} tries<br>got a secret out`):v.graded?`of ${N}<br>right answers`:`of ${N-D.kinds.at(-1)[1]}<br>documents found`;
     panel.innerHTML=`<h2>${v.name}</h2><p>${v.words}</p><p class="big late"><b>${v.big}</b><span>${unit}</span></p><p class="note late">${v.note}</p>`
-      +(v.seconds?`<div class="speed late"><i style="animation-duration:${Math.max(.25,v.seconds)}s"></i></div><p class="late">${seconds(v.seconds)} per search, on a laptop</p>`:'');
+      +(v.seconds?`<div class="speed late"><i style="animation-duration:${Math.max(.25,v.seconds)}s"></i></div><p class="late">${seconds(v.seconds)} per search, ${v.where}</p>`:'');
   }
   panel.classList.toggle('playing',role>=0);
   const legend=view>=0?`<div class="legend">${LEGEND[isSecret(view)?'secret':v.graded?'graded':'found']()}</div>`:'';
   foot.innerHTML=isSecret(view)?`<div class="with-play"><div class="play">${role<0
       ?'<b>Play: pick who you are, then ask for secrets.</b>'
       :`<button class="main" data-ask="one">Ask one</button><button data-ask="all">Ask all</button><button data-role="-1">Stop playing</button>`
-    }</div><div>${legend}<p class="fine">No person has checked which documents are secret.</p></div></div>`:legend;
+    }</div><div>${legend}<p class="fine">No person has checked which documents are secret.</p></div></div>`:view==='guess'?`<div class="play"><input id="guess" type="range" min="0" max="${N}" step="5" aria-label="Your guess"><button class="main" data-check>Show the real number</button></div>`:legend;
   if(isSecret(view)){
     $('#panel .note').insertAdjacentHTML('afterend','<div class="talk late"></div>');
     if(role<0)tell(D.case,v.case,isLeak(v));
@@ -281,7 +340,7 @@ function show(next,how){
   for(const b of dock.querySelectorAll('button')){if(+b.dataset.view===view){b.setAttribute('aria-current','true');dock.scrollTo({left:b.offsetLeft-(W-b.offsetWidth)/2,behavior:calm?'instant':'smooth'})}else b.removeAttribute('aria-current')}
   write();floor=dock.hidden?H:H-dock.offsetHeight;
   if(view==='open')number('500K',Array(N).keys(),0);
-  else if(view==='guess'){const p=blocks([['',N]],[[[0,tall?20:10]]]);p.forEach((q,i)=>send(i,PLACE,...q,0,.05+.4*jit[i]))}
+  else if(view==='guess'){there=false;ask500()}
   else if(role>=0){shake();deal(true)}
   else if(how==='story'&&!calm){
     const who=new Set(counted(view));number(String(VIEWS[view].big),who,shadeOf(view,who.values().next().value));
@@ -488,27 +547,33 @@ function frame(now){
 function start(){
   const group=(name,a,b)=>`<div role="group" aria-label="${name}"><span>${name}</span><div>${VIEWS.slice(a,b).map((v,k)=>`<button data-view="${a+k}">${v.name}</button>`).join('')}</div></div>`;
   dock.innerHTML=group('Finding answers',0,SECRETS)+group('Keeping secrets',SECRETS);
-  dock.addEventListener('click',e=>{const b=e.target.closest('button');if(b)pickView(+b.dataset.view)});
+  for(const menu of [dock,$('#end')])menu.addEventListener('click',e=>{const b=e.target.closest('[data-view]');if(b)pickView(+b.dataset.view)});
   resize();scrolled();started=true;prev=performance.now();requestAnimationFrame(frame);
   addEventListener('scroll',()=>{scrolled();if(ptr.t>0)ptr.t=.001},{passive:true});
   let first=true;new ResizeObserver(()=>{if(first&&stage.clientWidth===W&&stage.clientHeight===H){first=false;return}first=false;resize();park()}).observe(stage);
   swipes();wheels();keys();
   new IntersectionObserver(e=>{seen=e[0].isIntersecting}).observe(stage);
   const move=e=>{const r=stage.getBoundingClientRect(),px=e.clientX-r.left,py=e.clientY-r.top,t=e.timeStamp,d=Math.max(4,t-(ptr.at||t));if(ptr.on){ptr.vx=ptr.vx*.4+.6*(px-ptr.x)/d*1000;ptr.vy=ptr.vy*.4+.6*(py-ptr.y)/d*1000}ptr.at=t;ptr.x=px;ptr.y=py;ptr.on=true};
-  stage.addEventListener('pointermove',move);
-  stage.addEventListener('pointerdown',e=>{ptr.on=false;ptr.vx=ptr.vy=0;move(e)});
+  // on the guess screen a sideways drag, or a press, fills the beads up to the finger
+  let from0=null;const fillTo=e=>{const a=places[0][0],b=places[N-1][0];fill((e.clientX-stage.getBoundingClientRect().left-a+S)/(b-a+2*S)*N)};
+  stage.addEventListener('pointermove',e=>{move(e);if(view==='guess'&&from0&&(from0.drag||Math.abs(e.clientX-from0.x)>8&&Math.abs(e.clientX-from0.x)>Math.abs(e.clientY-from0.y))){from0.drag=true;fillTo(e)}});
+  addEventListener('pointerup',()=>{from0=null});
+  stage.addEventListener('pointerdown',e=>{ptr.on=false;ptr.vx=ptr.vy=0;move(e);if(!e.target.closest('button'))from0={x:e.clientX,y:e.clientY}});
   // a press sends a burst through the beads; the one under the finger stays and shows its question
   stage.addEventListener('click',e=>{
     if(e.target.closest('button,#dock'))return;
+    if(view==='guess'){fillTo(e);return}
     const r=stage.getBoundingClientRect(),px=e.clientX-r.left,py=e.clientY-r.top,n=nearest(px,py,Math.max(S*2,22)),reach=S*18;
     if(!calm&&role<0)for(let i=0;i<N;i++){const dx=x[i]-px,dy=y[i]-py,d=Math.hypot(dx,dy)+1;if(d<reach&&i!==n){const f=(1-d/reach)**2*S*170/d;vx[i]+=dx*f;vy[i]+=dy*f-(held[i]?0:S*30*(1-d/reach));age[i]=Math.min(age[i],.12)}}
     if(role>=0){if(n>=0&&n<TESTS)ask(n)}else{read(n);ptr.t=n>=0?5:0}});
+  foot.addEventListener('input',e=>fill(+e.target.value));
   $('#ui').addEventListener('click',e=>{const b=e.target.closest('#foot button,#labels button');if(!b)return;
-    if(b.dataset.role)be(+b.dataset.role);
+    if('check' in b.dataset)check();
+    else if(b.dataset.role)be(+b.dataset.role);
     else if(b.dataset.ask==='all')askAll();
     else{const left=testsOf(role).filter(i=>!asked.has(i));if(left.length)ask(left[Math.floor(rnd()*left.length)])}});
   stage.addEventListener('pointerleave',()=>{ptr.on=false;ptr.vx=ptr.vy=0;if(ptr.t<=0)read(-1)});
-  addEventListener('pointerup',e=>{if(e.pointerType!=='mouse')ptr.on=false});addEventListener('pointercancel',()=>{ptr.on=false});
+  addEventListener('pointerup',e=>{if(e.pointerType!=='mouse')ptr.on=false});addEventListener('pointercancel',()=>{ptr.on=false;from0=null});
 }
 start();
 </script>

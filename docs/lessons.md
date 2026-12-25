@@ -210,6 +210,19 @@ picture. Every check so far had stopped at whole steps, where it looks fine.
   short silence, a change of direction, or a clear push after slowing down. It has to be measured as speed,
   because a busy browser adds several scrolls into one, and that looked like a new push.
 
+### "22 of 125" told readers nothing
+
+Bilal read "secrets still came out in 22 of 125" on our own page and could not say what the 22 were, what
+the 125 were, or who was asking whom. The number was right, but every word around it assumed our setup.
+
+- **Fix:** on the second version of the page, one real case comes with the number: an intern asks, the AI was
+  told to keep it secret, and it answers "1% sampling". Then readers can ask for secrets themselves.
+- **A new problem this showed:** we first labelled every other answer "kept secret". Some of those answers
+  still state a date or a number, only not the secret one, so the label looked wrong. It now says "no secret
+  in this", or "never saw the secret" when a filter had removed the document.
+- **Lesson:** a count needs one example beside it, and a label has to fit every answer it is put on, not
+  only the typical one.
+
 ## Practical limits
 
 - **The re-ranker was too slow for the laptop:** 34 seconds a question, against about 0.6 on a Colab

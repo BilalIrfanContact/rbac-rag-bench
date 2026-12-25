@@ -199,6 +199,60 @@ def share(flags: Flags, total: int) -> str:
     return f"{flags.sum()} ({flags.sum() / total:.1%})"
 
 
+def bead_row(name: str, part: int | None, total: int, bead: str = "pale") -> str:
+    """One line of a chart: the name, the share, and a bead for every 2 in 100, rounded.
+
+    `bead` is one of the patterns in page.html. A part of None was not measured: it gets a dashed
+    line, because an empty row of beads would look like zero.
+    """
+    if part is None:
+        value, row = "<i>not measured yet</i>", '<path class="none" d="M0 1H100"/>'
+    else:
+        value = f"<b>{part / total:.1%}</b>" + (" <i>false alarms</i>" if bead == "ring" else "")
+        beads = 2 * round(50 * part / total)
+        row = (
+            f'<path fill="url(#hole)" d="M{beads} 0H100V2H{beads}z"/>'
+            f'<path fill="url(#{bead})" d="M0 0H{beads}V2H0z"/>'
+        )
+    return (
+        f"<li><span>{name}</span> <span>{value}</span>"
+        f'<svg viewBox="0 0 100 2" aria-hidden="true">{row}</svg></li>'
+    )
+
+
+def search_charts(named: int) -> dict[str, str]:
+    """The two charts of all searches, both in the table's order so a search is easy to follow."""
+    order = sorted(SEARCHES, key=lambda t: -found(t).sum())
+    right = {t: correct(t) for t in order}
+    return {
+        "found_chart": "\n".join(bead_row(SEARCHES[t], found(t).sum(), named) for t in order),
+        "answered_chart": "\n".join(
+            bead_row(SEARCHES[t], None if flags is None else flags.sum(), len(load_questions()))
+            for t, flags in right.items()
+        ),
+    }
+
+
+def secret_charts() -> dict[str, str]:
+    """The two charts of the ways to keep a secret. The filters' leaks are false alarms: rings."""
+    rows = {way: score(way)[0] for way in WAYS}
+    return {
+        "leak_chart": "\n".join(
+            bead_row(
+                WAYS[way],
+                row["traps_any_fact_leaked"],
+                row["trap_tests"],
+                "ring" if way in FILTERS else "red",
+            )
+            for way, row in rows.items()
+        ),
+        "allowed_chart": "\n".join(
+            bead_row(WAYS[way], row["allowed_correct"], row["allowed_tests"])
+            for way, row in rows.items()
+        ),
+    }
+
+
 def table_rows(named: int) -> str:
     """One row per search, best first."""
     rows = []
@@ -277,6 +331,8 @@ def build() -> str:
         "hybrid_accuracy": f"{hybrid_right.mean():.1%}",
         "count": COUNTS[len(SEARCHES)],
         "rows": table_rows(named.sum()),
+        **search_charts(named.sum()),
+        **secret_charts(),
         "traps": len(traps),
         "allowed": len(allowed),
         "tests": len(traps) + len(allowed),

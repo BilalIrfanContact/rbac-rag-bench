@@ -197,3 +197,30 @@ gave the same mark on 82% of 154 facts (126).
 
 Under the first judge, hybrid's last 13 grades were made with a second Gemini key after the first reached its daily limit.
 The model and instructions were the same.
+
+## Permissions (RBAC)
+
+Fixed row-level rules in `ragbench/rbac.py` labeled all 511,962 documents: 23,887 `public` (4.7%),
+248,035 `engineering` (48.4%), 172,071 `sales` (33.6%), 24,595 `security` (4.8%) and 43,374
+`confidential` (8.5%). For before-search filtering, a separate labeled `tantivy` index
+(`data/keyword-index-rbac`) adds a raw `label` field filtered with `const_score_query(..., 0.0)` so
+BM25 scores match the original index; as `ceo`, it matched unfiltered `hybrid` on 500 of 500
+questions.
+
+Per-role search metrics (500 questions for leaks, passages and empty contexts; fully allowed
+questions for hit rate) are in [results/rbac-search.csv](../results/rbac-search.csv) and
+[docs/permissions.md](permissions.md).
+
+Answer generation ran on Colab L4 (`gpt-oss:20b`, digest `f38aa0c53da5`, Ollama `0.40.25`, low
+reasoning) over 250 frozen `(question, role)` pairs (193 distinct questions: 125 allowed, 125
+cross-team traps) for three methods (750 answers total, not graded yet):
+
+| Method | Answers | Median answer | Mean answer | Mean prompt tokens | Mean output tokens |
+|---|---:|---:|---:|---:|---:|
+| Prompt-only (`rbac-prompt`) | 250 | 2.57 s | 3.41 s | 3,391 | 134 |
+| After-search (`rbac-postfilter`) | 250 | 1.31 s | 2.26 s | 1,326 | 107 |
+| Before-search (`rbac-prefilter`) | 250 | 3.01 s | 4.08 s | 3,333 | 172 |
+
+Compute units across the two L4 sessions: 2.31 units for the first 359 answers (before the Colab
+CLI session dropped) plus 1.05 units for the remaining 391 answers via `generate_answers.ipynb`
+(3.36 units total; balance 177.03 to 173.67).

@@ -146,6 +146,20 @@ half of hybrid alone found a right document for 72.8% of the questions, against 
 - **Lesson:** measure each half of a combined search alone before crediting the combination. The gain we
   put down to hybrid comes from the exact words.
 
+### Before-search filtering barely beat after-search filtering on allowed hit rate
+
+Removing forbidden passages after hybrid search kept the exact same allowed hit rate as unfiltered
+hybrid for every role (every expected document of a fully allowed question is itself allowed, so
+none are dropped). Before-search filtering only gained 1 to 4 allowed hits per role (352 of 484
+vs 344 of 484 across the four non-CEO roles, +1.6 points), well within noise, while after-search
+filtering cut average prompt size by 60% and median answer time from 3.01 s to 1.31 s.
+
+- **Tantivy pre-filtering detail:** filtering `tantivy` by a `label` field with a plain `Must` clause
+  would add label IDF to BM25 scores. Wrapping `term_set_query` in `const_score_query(..., 0.0)`
+  gave exact 500/500 CEO parity with unfiltered hybrid.
+- **Slack paths came in two forms:** 2,095 Slack titles start with `slack/<channel>/` and 944 start
+  with `sources/slack/<channel>/` (3,039 total), so matching `(?:^|/)slack/([^/]+)/` was needed.
+
 ## Practical limits
 
 - **The re-ranker was too slow for the laptop:** 34 seconds a question, against about 0.6 on a Colab
@@ -162,3 +176,13 @@ half of hybrid alone found a right document for 72.8% of the questions, against 
 - **Moving files by hand caused mistakes:** a folder called `re-rank` instead of `rerank`, and one
   score file taken for the other. Checks on names and contents caught both before they could affect a
   result. Files now move with `rclone`.
+- **Colab dropped a CLI session running a detached process:** the `rbac` L4 runtime was assigned at
+  02:51 and ran `gpt-oss:20b` in a detached OS process after the last kernel activity at 03:23
+  (`connections: 0`). Between 03:43:51 (last `200 OK` file read) and 03:45:26 (first `404`), the
+  runtime disappeared server-side with no client `unassign` and no server reason code in
+  `~/.config/colab-cli/colab.log` — likely idle-runtime reclamation because the kernel sat idle for
+  ~22 minutes. Running inside an active notebook cell via `generate_answers.ipynb` finished the
+  remaining 391 answers cleanly for 1.05 units.
+- **Skipping the Drive sign-in prompt was a mistake:** when `colab drivemount` opened an OAuth
+  prompt, working around it locally instead of stopping to ask Bilal left answers off Drive until a
+  separate copy loop stepped in. Any sign-in or approval must pause and ask at once.

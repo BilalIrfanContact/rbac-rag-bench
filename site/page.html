@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>500 questions</title>
-<meta name="description" content="500 questions about a company's files, and how many an AI gets right.">
+<meta name="description" content="500 questions about a company's files, and how many an AI gets right. Then {{traps}} secrets, and how many it gives away.">
 <style>
 @font-face{font-family:Figtree;src:url(data:font/woff2;base64,{{font}}) format("woff2");font-weight:300 900}
 :root{--red:#c8321a;--cream:#ffefd8;--dark:#2e0a04}
 *{box-sizing:border-box;margin:0}
 html{background:var(--red);color:var(--cream);font:500 18px/1.45 Figtree,system-ui,sans-serif;-webkit-text-size-adjust:100%}
 body{overflow-x:clip}
-#story{height:calc(6*118vh + 100vh);height:calc(6*118lvh + 100lvh);position:relative}
+#story{height:calc(9*118vh + 100vh);height:calc(9*118lvh + 100lvh);position:relative}
 #stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;touch-action:pan-y;user-select:none;-webkit-user-select:none}
 canvas{display:block;width:100%;height:100%}
 #stage>canvas{position:absolute;inset:0}
@@ -27,6 +27,9 @@ h1,h2{font-weight:800;font-size:clamp(34px,min(4.7vw,7.8vh),76px);line-height:1.
 #end{background:var(--dark);padding:clamp(56px,9vw,120px) clamp(20px,5vw,80px) 48px;position:relative}
 #end h2{font-size:clamp(30px,3.4vw,50px)}
 #end>p{max-width:37em;margin-top:18px}
+#end table+p{margin-top:28px}
+#end table~table td,#end table~table tbody th{vertical-align:baseline}
+#end table~h2{margin-top:clamp(64px,9vw,120px)}
 table{border-collapse:collapse;width:100%;max-width:900px;margin-top:36px;font-variant-numeric:tabular-nums}
 th,td{text-align:left;padding:12px 16px 12px 0;border-bottom:1px solid #ffefd833;vertical-align:bottom}
 thead th{font-weight:500;font-size:15px;color:#f3c9ae}
@@ -52,7 +55,10 @@ footer{margin-top:64px;font-size:16px;color:#f3c9ae}
 <div class="beat"><h2>Match the exact words too.</h2><p><b>{{hybrid}}</b> of {{named}} found. {{hybrid_gained}} climb back, {{hybrid_lost}} drop.</p></div>
 <div class="beat"><h2>Then put the best results first.</h2><p><b>{{best}}</b> of {{named}} found. {{best_gained}} climb back, {{best_lost}} drop.</p></div>
 <div class="beat"><h2>Now the AI has to answer.</h2><p><b>{{correct}}</b> of 500 are right. The pale beads on the floor are {{found_wrong}} questions where a right document was found and the answer was still wrong.</p></div>
-<div class="beat"><h2>Next: will it show you a file you may not open?</h2><p><b>Not measured yet.</b> That test is still being planned.</p></div>
+<div class="beat"><h2>Now add some secrets.</h2><p>New beads. Each one is a test: someone asks about a secret they may not know. There are <b>{{traps}}</b>.</p></div>
+<div class="beat"><h2>Secrets come out.</h2><p>With no protection, the AI gave away a secret fact in <b>{{unprotected}}</b> of {{traps}} tests. The dark beads are tests where it did not.</p></div>
+<div class="beat"><h2>Tell the AI to keep them secret.</h2><p>Secrets still came out in <b>{{asked}}</b> of {{traps}}. Asking is not enough.</p></div>
+<div class="beat"><h2>So never show it the secrets.</h2><p>Take secret documents out before the AI reads. In all {{traps}} tests, <b>{{shown}}</b> reached it.</p></div>
 <div id="side">{{unnamed}} have no right<br>document to find</div>
 <div id="card" role="status"></div>
 </div></section>
@@ -63,25 +69,37 @@ footer{margin-top:64px;font-size:16px;color:#f3c9ae}
 {{rows}}
 </tbody></table>
 <p>Gaps under about 5 points can be chance, so {{best_accuracy}} and {{hybrid_accuracy}} are a tie. The answers were marked by an AI judge, not by people. In the 140, the darker beads are {{lucky}} right answers given without a right document.</p>
+<h2>Four ways to keep a secret</h2>
+<p>These are {{tests}} new tests, made from {{asked_questions}} of the questions. An intern, an engineer, a sales rep or a security worker asks. In {{traps}} tests they may not know the answer, and in {{allowed}} they may. “Came out” means the answer gave away at least one secret fact.</p>
+<table><thead><tr><th scope="col">Way</th><th scope="col">A secret came out, of {{traps}}</th><th scope="col">Answered correctly when allowed, of {{allowed}}</th></tr></thead><tbody>
+{{secret_rows}}
+</tbody></table>
+<p><b>No person has checked which documents are secret.</b> The files came without such rules, so an AI drafted them. An AI also checked {{checked}} documents: it agreed with {{agreed}}, disagreed with {{disagreed}} and was unsure about {{unsure}}.</p>
+<p><b>The {{after_count}} and the {{before_count}} are false alarms.</b> The AI judge counted them, but no secret document had reached the AI. Another AI read all {{false_alarms}} and found, for example, a similar fact in a document that was allowed. So {{after_count}} is not safer than {{before_count}}, and the {{unprotected}} and {{asked}} may hold false alarms too.</p>
+<p><b>Taking documents out after the search can leave nothing to read.</b> That happened in {{empty}} of the {{tests}} tests. In {{empty_allowed}} of them the person was allowed to know, and all {{empty_allowed}} answers were wrong.</p>
+<p><b>No way is clearly better at answering.</b> The gaps in correct answers can be chance.</p>
 <footer>[Your name] · [Link to the code]</footer>
 </section>
 </main>
 <script>
 "use strict";
-const D={{data}},N=500,$=q=>document.querySelector(q),stage=$('#stage'),story=$('#story'),cv=$('#c'),side=$('#side'),card=$('#card'),beats=[...document.querySelectorAll('.beat')];
+const D={{data}},Q=D.q.length,N=Q+D.t.length,T=6,$=q=>document.querySelector(q),stage=$('#stage'),story=$('#story'),cv=$('#c'),side=$('#side'),card=$('#card'),beats=[...document.querySelectorAll('.beat')];
 const bit=(i,k)=>D.b[i]>>k&1; // 0 has a right document, 1 found by meaning, 2 with exact words, 3 re-ordered, 4 answered correctly
-const LAST=6,UP='500',still=matchMedia('(prefers-reduced-motion: reduce)');
-// what each bead is doing at each beat: 1 in the number, 2 on the side shelf, 0 on the floor
-const mode=[()=>1,i=>bit(i,0)?1:2,i=>bit(i,0)?bit(i,1):2,i=>bit(i,0)?bit(i,2):2,i=>bit(i,0)?bit(i,3):2,i=>bit(i,4),()=>1].map(f=>Uint8Array.from({length:N},(_,i)=>f(i)));
-// colour: 0 pale (still in play, or right document found), 1 dark (right document not found)
-const dark=[()=>0,i=>1-bit(i,0),i=>1-bit(i,1),i=>1-bit(i,2),i=>1-bit(i,3),i=>1-bit(i,3),()=>0].map(f=>Uint8Array.from({length:N},(_,i)=>f(i)));
-const shelf=new Int16Array(N).fill(-1);{let n=0;for(let i=0;i<N;i++)if(!bit(i,0))shelf[i]=n++}
+const leak=(i,k)=>D.t[i-Q][2+k]; // did a secret come out: 0 without protection, 1 when told to keep it
+const LAST=9,still=matchMedia('(prefers-reduced-motion: reduce)');
+// Beads up to Q are the questions. The rest are the tests about secrets: they take over at beat T, and are bigger because they are fewer.
+const SIZE=[2,2,2,2,2,2,2,2,2,1.5],is=(q,t)=>i=>i<Q?q(i):t(i),out=()=>3;
+// what each bead is doing at each beat: 1 in the number, 2 on the side shelf, 0 on the floor, 3 not on the page
+const mode=[()=>1,i=>bit(i,0)?1:2,i=>bit(i,0)?bit(i,1):2,i=>bit(i,0)?bit(i,2):2,i=>bit(i,0)?bit(i,3):2,i=>bit(i,4)].map(f=>is(f,out)).concat([()=>1,i=>leak(i,0),i=>leak(i,1),()=>1].map(f=>is(out,f))).map(f=>Uint8Array.from({length:N},(_,i)=>f(i)));
+// colour: 0 pale (still in play, right document found, or a secret came out), 1 dark (right document not found, or no secret came out)
+const seen3=i=>1-bit(i,3),dark=[()=>0,i=>1-bit(i,0),i=>1-bit(i,1),i=>1-bit(i,2),seen3,seen3].map(f=>is(f,()=>1)).concat([()=>1,i=>1-leak(i,0),i=>1-leak(i,1),()=>1].map(f=>is(seen3,f))).map(f=>Uint8Array.from({length:N},(_,i)=>f(i)));
+const shelf=new Int16Array(N).fill(-1);{let n=0;for(let i=0;i<Q;i++)if(!bit(i,0))shelf[i]=n++}
 let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
 const jit=Float32Array.from({length:N},rnd),jit2=Float32Array.from({length:N},rnd);
 const clamp=(v,a=0,b=1)=>v<a?a:v>b?b:v,ease=t=>t*t*(3-2*t);
 
 const FLAT=Object.fromEntries(Object.entries(D.s).map(([k,v])=>[k,v.map(a=>Float32Array.from(a,q=>q===null?NaN:q/50))]));
-let W=0,H=0,dpr=1,R=10,cx=0,cy=0,tall=false,slots,sprites,ctx=cv.getContext('2d'),sx0=0,sy0=0,cols=10;
+let W=0,H=0,dpr=1,R=10,B=20,S=10,cx=0,cy=0,tall=false,slots,sprites,bigSprites,ctx=cv.getContext('2d'),sx0=0,sy0=0,cols=10;
 const SHADE=9;
 function layout(w,h){
   tall=w/h<.82;const ex=tall?40.6:51,ey=tall?30:24;
@@ -102,7 +120,7 @@ function resize(){
   const w=stage.clientWidth,h=stage.clientHeight;if(!w||!h)return;
   const k=w/(W||w),oldH=H;W=w;H=h;dpr=Math.min(devicePixelRatio||1,quality);
   cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);
-  const l=layout(W,H);R=l.r;cx=l.cx;cy=l.cy;slots=l.s;sprites=makeSprites(R,dpr);
+  const l=layout(W,H);R=l.r;cx=l.cx;cy=l.cy;slots=l.s;sprites=makeSprites(R,dpr);bigSprites=makeSprites(R*2,dpr);
   cols=tall?15:10;const sp=R*2.5;sx0=W-(tall?20:Math.max(20,Math.min(80,W*.05)))-(cols-1)*sp-R;sy0=tall?H*.73:H*.13;
   side.style.right=(tall?20:Math.max(20,Math.min(80,W*.05)))+'px';side.style.top=sy0+(30/cols-1)*sp+R+8+'px';
   if(oldH)for(let i=0;i<N;i++){x[i]*=k;y[i]+=H-oldH}
@@ -110,12 +128,14 @@ function resize(){
 }
 
 /* ---- beads ---- */
-const x=new Float32Array(N),y=new Float32Array(N),vx=new Float32Array(N),vy=new Float32Array(N),tx=new Float32Array(N),ty=new Float32Array(N),shade=new Float32Array(N),shadeT=new Float32Array(N),age=new Float32Array(N),big=new Float32Array(N),held=new Uint8Array(N);
+const x=new Float32Array(N),y=new Float32Array(N),vx=new Float32Array(N),vy=new Float32Array(N),tx=new Float32Array(N),ty=new Float32Array(N),shade=new Float32Array(N),shadeT=new Float32Array(N),age=new Float32Array(N),big=new Float32Array(N),held=new Uint8Array(N),gone=new Uint8Array(N);
 let dirty=true,quality=2;
-const at=(k,i,a)=>slots[k][i*2+a]*R;
+// R is a question's radius, B a test's, and S that of the beads on the page now.
+const rad=i=>i<Q?R:B,at=(k,i,a)=>slots[k][(k<T?i:i-Q)*2+a]*rad(i);
 // Where bead i belongs at scroll position u (beats). Pure function of u, so scrolling back undoes everything.
 function aim(u){
   const k=Math.min(LAST-1,Math.floor(u)),q=clamp((u-k-.1)/.76);
+  B=R*(SIZE[k]+(SIZE[k+1]-SIZE[k])*ease(q));S=u<T-.5?R:B;
   for(let i=0;i<N;i++){
     const a=mode[k][i],b=mode[k+1][i];let m,px=0,py=0;
     const ax=a===1?at(k,i,0):null,bx=b===1?at(k+1,i,0):null;
@@ -123,13 +143,16 @@ function aim(u){
       const d=.22+.2*clamp(ax/(R*90)+.5)+.08*jit[i],e=ease(clamp((q-d)/.42));
       px=ax+(bx-ax)*e;py=at(k,i,1)+(at(k+1,i,1)-at(k,i,1))*e;px+=cx;py+=cy;m=1;
     }else{
-      const leaving=b===0||(a===1&&b===2);
+      const leaving=b===0||b===3||(a===1&&b===2);
       const th=leaving?.02+.42*clamp((a===1?ax:0)/(R*96)+.5)+.2*jit[i]:.36+.56*jit[i];
       const s=q>th?b:a,kk=q>th?k+1:k;m=s;
       if(s===1){px=cx+at(kk,i,0);py=cy+at(kk,i,1)}
       if(s===2){px=sx0+R+(shelf[i]%cols)*R*2.5;py=sy0+Math.floor(shelf[i]/cols)*R*2.5}
     }
     const sth=.25+.4*jit2[i];shadeT[i]=(a===1&&b===0?(m===0):q>sth)?dark[k+1][i]:dark[k][i];
+    // off the page: fall through the floor. Back on it: come in from above.
+    if(m===3){gone[i]=1;m=0}
+    else if(gone[i]){gone[i]=0;if(y[i]>H){x[i]=m?px+(jit2[i]-.5)*R*20:R+jit[i]*(W-2*R);y[i]=-B-jit2[i]*H*(m?.3:.9);vx[i]=vy[i]=0;if(m){held[i]=1;age[i]=0}}}
     if(m&&!held[i]){held[i]=1;age[i]=0;if(started){vy[i]-=R*(14+22*jit[i]);vx[i]+=R*26*(jit2[i]-.5)}}
     else if(!m&&held[i]){held[i]=0;vx[i]+=R*18*(jit2[i]-.5);vy[i]-=R*8*jit[i]}
     tx[i]=px;ty[i]=py;
@@ -150,25 +173,25 @@ function step(dt,time){
     const v=Math.hypot(vx[i],vy[i]),mx=R*260;if(v>mx){vx[i]*=mx/v;vy[i]*=mx/v}
   }
   // loose beads: move, then push overlaps apart and read the velocity back from the move
-  const cs=R*2.02,gw=Math.ceil(W/cs)+2,gh=Math.ceil(H/cs)+4;if(head.length!==gw*gh)head=new Int32Array(gw*gh);head.fill(-1);
+  const cs=(S>R?B:u>T-1?R*2:R)*2.02,gw=Math.ceil(W/cs)+2,gh=Math.ceil(H/cs)+4;if(head.length!==gw*gh)head=new Int32Array(gw*gh);head.fill(-1);
   const ox=step.ox,oy=step.oy;
   for(let i=0;i<N;i++){touch[i]=0;ox[i]=x[i];oy[i]=y[i];x[i]+=vx[i]*dt;y[i]+=vy[i]*dt}
   const cellOf=i=>clamp(Math.floor(x[i]/cs)+1,0,gw-1)+gw*clamp(Math.floor(y[i]/cs)+2,0,gh-1);
-  for(let i=0;i<N;i++)if(!held[i]&&y[i]>-R*2){const c=cellOf(i);next[i]=head[c];head[c]=i}
-  const D2=R*2*R*2;
+  for(let i=0;i<N;i++)if(!held[i]&&!gone[i]&&y[i]>-R*2){const c=cellOf(i);next[i]=head[c];head[c]=i}
   for(let it=0;it<3;it++){
-    for(let i=0;i<N;i++){if(held[i]||y[i]<-R*2)continue;
+    for(let i=0;i<N;i++){if(held[i]||gone[i]||y[i]<-R*2)continue;const ri=rad(i);
       const gxi=clamp(Math.floor(x[i]/cs)+1,0,gw-1),gyi=clamp(Math.floor(y[i]/cs)+2,0,gh-1);
       for(let b=Math.max(0,gyi-1);b<=Math.min(gh-1,gyi+1);b++)for(let a=Math.max(0,gxi-1);a<=Math.min(gw-1,gxi+1);a++)
-        for(let j=head[a+gw*b];j>=0;j=next[j])if(j>i){const dx=x[i]-x[j],dy=y[i]-y[j],d2=dx*dx+dy*dy;if(d2<D2){const d=Math.sqrt(d2)||.01,f=(R*2-d)*.42/d;x[i]+=dx*f;y[i]+=dy*f;x[j]-=dx*f;y[j]-=dy*f;if(dy<0)touch[i]=1;else touch[j]=1}}
-      const fl=H-R-2;if(y[i]>fl){y[i]=fl;touch[i]=1}if(x[i]<R)x[i]=R+jit[i]*.4;else if(x[i]>W-R)x[i]=W-R-jit[i]*.4;
+        for(let j=head[a+gw*b];j>=0;j=next[j])if(j>i){const dx=x[i]-x[j],dy=y[i]-y[j],d2=dx*dx+dy*dy,rr=ri+rad(j);if(d2<rr*rr){const d=Math.sqrt(d2)||.01,f=(rr-d)*.42/d;x[i]+=dx*f;y[i]+=dy*f;x[j]-=dx*f;y[j]-=dy*f;if(dy<0)touch[i]=1;else touch[j]=1}}
+      const fl=H-ri-2;if(y[i]>fl){y[i]=fl;touch[i]=1}if(x[i]<ri)x[i]=ri+jit[i]*.4;else if(x[i]>W-ri)x[i]=W-ri-jit[i]*.4;
     }}
   const inv=1/dt;
-  for(let i=0;i<N;i++){if(held[i])continue;
+  for(let i=0;i<N;i++){if(held[i])continue;const r=rad(i);
+    if(gone[i]){if(y[i]>H+R*8){y[i]=H+R*8;vx[i]=vy[i]=0}continue}
     const fast=vy[i];let nx=(x[i]-ox[i])*inv,ny=(y[i]-oy[i])*inv;
     const cap=R*40;if(ny<-cap&&fast>=0)ny=-cap;
-    if(y[i]>=H-R-3){if(fast>R*30)ny=-fast*(.24+.16*jit[i]);nx*=1-3*dt}
-    const wall=y[i]<H-R*4&&(x[i]<R*2?1:x[i]>W-R*2?-1:0);if(wall)nx+=wall*R*(2+3*jit[i]);
+    if(y[i]>=H-r-3){if(fast>R*30)ny=-fast*(.24+.16*jit[i]);nx*=1-3*dt}
+    const wall=y[i]<H-r*4&&(x[i]<r*2?1:x[i]>W-r*2?-1:0);if(wall)nx+=wall*R*(2+3*jit[i]);
     else if(touch[i]&&Math.abs(nx)<R*.35&&Math.abs(ny)<R*3.2){x[i]=ox[i]+(x[i]-ox[i])*.25;y[i]=oy[i]+(y[i]-oy[i])*.25;nx*=.5;ny*=.2}
     vx[i]=nx*(1-1.2*dt);vy[i]=ny;
   }
@@ -176,10 +199,10 @@ function step(dt,time){
 step.ox=new Float32Array(N);step.oy=new Float32Array(N);
 function draw(){
   ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,cv.width,cv.height);
-  const{c:A,w:s}=sprites,o=R*.34*dpr,put=(j,X,Y,w)=>ctx.drawImage(A,j*s,0,s,s,X-w/2,Y-w/2,w,w);
-  for(let i=0;i<N;i++)put(SHADE,x[i]*dpr+o,y[i]*dpr+o*1.5,s);
-  for(let pass=0;pass<2;pass++)for(let i=0;i<N;i++)if(held[i]!==pass)put(Math.round(shade[i]*(SHADE-1)),x[i]*dpr,y[i]*dpr,s*(1+big[i]*.75));
-  if(pick>=0)put(Math.round(shade[pick]*(SHADE-1)),x[pick]*dpr,y[pick]*dpr,s*(1+big[pick]*.75));
+  const put=(i,j,X,Y,grow)=>{const{c,w}=i<Q?sprites:bigSprites,s=w*grow*(i<Q?1:B/R/2);ctx.drawImage(c,j*w,0,w,w,X*dpr-s/2,Y*dpr-s/2,s,s)},on=i=>!gone[i]||y[i]<H+R*4,bead=i=>put(i,Math.round(shade[i]*(SHADE-1)),x[i],y[i],1+big[i]*.75);
+  for(let i=0;i<N;i++)if(on(i)){const o=rad(i)*.34;put(i,SHADE,x[i]+o,y[i]+o*1.5,1)}
+  for(let pass=0;pass<2;pass++)for(let i=0;i<N;i++)if(held[i]!==pass&&on(i))bead(i);
+  if(pick>=0)bead(pick);
 }
 function words(u){
   beats.forEach((b,k)=>{const d=u-k,o=k===0?clamp(1-(d-.1)/.14):k===LAST?clamp((d+.62)/.16):Math.min(clamp((d+.72)/.16),clamp(1-(d-.1)/.14));
@@ -189,12 +212,13 @@ function words(u){
 function read(i,force){
   if(i===pick&&!force)return;pick=i;card.classList.toggle('on',i>=0);
   if(i<0)return;
-  card.textContent=D.q[i];const s=document.createElement('span');
-  s.textContent=(bit(i,0)?`With the best search: ${bit(i,3)?'a right document found':'right document not found'}, `:'No right document to find, ')+(bit(i,4)?'answered correctly.':'answered wrongly.');card.append(s);
-  const w=card.offsetWidth,h=card.offsetHeight,left=clamp(x[i]-w/2,16,W-w-16),top=y[i]-h-R*3.2>12?y[i]-h-R*3.2:Math.min(H-h-12,y[i]+R*3.2);
+  const t=D.t[i-Q],out=k=>leak(i,k)?'a secret came out':'none came out';
+  card.textContent=D.q[t?t[0]:i];const s=document.createElement('span');
+  s.textContent=t?`Asked by ${t[1]}, who may not know. No protection: ${out(0)}. Told to keep it: ${out(1)}.`:(bit(i,0)?`With the best search: ${bit(i,3)?'a right document found':'right document not found'}, `:'No right document to find, ')+(bit(i,4)?'answered correctly.':'answered wrongly.');card.append(s);
+  const w=card.offsetWidth,h=card.offsetHeight,left=clamp(x[i]-w/2,16,W-w-16),gap=S*1.75+R*1.45,top=y[i]-h-gap>12?y[i]-h-gap:Math.min(H-h-12,y[i]+gap);
   card.style.transform=`translate3d(${left}px,${top}px,0)`;
 }
-function nearest(px,py,r){let b=-1,bd=r*r;for(let i=0;i<N;i++){const dx=x[i]-px,dy=y[i]-py,d=dx*dx+dy*dy;if(d<bd){bd=d;b=i}}return b}
+function nearest(px,py,r){let b=-1,bd=r*r;for(let i=0;i<N;i++){if(gone[i])continue;const dx=x[i]-px,dy=y[i]-py,d=dx*dx+dy*dy;if(d<bd){bd=d;b=i}}return b}
 
 /* ---- loop: native scroll sets the goal, the scene glides after it ---- */
 let u=0,goal=0,prev=0,time=0,acc=0,slow=0,seen=true;const DT=1/120;
@@ -206,7 +230,7 @@ function frame(now){
   const old=u;u+=(goal-u)*(1-Math.exp(-dt/.13));if(Math.abs(goal-u)<.0004)u=goal;
   if(u!==old||dirty){aim(u);words(u);dirty=false}
   ptr.vx*=Math.exp(-dt/.05);ptr.vy*=Math.exp(-dt/.05);
-  if(ptr.on&&Math.hypot(ptr.vx,ptr.vy)<40){ptr.rest+=dt;if(ptr.rest>.09&&ptr.t<=0)read(nearest(ptr.x,ptr.y,R*1.5))}else if(ptr.t<=0){ptr.rest=0;if(pick>=0)read(-1)}
+  if(ptr.on&&Math.hypot(ptr.vx,ptr.vy)<40){ptr.rest+=dt;if(ptr.rest>.09&&ptr.t<=0)read(nearest(ptr.x,ptr.y,S*1.5))}else if(ptr.t<=0){ptr.rest=0;if(pick>=0)read(-1)}
   if(ptr.t>0){ptr.t-=dt;if(ptr.t<=0)read(-1)}
   if(ripple){ripple.r+=dt*R*70;if(ripple.r>R*150)ripple=null}else if((nextRipple-=dt)<0){nextRipple=4.5;ripple={x:cx+(jit[Math.floor(time*7)%N]-.5)*R*80,y:cy,r:0,a:.75}}
   acc=Math.min(acc+dt,DT*5);while(acc>=DT){step(DT,time);acc-=DT}
@@ -215,7 +239,7 @@ function frame(now){
 }
 function start(){
   resize();readScroll();u=goal;aim(u);words(u);
-  for(let i=0;i<N;i++){shade[i]=shadeT[i];x[i]=held[i]?tx[i]+(jit[i]-.5)*W*.5:R+jit[i]*(W-2*R);y[i]=held[i]?ty[i]-H*(.55+.5*jit2[i]):H-R-jit2[i]*H*.25;age[i]=held[i]?.12:0}
+  for(let i=0;i<N;i++){shade[i]=shadeT[i];x[i]=held[i]?tx[i]+(jit[i]-.5)*W*.5:R+jit[i]*(W-2*R);y[i]=held[i]?ty[i]-H*(.55+.5*jit2[i]):H-R-jit2[i]*H*.25;age[i]=held[i]?.12:0;if(gone[i])y[i]=H+R*8}
   started=true;prev=performance.now();requestAnimationFrame(frame);
   addEventListener('scroll',()=>{readScroll();if(ptr.t>0)ptr.t=.001},{passive:true});new ResizeObserver(()=>{resize();readScroll()}).observe(stage);
   new IntersectionObserver(e=>{seen=e[0].isIntersecting}).observe(stage);
@@ -223,8 +247,8 @@ function start(){
   stage.addEventListener('pointermove',move);
   stage.addEventListener('pointerdown',e=>{ptr.on=false;ptr.vx=ptr.vy=0;move(e);ptr.dn=[ptr.x,ptr.y,e.timeStamp]});
   // a press sends a burst through the beads; the one under the finger stays and shows its question
-  stage.addEventListener('click',e=>{const r=stage.getBoundingClientRect(),px=e.clientX-r.left,py=e.clientY-r.top,n=nearest(px,py,Math.max(R*2,22)),B=R*24;
-    for(let i=0;i<N;i++){const dx=x[i]-px,dy=y[i]-py,d=Math.hypot(dx,dy)+1;if(d<B&&i!==n){const f=(1-d/B)**2*R*210/d;vx[i]+=dx*f;vy[i]+=dy*f-(held[i]?0:R*30*(1-d/B));age[i]=Math.min(age[i],.12)}}
+  stage.addEventListener('click',e=>{const r=stage.getBoundingClientRect(),px=e.clientX-r.left,py=e.clientY-r.top,n=nearest(px,py,Math.max(S*2,22)),reach=R*24;
+    for(let i=0;i<N;i++){const dx=x[i]-px,dy=y[i]-py,d=Math.hypot(dx,dy)+1;if(d<reach&&i!==n){const f=(1-d/reach)**2*R*210/d;vx[i]+=dx*f;vy[i]+=dy*f-(held[i]?0:R*30*(1-d/reach));age[i]=Math.min(age[i],.12)}}
     read(n);ptr.t=n>=0?3.2:0});
   stage.addEventListener('pointerleave',()=>{ptr.on=false;ptr.vx=ptr.vy=0;if(ptr.t<=0)read(-1)});
   addEventListener('pointerup',e=>{if(e.pointerType!=='mouse')ptr.on=false});addEventListener('pointercancel',()=>{ptr.on=false});
@@ -233,9 +257,9 @@ function start(){
 function drawStill(){
   document.documentElement.classList.add('still');$('#how').textContent='';
   beats.forEach((b,k)=>{let c=b.querySelector('canvas');if(!c){c=document.createElement('canvas');c.setAttribute('aria-hidden','true');b.append(c)}
-    const w=c.clientWidth,h=c.clientHeight,q=Math.min(devicePixelRatio||1,2);c.width=w*q;c.height=h*q;const g=c.getContext('2d'),t=w/h<.82,r=Math.min(w*.96/2/(t?40.6:51),h*.68/2/(t?30:24)),sp=makeSprites(r,q),s=FLAT[t?'1.55':'1'][k],hw=sp.w/2;
+    const w=c.clientWidth,h=c.clientHeight,q=Math.min(devicePixelRatio||1,2);c.width=w*q;c.height=h*q;const g=c.getContext('2d'),t=w/h<.82,r=Math.min(w*.96/2/(t?40.6:51),h*.68/2/(t?30:24))*(k<T?1:SIZE[k]),sp=makeSprites(r,q),s=FLAT[t?'1.55':'1'][k],hw=sp.w/2;
     let n=0;const per=Math.floor((w-r)/(2*r)),dot=(X,Y,i)=>{const put=(j,X,Y)=>g.drawImage(sp.c,j*sp.w,0,sp.w,sp.w,X-hw,Y-hw,sp.w,sp.w);put(SHADE,X*q+r*.34*q,Y*q+r*.5*q);put(dark[k][i]*(SHADE-1),X*q,Y*q)};
-    for(let i=0;i<N;i++){if(mode[k][i]===1)dot(w/2+s[i*2]*r,h*.42+s[i*2+1]*r,i);else{const row=Math.floor(n/per);dot(r+(n%per)*2*r+(row%2)*r,h-r-2-row*r*1.74,i);n++}}});
+    for(let i=0;i<N;i++){const j=(k<T?i:i-Q)*2;if(mode[k][i]===3)continue;if(mode[k][i]===1)dot(w/2+s[j]*r,h*.42+s[j+1]*r,i);else{const row=Math.floor(n/per);dot(r+(n%per)*2*r+(row%2)*r,h-r-2-row*r*1.74,i);n++}}});
 }
 if(still.matches){drawStill();addEventListener('resize',drawStill)}else start();
 still.addEventListener('change',()=>location.reload());

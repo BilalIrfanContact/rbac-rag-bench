@@ -8,6 +8,7 @@ numbers are drawn from shapes.json. If one of them changes, run site/shapes.py f
 """
 
 import base64
+import csv
 import json
 import re
 from pathlib import Path
@@ -16,6 +17,7 @@ import numpy as np
 from scipy.optimize import linear_sum_assignment
 
 from ragbench.corpus import load_questions
+from ragbench.rbac_results import UNPROTECTED, summarize
 from ragbench.runs import read_jsonl
 
 SITE = Path(__file__).resolve().parent
@@ -32,10 +34,24 @@ SEARCHES = {
     "hybrid-rerank": "Meaning + exact words, best first",
 }
 BEST = "hybrid-rerank"
+# The ways to keep a secret, in the order the page tells them.
+WAYS = {
+    UNPROTECTED: "No protection",
+    "rbac-prompt": "Tell the AI to keep it secret",
+    "rbac-postfilter": "Take secret documents out after the search",
+    "rbac-prefilter": "Hide secret documents before the search",
+}
+FILTERS = {"rbac-postfilter": "postfilter", "rbac-prefilter": "prefilter"}  # in rbac-search.csv
+ROLES = {
+    "intern": "an intern",
+    "engineer": "an engineer",
+    "sales": "a sales rep",
+    "security": "a security worker",
+}
 COUNTS = "no one two three four five six seven eight nine ten".split()
 LONGEST_QUESTION = 190  # characters that fit on a bead's card
 
-Flags = np.ndarray  # one True or False per question
+Flags = np.ndarray  # one True or False per bead: a question, or in the last part a test
 
 
 def found(technique: str) -> Flags:
@@ -56,15 +72,17 @@ def correct(technique: str) -> Flags | None:
     return np.array([grades[q.id] for q in load_questions()])
 
 
-def place_beads(numbers: list[Flags], shapes: dict[str, list]) -> list[list[int | None]]:
-    """Give each question a place in every number it is part of, moving beads as little as possible.
+def place_beads(
+    numbers: list[tuple[str, Flags]], shapes: dict[str, list]
+) -> list[list[int | None]]:
+    """Give each bead a place in every number it is part of, moving beads as little as possible.
 
-    Returns x and y in turn for all questions, in 1/50 of a bead's radius, None where it is absent.
+    Returns x and y in turn for all beads, in 1/50 of a bead's radius, None where it is absent.
     """
     placed, before = [], None
-    for number in numbers:
+    for text, number in numbers:
         members = np.flatnonzero(number)
-        spots = np.array(shapes[shape_name(numbers, number)])
+        spots = np.array(shapes[text])
         now = np.full((len(number), 2), np.nan)
         if before is None:
             now[np.random.default_rng(5).permutation(len(number))] = spots
@@ -79,18 +97,95 @@ def place_beads(numbers: list[Flags], shapes: dict[str, list]) -> list[list[int 
     return placed
 
 
-def shape_name(numbers: list[Flags], number: Flags) -> str:
-    """The last number is still unknown, so all its beads form question marks."""
-    return "???" if number is numbers[-1] else str(number.sum())
-
-
-def story() -> list[Flags]:
-    """The beads that make up the big number at each step of the page."""
+def story() -> list[tuple[str, Flags]]:
+    """The big number at each step about the 500 questions, and the beads that make it up."""
     everyone = np.ones(len(load_questions()), bool)
     named = np.array([bool(q.expected_doc_ids) for q in load_questions()])
     right = correct(BEST)
     assert right is not None
-    return [everyone, named, found("baseline"), found("hybrid"), found(BEST), right, everyone.copy()]
+    steps = [everyone, named, found("baseline"), found("hybrid"), found(BEST), right]
+    return [(str(flags.sum()), flags) for flags in steps]
+
+
+def permission_tests(kind: str) -> list[dict]:
+    """The tests where someone may know the answer ("allowed"), or may not ("trap")."""
+    return [t for t in read_jsonl(RESULTS / "rbac-eval-pairs.jsonl") if t["kind"] == kind]
+
+
+def score(way: str) -> tuple[dict, set[str]]:
+    """The counts for one way to keep a secret, and the tests where a secret came out."""
+    # Without protection the role makes no difference, so its answers are saved once per question.
+    key = "question_id" if way == UNPROTECTED else "pair_id"
+    tests = permission_tests("allowed") + permission_tests("trap")
+    answers, grades = (
+        {row["question_id"]: row for row in read_jsonl(RESULTS / way / name)}
+        for name in ("answers.jsonl", "grades.jsonl")
+    )
+    row, leaked = summarize(
+        way,
+        tests,
+        {q.id: q for q in load_questions()},
+        {t["pair_id"]: answers[t[key]]["answer"] for t in tests},
+        {t["pair_id"]: grades[t[key]] for t in tests},
+    )
+    return row, set(leaked)
+
+
+def leaked(way: str) -> Flags:
+    """In which of the tests where someone may not know the answer a secret came out."""
+    _, tests = score(way)
+    return np.array([t["pair_id"] in tests for t in permission_tests("trap")])
+
+
+def secrets_shown() -> int:
+    """How many times either filter still let a secret document through to the AI."""
+    with (RESULTS / "rbac-search.csv").open() as file:
+        rows = [row for row in csv.DictReader(file) if row["method"] in FILTERS.values()]
+    return sum(int(row["retrieval_leaks"]) for row in rows)
+
+
+def secrets_story() -> list[tuple[str, Flags]]:
+    """The same for the part about secrets, where a bead is one test, not one question.
+
+    The last number counts the secrets the AI was shown, 0, so there all the beads draw it.
+    """
+    unprotected, asked = leaked(UNPROTECTED), leaked("rbac-prompt")
+    everyone = np.ones(len(unprotected), bool)
+    return [
+        (str(everyone.sum()), everyone),
+        (str(unprotected.sum()), unprotected),
+        (str(asked.sum()), asked),
+        (str(secrets_shown()), everyone.copy()),
+    ]
+
+
+def nothing_to_read() -> tuple[int, int]:
+    """Tests left without any document after the search: all, and those where asking was allowed."""
+    kept = {
+        row["question_id"]: row["doc_ids"]
+        for row in read_jsonl(RESULTS / "rbac-postfilter" / "retrieved.jsonl")
+    }
+    grades = {
+        row["question_id"]: row["correct"]
+        for row in read_jsonl(RESULTS / "rbac-postfilter" / "grades.jsonl")
+    }
+    allowed = [t["pair_id"] for t in permission_tests("allowed") if not kept[t["pair_id"]]]
+    assert not any(grades[pair] for pair in allowed), "the page says all of these are wrong"
+    return sum(not documents for documents in kept.values()), len(allowed)
+
+
+def label_check() -> dict[str, int]:
+    """What the AI that checked a sample of the secret labels said about them."""
+    text = (RESULTS / "rbac-label-sample-suggested.md").read_text()
+    said = re.findall(r"^\| \d+ \|.*\| ([^|]+) \|$", text, re.MULTILINE)
+    agreed = sum(mark == "ok" for mark in said)
+    unsure = sum(mark.startswith("unsure") or "?" in mark for mark in said)
+    return {
+        "checked": len(said),
+        "agreed": agreed,
+        "unsure": unsure,
+        "disagreed": len(said) - agreed - unsure,
+    }
 
 
 def shorten(question: str) -> str:
@@ -118,20 +213,48 @@ def table_rows(named: int) -> str:
     return "\n".join(rows)
 
 
+def secret_rows() -> str:
+    """One row per way to keep a secret."""
+    rows = []
+    for way, name in WAYS.items():
+        row, _ = score(way)
+        tests, allowed = row["trap_tests"], row["allowed_tests"]
+        out, right = row["traps_any_fact_leaked"], row["allowed_correct"]
+        note = "<br><i>false alarms</i>" if way in FILTERS else ""
+        rows.append(
+            f'<tr><th scope="row">{name}</th><td>{out} ({out / tests:.1%}){note}</td>'
+            f"<td>{right} ({right / allowed:.1%})</td></tr>"
+        )
+    return "\n".join(rows)
+
+
 def build() -> str:
-    numbers = story()
-    _, named, meaning, hybrid, best, right, _ = numbers
+    numbers, secrets = story(), secrets_story()
+    named, meaning, hybrid, best, right = (flags for _, flags in numbers[1:])
+    unprotected, asked = secrets[1][1], secrets[2][1]
+    traps, allowed = permission_tests("trap"), permission_tests("allowed")
+    order = {q.id: i for i, q in enumerate(load_questions())}
+    empty, empty_allowed = nothing_to_read()
     baseline_right, hybrid_right = correct("baseline"), correct("hybrid")
     assert baseline_right is not None and hybrid_right is not None
     shapes = json.loads((SITE / "shapes.json").read_text())
     data = {
         # Places for a wide screen ("1") and, with taller digits, for a phone ("1.55").
-        "s": {stretch: place_beads(numbers, shapes[stretch]) for stretch in shapes},
+        "s": {
+            stretch: place_beads(numbers, places) + place_beads(secrets, places)
+            for stretch, places in shapes.items()
+        },
         "q": [shorten(q.text) for q in load_questions()],
         # What happened to each question, one bit each. page.html says which bit is which.
         "b": [
             sum(int(flag) << bit for bit, flag in enumerate(flags))
             for flags in zip(named, meaning, hybrid, best, right, baseline_right, strict=True)
+        ],
+        # The tests about secrets: question, who asks, and whether a secret came out without
+        # protection and when the AI was told to keep it.
+        "t": [
+            [order[t["question_id"]], ROLES[t["role"]], int(a), int(b)]
+            for t, a, b in zip(traps, unprotected, asked, strict=True)
         ],
     }
     values = {
@@ -154,6 +277,20 @@ def build() -> str:
         "hybrid_accuracy": f"{hybrid_right.mean():.1%}",
         "count": COUNTS[len(SEARCHES)],
         "rows": table_rows(named.sum()),
+        "traps": len(traps),
+        "allowed": len(allowed),
+        "tests": len(traps) + len(allowed),
+        "asked_questions": len({t["question_id"] for t in traps + allowed}),
+        "unprotected": unprotected.sum(),
+        "asked": asked.sum(),
+        "shown": secrets[3][0],
+        "after_count": leaked("rbac-postfilter").sum(),
+        "before_count": leaked("rbac-prefilter").sum(),
+        "false_alarms": leaked("rbac-postfilter").sum() + leaked("rbac-prefilter").sum(),
+        "empty": empty,
+        "empty_allowed": empty_allowed,
+        **label_check(),
+        "secret_rows": secret_rows(),
     }
     page = (SITE / "page.html").read_text()
     return re.sub(r"\{\{(\w+)\}\}", lambda name: str(values[name[1]]), page)

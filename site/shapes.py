@@ -15,12 +15,13 @@ import tempfile
 from pathlib import Path
 
 import numpy as np
-from build import SITE, shape_name, story
+from build import SITE, secrets_story, story
 from scipy.ndimage import distance_transform_edt, maximum_filter
 from scipy.spatial import cKDTree
 
 WIDTH, HEIGHT = 560, 460
 STRETCHES = ("1", "1.55")  # digit height, for wide screens and for phones
+FEW = 40  # with fewer beads than this, taller digits fall apart, so phones get the wide ones too
 GAP = 2.04  # distance between bead centres, in radii; 2 would touch
 
 DRAW = """<pre></pre><script>
@@ -108,11 +109,11 @@ def spread(mask: np.ndarray, count: int) -> np.ndarray:
 
 
 def main() -> None:
-    numbers = story()
-    beads = {shape_name(numbers, number): int(number.sum()) for number in numbers}
+    beads = {text: int(flags.sum()) for text, flags in story() + secrets_story()}
     jobs = [(text, stretch) for stretch in STRETCHES for text in beads]
     shapes: dict[str, dict[str, list]] = {stretch: {} for stretch in STRETCHES}
-    for (text, stretch), mask in zip(jobs, draw(jobs), strict=True):
+    drawn = draw([(text, "1" if beads[text] < FEW else stretch) for text, stretch in jobs])
+    for (text, stretch), mask in zip(jobs, drawn, strict=True):
         shapes[stretch][text] = spread(mask, beads[text]).round(2).tolist()
     (SITE / "shapes.json").write_text(json.dumps(shapes, separators=(",", ":")))
 

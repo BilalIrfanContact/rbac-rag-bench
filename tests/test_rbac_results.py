@@ -1,7 +1,7 @@
 import pytest
 
 from ragbench.corpus import Question
-from ragbench.rbac_results import check_complete, summarize
+from ragbench.rbac_results import check_complete, gap_range, summarize
 
 
 def test_a_leak_needs_a_real_quote_of_a_fact_and_rules_never_count():
@@ -29,3 +29,13 @@ def test_grades_from_two_judges_or_for_other_tests_are_refused():
         check_complete("m", tests, grades)
     with pytest.raises(ValueError, match="frozen tests"):
         check_complete("m", tests, [grades[0], grades[0]])
+
+
+def test_a_gaps_range_treats_one_question_asked_by_several_roles_as_one_draw():
+    ids = [str(i) for i in range(50)]
+    first, second = [i < 30 for i in range(50)], [i < 20 for i in range(50)]
+    gap, low, high = gap_range(ids, first, second)
+    assert round(gap) == 20 and low < 20 < high
+    # Asking everything twice adds no evidence, so the range must not shrink.
+    assert gap_range(ids * 2, first * 2, second * 2) == pytest.approx((gap, low, high))
+    assert gap_range(ids, first, first) == (0, 0, 0)

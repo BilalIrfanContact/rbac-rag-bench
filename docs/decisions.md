@@ -434,3 +434,16 @@ later, and until then the page has no link to the code.
 
 A reader could stop halfway between two numbers and see only scattered beads. I asked for scrolling like
 Instagram reels: a small scroll goes fully to the next or the previous step, depending on its direction.
+
+## 2026-12-25: The results page gets a second version, built beside the first
+
+I found the page too wordy in places and unclear in others: a reader scrolls without choosing anything,
+"22 of 125" explains nothing, and the second half is a wall of text. The bead design and its play stay.
+
+- **Opening:** about 500K documents as the big number.
+- **Choosing:** a menu of techniques by their real names, each with four or five words.
+- **Each technique:** its number, and a map of beads like GitHub's activity graph, one fixed place per question.
+- **Play:** beads can still be touched, switching technique moves them, the reader guesses a result first, and
+  the reader can try to get a secret out.
+- **Words:** few, and only where they add to the picture. The long text folds away.
+- **Until I approve it:** the current page stays as it is, and the new version is a separate file.

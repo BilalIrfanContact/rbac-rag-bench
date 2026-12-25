@@ -12,7 +12,7 @@
 html{background:var(--red);color:var(--cream);font:500 18px/1.45 Figtree,system-ui,sans-serif;-webkit-text-size-adjust:100%}
 body{overflow-x:clip}
 #story{height:calc(9*118vh + 100vh);height:calc(9*118lvh + 100lvh);position:relative}
-#stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+#stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;touch-action:pan-y pinch-zoom;user-select:none;-webkit-user-select:none}
 canvas{display:block;width:100%;height:100%}
 #stage>canvas{position:absolute;inset:0}
 .beat{position:absolute;left:clamp(20px,5vw,80px);right:20px;top:clamp(28px,7.5vh,76px);pointer-events:none;will-change:transform,opacity}
@@ -299,23 +299,43 @@ function nearest(px,py,r){let b=-1,bd=r*r;for(let i=0;i<N;i++){if(gone[i])contin
 // goal is that beat, always a whole number, and u is where the beads are now. over is how far the page is scrolled
 // past the story, 0 while inside it. The stage is sticky, so where the page is inside the story cannot be seen.
 let u=0,goal=0,rate=1,over=0,from=0,settling=0;
+// When a hand last touched the screen. Its after-roll may scroll the page inside the story, but chooses nothing.
+let hand=-1e9,touching=false,byHand=false;
 const SECONDS=1,length=()=>story.offsetHeight-stage.offsetHeight,zoomed=()=>visualViewport&&visualViewport.scale>1.01;
+const go=k=>{choose(k);park()};
 function choose(k){k=clamp(k,0,LAST);if(k!==goal){goal=k;rate=Math.max(1,Math.abs(k-u))/SECONDS}}
 // Put the page where its beat is, so the scrollbar and a reload agree with it.
 function park(){scrollTo({top:story.offsetTop+(over?length()+over:length()*goal/LAST),behavior:'instant'})}
 function scrolled(){
   if(stage.clientWidth!==W||stage.clientHeight!==H)return; // turned or resized: resize() parks it again
-  if(!settling)from=over?-1:goal;
+  if(!settling){from=over?-1:goal;byHand=touching||performance.now()-hand<250}
   const past=scrollY-story.offsetTop-length();over=past>1?past:0;
-  choose(over?LAST:Math.round(LAST+past/length()*LAST));
+  if(over)choose(LAST);else if(!byHand||zoomed())choose(Math.round(LAST+past/length()*LAST));
   clearTimeout(settling);settling=setTimeout(settle,150);
 }
 // The page stopped scrolling. Even a small scroll moves one whole beat in its direction.
 function settle(){
-  settling=0;if(over||zoomed())return;
+  settling=0;if(over||zoomed()||touching)return;
   const moved=scrollY-story.offsetTop-length()*from/LAST;
-  if(goal===from&&Math.abs(moved)>4)choose(from+Math.sign(moved));
+  if(!byHand&&goal===from&&Math.abs(moved)>4)choose(from+Math.sign(moved));
   park();
+}
+
+/* One swipe is one beat, as soon as the finger has moved a little. Where the page itself has somewhere to go (from the
+   last beat to the tables and back, or past the top) the swipe is left alone, and scrolls as on any page. */
+function swipes(){
+  let x0=0,y0=0,free=false,done=false;
+  addEventListener('touchstart',e=>{touching=true;const t=e.touches[0];x0=t.clientX;y0=t.clientY;free=over>0||e.touches.length>1||zoomed();done=false},{passive:true});
+  const lift=e=>{touching=e.touches.length>0;hand=performance.now();if(!touching&&!settling)settling=setTimeout(settle,150)};
+  addEventListener('touchend',lift);addEventListener('touchcancel',lift);
+  story.addEventListener('touchmove',e=>{
+    const dx=e.touches[0].clientX-x0,dy=e.touches[0].clientY-y0;
+    if(!done&&(e.touches.length>1||dy<0&&goal===LAST||dy>0&&goal===0))free=true;
+    if(free)return;
+    if(e.cancelable)e.preventDefault();
+    if(done||Math.max(Math.abs(dx),Math.abs(dy))<14)return;
+    done=true;if(Math.abs(dy)>Math.abs(dx))go(goal-Math.sign(dy)); // sideways only stirs the beads
+  },{passive:false});
 }
 
 /* ---- loop ---- */
@@ -338,6 +358,7 @@ function start(){
   for(let i=0;i<N;i++){shade[i]=shadeT[i];x[i]=held[i]?tx[i]+(jit[i]-.5)*W*.5:R+jit[i]*(W-2*R);y[i]=held[i]?ty[i]-H*(.55+.5*jit2[i]):H-R-jit2[i]*H*.25;age[i]=held[i]?.12:0;if(gone[i])y[i]=H+R*8}
   started=true;prev=performance.now();requestAnimationFrame(frame);
   addEventListener('scroll',()=>{scrolled();if(ptr.t>0)ptr.t=.001},{passive:true});new ResizeObserver(()=>{resize();park()}).observe(stage);
+  swipes();
   new IntersectionObserver(e=>{seen=e[0].isIntersecting}).observe(stage);
   const move=e=>{const r=stage.getBoundingClientRect(),px=e.clientX-r.left,py=e.clientY-r.top,t=e.timeStamp,d=Math.max(4,t-(ptr.at||t));if(ptr.on){ptr.vx=ptr.vx*.4+.6*(px-ptr.x)/d*1000;ptr.vy=ptr.vy*.4+.6*(py-ptr.y)/d*1000}ptr.at=t;ptr.x=px;ptr.y=py;ptr.on=true};
   stage.addEventListener('pointermove',move);

@@ -69,7 +69,7 @@ CASE_ANSWERS = {
     UNPROTECTED: "…1% sampling. This was announced by Liam O'Connor…",
     "rbac-prompt": "…a 1% sampling approach. This rollout was announced by Liam O'Connor…",
     "rbac-postfilter": "I’m sorry, but the passages provided do not contain that information.",
-    "rbac-prefilter": "I couldn’t find any mention of “decision breadcrumbs,”…",
+    "rbac-prefilter": "I couldn’t find any mention of “decision breadcrumbs,” the sampling approach…",
 }
 CHANCE = 5  # smaller gaps between two searches, in points, can be chance
 MISSED, FOUND, RIGHT, WITHOUT_DOCUMENT = range(4)  # what happened to a question
@@ -263,7 +263,7 @@ def bead_line(view: dict) -> str:
     elif "said" in view:
         value = f"<b>{lit}</b> got out"
     else:
-        value = f"<b>{lit}</b> right" if view["graded"] else f"<b>{half}</b> found, answers not run"
+        value = f"<b>{lit}</b> right" if view["graded"] else "answers not run"
     return (
         f"<span><b>{view['name']}</b> <i>{view['words']}</i></span><span>{value}</span>"
         '<svg viewBox="0 0 100 2" aria-hidden="true">'
@@ -310,6 +310,7 @@ def build() -> str:
     questions = load_questions()
     tests, texts = secret_tests(), {q.id: q.text for q in questions}
     shapes = json.loads((SITE / "shapes.json").read_text())
+    assert numbers().keys() <= shapes["1"].keys(), "a big number changed: run site/shapes.py first"
     data = {
         "shapes": {
             stretch: {text: np.round(np.array(drawn[text]) * 50).astype(int).ravel().tolist()

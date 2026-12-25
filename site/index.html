@@ -295,13 +295,35 @@ function read(i,force){
 }
 function nearest(px,py,r){let b=-1,bd=r*r;for(let i=0;i<N;i++){if(gone[i])continue;const dx=x[i]-px,dy=y[i]-py,d=dx*dx+dy*dy;if(d<bd){bd=d;b=i}}return b}
 
-/* ---- loop: native scroll sets the goal, the scene glides after it ---- */
-let u=0,goal=0,prev=0,time=0,acc=0,seen=true;const DT=1/120;
-const readScroll=()=>{const r=story.offsetHeight-stage.offsetHeight;goal=clamp((scrollY-story.offsetTop)/r)*LAST};
+/* ---- steps: scrolling only chooses a beat, and the beads then go all the way there in their own time ---- */
+// goal is that beat, always a whole number, and u is where the beads are now. over is how far the page is scrolled
+// past the story, 0 while inside it. The stage is sticky, so where the page is inside the story cannot be seen.
+let u=0,goal=0,rate=1,over=0,from=0,settling=0;
+const SECONDS=1,length=()=>story.offsetHeight-stage.offsetHeight,zoomed=()=>visualViewport&&visualViewport.scale>1.01;
+function choose(k){k=clamp(k,0,LAST);if(k!==goal){goal=k;rate=Math.max(1,Math.abs(k-u))/SECONDS}}
+// Put the page where its beat is, so the scrollbar and a reload agree with it.
+function park(){scrollTo({top:story.offsetTop+(over?length()+over:length()*goal/LAST),behavior:'instant'})}
+function scrolled(){
+  if(stage.clientWidth!==W||stage.clientHeight!==H)return; // turned or resized: resize() parks it again
+  if(!settling)from=over?-1:goal;
+  const past=scrollY-story.offsetTop-length();over=past>1?past:0;
+  choose(over?LAST:Math.round(LAST+past/length()*LAST));
+  clearTimeout(settling);settling=setTimeout(settle,150);
+}
+// The page stopped scrolling. Even a small scroll moves one whole beat in its direction.
+function settle(){
+  settling=0;if(over||zoomed())return;
+  const moved=scrollY-story.offsetTop-length()*from/LAST;
+  if(goal===from&&Math.abs(moved)>4)choose(from+Math.sign(moved));
+  park();
+}
+
+/* ---- loop ---- */
+let prev=0,time=0,acc=0,seen=true;const DT=1/120;
 function frame(now){
-  requestAnimationFrame(frame);if(!seen){prev=now;return}
+  requestAnimationFrame(frame);if(!seen){prev=now;u=goal;dirty=true;return}
   const dt=clamp((now-prev)/1000,.001,.05);prev=now;time+=dt;
-  const old=u;u+=(goal-u)*(1-Math.exp(-dt/.13));if(Math.abs(goal-u)<.0004)u=goal;
+  const old=u;u+=clamp(goal-u,-rate*dt,rate*dt);if(Math.abs(goal-u)<1e-6)u=goal;
   if(u!==old||dirty){aim(u);words(u);dirty=false}
   ptr.vx*=Math.exp(-dt/.05);ptr.vy*=Math.exp(-dt/.05);
   if(ptr.on&&Math.hypot(ptr.vx,ptr.vy)<40){ptr.rest+=dt;if(ptr.rest>.09&&ptr.t<=0)read(nearest(ptr.x,ptr.y,S*1.5))}else if(ptr.t<=0){ptr.rest=0;if(pick>=0)read(-1)}
@@ -312,10 +334,10 @@ function frame(now){
   draw();
 }
 function start(){
-  resize();readScroll();u=goal;aim(u);words(u);
+  resize();scrolled();u=goal;aim(u);words(u);
   for(let i=0;i<N;i++){shade[i]=shadeT[i];x[i]=held[i]?tx[i]+(jit[i]-.5)*W*.5:R+jit[i]*(W-2*R);y[i]=held[i]?ty[i]-H*(.55+.5*jit2[i]):H-R-jit2[i]*H*.25;age[i]=held[i]?.12:0;if(gone[i])y[i]=H+R*8}
   started=true;prev=performance.now();requestAnimationFrame(frame);
-  addEventListener('scroll',()=>{readScroll();if(ptr.t>0)ptr.t=.001},{passive:true});new ResizeObserver(()=>{resize();readScroll()}).observe(stage);
+  addEventListener('scroll',()=>{scrolled();if(ptr.t>0)ptr.t=.001},{passive:true});new ResizeObserver(()=>{resize();park()}).observe(stage);
   new IntersectionObserver(e=>{seen=e[0].isIntersecting}).observe(stage);
   const move=e=>{const r=stage.getBoundingClientRect(),px=e.clientX-r.left,py=e.clientY-r.top,t=e.timeStamp,d=Math.max(4,t-(ptr.at||t));if(ptr.on){ptr.vx=ptr.vx*.4+.6*(px-ptr.x)/d*1000;ptr.vy=ptr.vy*.4+.6*(py-ptr.y)/d*1000}ptr.at=t;ptr.x=px;ptr.y=py;ptr.on=true};
   stage.addEventListener('pointermove',move);

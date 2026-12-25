@@ -399,3 +399,15 @@ hiding them before it.
 - **Labels not checked first:** I was offered a check of 50 document labels before grading and chose to
   start. Until that check is done, results must say the labels were not checked by a person.
 - **Same judge:** its model, instructions and quote check stay frozen.
+
+## 2026-12-25: Keep the document labels as they are
+
+An AI, not a person, reviewed the 50-document sample. It agreed with 35 labels, disagreed with 11 and was
+unsure about 4. I chose to keep the labels and carry on grading.
+
+- **Main disagreements:** customer emails about security (5 rows, labelled security, suggested sales) and
+  Slack chats with a broken channel name (3 rows, labelled confidential, suggested engineering).
+- **Not chosen:** fixing those two rules. Only 2 of the 250 tests would switch between allowed and not
+  allowed, but searches, answers and grades would have to be partly redone.
+- **Said openly:** the labels were checked by an AI only. I am not checking them by hand.
+- **The review:** `results/rbac-label-sample-suggested.md`.

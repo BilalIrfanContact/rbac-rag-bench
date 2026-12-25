@@ -173,6 +173,16 @@ leaks. After-search filtering, which also shows none, counted 2. We read all 12.
   for a leak. Its lower number does not mean better protection.
 - **Lesson:** measure a method that cannot leak as well, or every false alarm looks like a leak.
 
+### A bead could not keep meaning "one question"
+
+On the results page every bead was one of the 500 questions. The permission tests are 125 different things,
+and some share a question, so 71 leaks drawn with the old beads would have looked like 71 of 500.
+
+- **What changed:** the 500 fall away and 125 new, bigger beads come in, one per test. The pile on the
+  floor is then the tests that kept the secret, so "of 125" can be seen as well as read.
+- **The 0 is a different count:** it is the secret documents the AI was shown, not the leaks the judge
+  counted (2 and 10, false alarms), so the page says "reached it" there and explains the two under the table.
+
 ## Practical limits
 
 - **The re-ranker was too slow for the laptop:** 34 seconds a question, against about 0.6 on a Colab

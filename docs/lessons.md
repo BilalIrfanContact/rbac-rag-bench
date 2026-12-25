@@ -183,6 +183,20 @@ and some share a question, so 71 leaks drawn with the old beads would have looke
 - **The 0 is a different count:** it is the secret documents the AI was shown, not the leaks the judge
   counted (2 and 10, false alarms), so the page says "reached it" there and explains the two under the table.
 
+## The results page
+
+### The beads were blurry on a real phone
+
+Bilal opened the page on a phone and it looked low resolution, while the laptop looked fine. The page drew
+at most 2 pixels per point, and most phones have 3. It also lowered that to 1 when frames came slowly, and
+never raised it again. A phone that holds the browser at 30 frames a second, as battery savers do, always
+looked slow, so it always ended at a third of its sharpness. We reproduced both in Chrome.
+
+- **Fix:** always draw every pixel the screen has, and drop the slow-frame rule. With the processor slowed
+  to a quarter, 2 and 3 pixels per point ran equally fast, so the rule cost sharpness and saved nothing.
+- **Why we missed it:** the phone pictures were taken at 2 pixels per point, where nothing looks wrong.
+- **Lesson:** slow frames do not say what is slow. Check that a fallback helps, and test at 3.
+
 ## Practical limits
 
 - **The re-ranker was too slow for the laptop:** 34 seconds a question, against about 0.6 on a Colab

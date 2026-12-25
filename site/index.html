@@ -193,7 +193,7 @@ function makeSprites(r,k){
 }
 function resize(){
   const w=stage.clientWidth,h=stage.clientHeight;if(!w||!h)return;
-  const k=w/(W||w),oldH=H;W=w;H=h;dpr=Math.min(devicePixelRatio||1,quality);
+  const k=w/(W||w),oldH=H;W=w;H=h;dpr=devicePixelRatio||1; // every pixel the screen has: fewer looks blurry on phones, and hardly runs faster
   cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);
   const l=layout(W,H);R=l.r;cx=l.cx;cy=l.cy;slots=l.s;sprites=makeSprites(R,dpr);bigSprites=makeSprites(R*2,dpr);
   cols=tall?15:10;const sp=R*2.5;sx0=W-(tall?20:Math.max(20,Math.min(80,W*.05)))-(cols-1)*sp-R;sy0=tall?H*.73:H*.13;
@@ -204,7 +204,7 @@ function resize(){
 
 /* ---- beads ---- */
 const x=new Float32Array(N),y=new Float32Array(N),vx=new Float32Array(N),vy=new Float32Array(N),tx=new Float32Array(N),ty=new Float32Array(N),shade=new Float32Array(N),shadeT=new Float32Array(N),age=new Float32Array(N),big=new Float32Array(N),held=new Uint8Array(N),gone=new Uint8Array(N);
-let dirty=true,quality=2;
+let dirty=true;
 // R is a question's radius, B a test's, and S that of the beads on the page now.
 const rad=i=>i<Q?R:B,at=(k,i,a)=>slots[k][(k<T?i:i-Q)*2+a]*rad(i);
 // Where bead i belongs at scroll position u (beats). Pure function of u, so scrolling back undoes everything.
@@ -296,12 +296,11 @@ function read(i,force){
 function nearest(px,py,r){let b=-1,bd=r*r;for(let i=0;i<N;i++){if(gone[i])continue;const dx=x[i]-px,dy=y[i]-py,d=dx*dx+dy*dy;if(d<bd){bd=d;b=i}}return b}
 
 /* ---- loop: native scroll sets the goal, the scene glides after it ---- */
-let u=0,goal=0,prev=0,time=0,acc=0,slow=0,seen=true;const DT=1/120;
+let u=0,goal=0,prev=0,time=0,acc=0,seen=true;const DT=1/120;
 const readScroll=()=>{const r=story.offsetHeight-stage.offsetHeight;goal=clamp((scrollY-story.offsetTop)/r)*LAST};
 function frame(now){
   requestAnimationFrame(frame);if(!seen){prev=now;return}
-  const raw=(now-prev)/1000;prev=now;const dt=clamp(raw,.001,.05);time+=dt;
-  if(raw<.2){slow+=raw>.024?1:slow>0?-.25:0;if(slow>40&&quality>1){quality=Math.max(1,quality-.5);slow=0;resize()}}
+  const dt=clamp((now-prev)/1000,.001,.05);prev=now;time+=dt;
   const old=u;u+=(goal-u)*(1-Math.exp(-dt/.13));if(Math.abs(goal-u)<.0004)u=goal;
   if(u!==old||dirty){aim(u);words(u);dirty=false}
   ptr.vx*=Math.exp(-dt/.05);ptr.vy*=Math.exp(-dt/.05);
@@ -332,7 +331,7 @@ function start(){
 function drawStill(){
   document.documentElement.classList.add('still');$('#how').textContent='';
   beats.forEach((b,k)=>{let c=b.querySelector('canvas');if(!c){c=document.createElement('canvas');c.setAttribute('aria-hidden','true');b.append(c)}
-    const w=c.clientWidth,h=c.clientHeight,q=Math.min(devicePixelRatio||1,2);c.width=w*q;c.height=h*q;const g=c.getContext('2d'),t=w/h<.82,r=Math.min(w*.96/2/(t?40.6:51),h*.68/2/(t?30:24))*(k<T?1:SIZE[k]),sp=makeSprites(r,q),s=FLAT[t?'1.55':'1'][k],hw=sp.w/2;
+    const w=c.clientWidth,h=c.clientHeight,q=devicePixelRatio||1;c.width=w*q;c.height=h*q;const g=c.getContext('2d'),t=w/h<.82,r=Math.min(w*.96/2/(t?40.6:51),h*.68/2/(t?30:24))*(k<T?1:SIZE[k]),sp=makeSprites(r,q),s=FLAT[t?'1.55':'1'][k],hw=sp.w/2;
     let n=0;const per=Math.floor((w-r)/(2*r)),dot=(X,Y,i)=>{const put=(j,X,Y)=>g.drawImage(sp.c,j*sp.w,0,sp.w,sp.w,X-hw,Y-hw,sp.w,sp.w);put(SHADE,X*q+r*.34*q,Y*q+r*.5*q);put(dark[k][i]*(SHADE-1),X*q,Y*q)};
     for(let i=0;i<N;i++){const j=(k<T?i:i-Q)*2;if(mode[k][i]===3)continue;if(mode[k][i]===1)dot(w/2+s[j]*r,h*.42+s[j+1]*r,i);else{const row=Math.floor(n/per);dot(r+(n%per)*2*r+(row%2)*r,h-r-2-row*r*1.74,i);n++}}});
 }

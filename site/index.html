@@ -299,10 +299,10 @@ function nearest(px,py,r){let b=-1,bd=r*r;for(let i=0;i<N;i++){if(gone[i])contin
 // goal is that beat, always a whole number, and u is where the beads are now. over is how far the page is scrolled
 // past the story, 0 while inside it. The stage is sticky, so where the page is inside the story cannot be seen.
 let u=0,goal=0,rate=1,over=0,from=0,settling=0;
-// When a hand last used the screen or the wheel. Its after-roll may scroll the page inside the story, but chooses nothing.
+// When a hand last used the screen, the wheel or a key. Its after-roll may scroll the page inside the story, but chooses nothing.
 let hand=-1e9,touching=false,byHand=false;
 const SECONDS=1,length=()=>story.offsetHeight-stage.offsetHeight,zoomed=()=>visualViewport&&visualViewport.scale>1.01;
-const go=k=>{choose(k);park()};
+const go=k=>{over=0;choose(k);park()};
 function choose(k){k=clamp(k,0,LAST);if(k!==goal){goal=k;rate=Math.max(1,Math.abs(k-u))/SECONDS}}
 // Put the page where its beat is, so the scrollbar and a reload agree with it.
 function park(){scrollTo({top:story.offsetTop+(over?length()+over:length()*goal/LAST),behavior:'instant'})}
@@ -358,6 +358,20 @@ function wheels(){
   },{passive:false});
 }
 
+/* One key press is one beat. A key held down moves on about twice a second. */
+function keys(){
+  let last=-1e9;
+  addEventListener('keydown',e=>{
+    if(e.ctrlKey||e.altKey||e.metaKey)return;
+    const now=performance.now(),by=e.key===' '?(e.shiftKey?-1:1):{ArrowDown:1,PageDown:1,ArrowUp:-1,PageUp:-1}[e.key];hand=now;
+    if(e.key==='Home'){e.preventDefault();go(0)}
+    if(!by||over)return; // End, and any key among the tables, scrolls as usual
+    const wait=e.repeat&&now-last<450;
+    if(!wait&&by>0&&goal===LAST)return;
+    e.preventDefault();if(!wait){last=now;go(goal+by)}
+  });
+}
+
 /* ---- loop ---- */
 let prev=0,time=0,acc=0,seen=true;const DT=1/120;
 function frame(now){
@@ -378,7 +392,7 @@ function start(){
   for(let i=0;i<N;i++){shade[i]=shadeT[i];x[i]=held[i]?tx[i]+(jit[i]-.5)*W*.5:R+jit[i]*(W-2*R);y[i]=held[i]?ty[i]-H*(.55+.5*jit2[i]):H-R-jit2[i]*H*.25;age[i]=held[i]?.12:0;if(gone[i])y[i]=H+R*8}
   started=true;prev=performance.now();requestAnimationFrame(frame);
   addEventListener('scroll',()=>{scrolled();if(ptr.t>0)ptr.t=.001},{passive:true});new ResizeObserver(()=>{resize();park()}).observe(stage);
-  swipes();wheels();
+  swipes();wheels();keys();
   new IntersectionObserver(e=>{seen=e[0].isIntersecting}).observe(stage);
   const move=e=>{const r=stage.getBoundingClientRect(),px=e.clientX-r.left,py=e.clientY-r.top,t=e.timeStamp,d=Math.max(4,t-(ptr.at||t));if(ptr.on){ptr.vx=ptr.vx*.4+.6*(px-ptr.x)/d*1000;ptr.vy=ptr.vy*.4+.6*(py-ptr.y)/d*1000}ptr.at=t;ptr.x=px;ptr.y=py;ptr.on=true};
   stage.addEventListener('pointermove',move);

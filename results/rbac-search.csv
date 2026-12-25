@@ -1,0 +1,16 @@
+method,role,retrieval_leaks,retrieval_leak_rate,allowed_questions,allowed_hits,allowed_hit_rate,passages_kept_mean,empty_contexts,search_s_median
+unfiltered,intern,496,0.992,22,18,0.8182,10,0,0.417
+postfilter,intern,0,0.0,22,18,0.8182,0.43,422,0.417
+prefilter,intern,0,0.0,22,19,0.8636,10,0,0.558
+unfiltered,engineer,365,0.73,313,230,0.7348,10,0,0.417
+postfilter,engineer,0,0.0,313,230,0.7348,6.36,51,0.417
+prefilter,engineer,0,0.0,313,234,0.7476,10,0,0.409
+unfiltered,sales,468,0.936,109,66,0.6055,10,0,0.417
+postfilter,sales,0,0.0,109,66,0.6055,2.88,160,0.417
+prefilter,sales,0,0.0,109,67,0.6147,10,0,0.413
+unfiltered,security,496,0.992,40,30,0.75,10,0,0.417
+postfilter,security,0,0.0,40,30,0.75,0.93,346,0.417
+prefilter,security,0,0.0,40,32,0.8,10,0,0.572
+unfiltered,ceo,0,0.0,470,330,0.7021,10,0,0.417
+postfilter,ceo,0,0.0,470,330,0.7021,10,0,0.417
+prefilter,ceo,0,0.0,470,330,0.7021,10,0,0.437

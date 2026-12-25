@@ -342,8 +342,8 @@ function swipes(){
 let prev=0,time=0,acc=0,seen=true;const DT=1/120;
 function frame(now){
   requestAnimationFrame(frame);if(!seen){prev=now;u=goal;dirty=true;return}
-  const dt=clamp((now-prev)/1000,.001,.05);prev=now;time+=dt;
-  const old=u;u+=clamp(goal-u,-rate*dt,rate*dt);if(Math.abs(goal-u)<1e-6)u=goal;
+  const real=clamp((now-prev)/1000,.001,.25),dt=Math.min(real,.05);prev=now;time+=dt; // the beads' second stays a second when frames are slow
+  const old=u;u+=clamp(goal-u,-rate*real,rate*real);if(Math.abs(goal-u)<1e-6)u=goal;
   if(u!==old||dirty){aim(u);words(u);dirty=false}
   ptr.vx*=Math.exp(-dt/.05);ptr.vy*=Math.exp(-dt/.05);
   if(ptr.on&&Math.hypot(ptr.vx,ptr.vy)<40){ptr.rest+=dt;if(ptr.rest>.09&&ptr.t<=0)read(nearest(ptr.x,ptr.y,S*1.5))}else if(ptr.t<=0){ptr.rest=0;if(pick>=0)read(-1)}

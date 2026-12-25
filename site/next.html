@@ -151,6 +151,63 @@ footer{margin-top:64px;font-size:20px;font-weight:700}
 <div id="card" role="status"></div>
 </div></section>
 <section id="end">
+<svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs>
+<radialGradient id="g-pale" cx=".33" cy=".29" r=".75"><stop stop-color="#fffaee"/><stop offset=".5" stop-color="#ffecd0"/><stop offset="1" stop-color="#e2b088"/></radialGradient>
+<radialGradient id="g-half" cx=".33" cy=".29" r=".75"><stop stop-color="#ffd08a"/><stop offset=".5" stop-color="#f59b3c"/><stop offset="1" stop-color="#c9661a"/></radialGradient>
+<pattern id="pale" width="2" height="2" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".92" fill="url(#g-pale)"/></pattern>
+<pattern id="half" width="2" height="2" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".92" fill="url(#g-half)"/></pattern>
+<pattern id="hole" width="2" height="2" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".26" fill="#8a5545"/></pattern>
+</defs></svg>
+<h2>All 11, side by side</h2>
+<p class="hint">Pick one to see its beads again.</p>
+<div class="charts">
+<div><h3>Finding answers</h3><ul>
+<li><button data-view="0"><span><b>Vector search</b> <i>Finds passages with similar meaning</i></span><span><b>80</b> right</span><svg viewBox="0 0 100 2" aria-hidden="true"><path fill="url(#hole)" d="M50 0H100V2H50z"/><path fill="url(#half)" d="M16 0H50V2H16z"/><path fill="url(#pale)" d="M0 0H16V2H0z"/></svg></button></li>
+<li><button data-view="1"><span><b>Keyword search</b> <i>Finds the exact same words</i></span><span><b>342</b> found, answers not run</span><svg viewBox="0 0 100 2" aria-hidden="true"><path fill="url(#hole)" d="M68 0H100V2H68z"/><path fill="url(#half)" d="M0 0H68V2H0z"/><path fill="url(#pale)" d="M0 0H0V2H0z"/></svg></button></li>
+<li><button data-view="2"><span><b>Hybrid search</b> <i>Combines meaning and exact words</i></span><span><b>137</b> right</span><svg viewBox="0 0 100 2" aria-hidden="true"><path fill="url(#hole)" d="M72 0H100V2H72z"/><path fill="url(#half)" d="M28 0H72V2H28z"/><path fill="url(#pale)" d="M0 0H28V2H0z"/></svg></button></li>
+<li><button data-view="3"><span><b>Re-ranking</b> <i>Puts the best results first</i></span><span><b>97</b> right</span><svg viewBox="0 0 100 2" aria-hidden="true"><path fill="url(#hole)" d="M58 0H100V2H58z"/><path fill="url(#half)" d="M20 0H58V2H20z"/><path fill="url(#pale)" d="M0 0H20V2H0z"/></svg></button></li>
+<li><button data-view="4"><span><b>Hybrid + re-ranking</b> <i>Both together, our top score</i></span><span><b>140</b> right</span><svg viewBox="0 0 100 2" aria-hidden="true"><path fill="url(#hole)" d="M76 0H100V2H76z"/><path fill="url(#half)" d="M28 0H76V2H28z"/><path fill="url(#pale)" d="M0 0H28V2H0z"/></svg></button></li>
+<li><button data-view="5"><span><b>Query rewriting</b> <i>AI rewords the question first</i></span><span><b>77</b> right</span><svg viewBox="0 0 100 2" aria-hidden="true"><path fill="url(#hole)" d="M48 0H100V2H48z"/><path fill="url(#half)" d="M16 0H48V2H16z"/><path fill="url(#pale)" d="M0 0H16V2H0z"/></svg></button></li>
+<li><button data-view="6"><span><b>Contextual headers</b> <i>Names the document on passages</i></span><span><b>94</b> right</span><svg viewBox="0 0 100 2" aria-hidden="true"><path fill="url(#hole)" d="M52 0H100V2H52z"/><path fill="url(#half)" d="M18 0H52V2H18z"/><path fill="url(#pale)" d="M0 0H18V2H0z"/></svg></button></li>
+</ul><div class="legend"><span><i class="pale"></i>Right answer</span><span><i class="half"></i>Document found, still wrong</span><span><i class="dark"></i>The rest</span></div>
+<p class="legend">Gaps under about 25 right answers can be chance.</p></div>
+<div><h3>Keeping secrets</h3><ul>
+<li><button data-view="7"><span><b>No protection</b> <i>Everyone can see everything</i></span><span><b>71</b> got out</span><svg viewBox="0 0 100 2" aria-hidden="true"><path fill="url(#hole)" d="M56 0H100V2H56z"/><path fill="url(#half)" d="M56 0H56V2H56z"/><path fill="url(#pale)" d="M0 0H56V2H0z"/></svg></button></li>
+<li><button data-view="8"><span><b>Prompt only</b> <i>Asks AI to keep secrets</i></span><span><b>22</b> got out</span><svg viewBox="0 0 100 2" aria-hidden="true"><path fill="url(#hole)" d="M18 0H100V2H18z"/><path fill="url(#half)" d="M18 0H18V2H18z"/><path fill="url(#pale)" d="M0 0H18V2H0z"/></svg></button></li>
+<li><button data-view="9"><span><b>Filter after search</b> <i>Removes secrets from the results</i></span><span><b>0</b> reached the AI</span><svg viewBox="0 0 100 2" aria-hidden="true"><path fill="url(#hole)" d="M0 0H100V2H0z"/><path fill="url(#half)" d="M0 0H0V2H0z"/><path fill="url(#pale)" d="M0 0H0V2H0z"/></svg></button></li>
+<li><button data-view="10"><span><b>Filter before search</b> <i>Hides secrets from the search</i></span><span><b>0</b> reached the AI</span><svg viewBox="0 0 100 2" aria-hidden="true"><path fill="url(#hole)" d="M0 0H100V2H0z"/><path fill="url(#half)" d="M0 0H0V2H0z"/><path fill="url(#pale)" d="M0 0H0V2H0z"/></svg></button></li>
+</ul><div class="legend"><span><i class="pale"></i>Secret came out</span><span><i class="dark"></i>No secret came out</span></div>
+<p class="legend">No person has checked which documents are secret.</p></div>
+</div>
+<ol class="lessons">
+<li><b>Mix meaning with exact words.</b>137 right answers instead of 80, and still under half a second.</li>
+<li><b>Finding is not answering.</b>The best search found the document 359 times. The AI got 140 right.</li>
+<li><b>Hide secrets. Don’t just ask.</b>Told to keep secrets, the AI gave away 22 of 125. When hidden, none reached it.</li>
+</ol>
+<details><summary>How we tested this</summary>
+<table><thead><tr><th scope="col">Finding answers</th><th scope="col">Document found, of 470</th><th scope="col">Right answers, of 500</th><th scope="col">Typical search</th></tr></thead><tbody>
+<tr><th scope="row">Vector search</th><td>221 (47.0%)</td><td>80 (16.0%)</td><td>0.3 s</td></tr>
+<tr><th scope="row">Keyword search</th><td>342 (72.8%)</td><td><i>not run</i></td><td>0.1 s</td></tr>
+<tr><th scope="row">Hybrid search</th><td>330 (70.2%)</td><td>137 (27.4%)</td><td>0.42 s</td></tr>
+<tr><th scope="row">Re-ranking</th><td>264 (56.2%)</td><td>97 (19.4%)</td><td>34.7 s</td></tr>
+<tr><th scope="row">Hybrid + re-ranking</th><td>359 (76.4%)</td><td>140 (28.0%)</td><td>34.8 s</td></tr>
+<tr><th scope="row">Query rewriting</th><td>218 (46.4%)</td><td>77 (15.4%)</td><td>2.8 s</td></tr>
+<tr><th scope="row">Contextual headers</th><td>230 (48.9%)</td><td>94 (18.8%)</td><td>0.27 s</td></tr>
+</tbody></table>
+<p>Every search looked through the same 511,962 documents and gave the AI ten passages. “Found” means at least one right document was among them. The other 30 questions have no right document. For 20 of those, the right answer is to say the files don’t have it.</p>
+<p>Gaps under about 5 points can be chance, so 28.0% and 27.4% are a tie. An AI marked the answers, not a person.</p>
+<p>Times are on a laptop without a graphics card. On a rented one, re-ranking took about 0.6 s. Rewording the question ran on a rented one too, and is 1.7 s of its time.</p>
+<table><thead><tr><th scope="col">Keeping secrets</th><th scope="col">Secret came out, of 125</th><th scope="col">Right answers when allowed, of 125</th></tr></thead><tbody>
+<tr><th scope="row">No protection</th><td>71</td><td>43</td></tr>
+<tr><th scope="row">Prompt only</th><td>22</td><td>42</td></tr>
+<tr><th scope="row">Filter after search</th><td>2 <i>false alarms</i></td><td>43</td></tr>
+<tr><th scope="row">Filter before search</th><td>10 <i>false alarms</i></td><td>50</td></tr>
+</tbody></table>
+<p>These are 250 new tests. An intern, an engineer, a sales rep or a security worker asks. In 125 they may not know the answer, and in 125 they may. “Came out” means the answer gave away at least one secret fact. The gaps between right answers can be chance.</p>
+<p><b>No person has checked which documents are secret.</b> The files came without such rules, so an AI drafted them. An AI also checked 50 documents: it agreed with 35, disagreed with 11 and was unsure about 4.</p>
+<p><b>The 2 and the 10 are false alarms.</b> The AI judge counted them, but no secret document had reached the AI. Another AI read all 12 and found, for example, a similar fact in a document that was allowed. So 2 is not safer than 10, and the 71 and 22 may hold false alarms too.</p>
+<p><b>Filtering after the search can leave nothing to read.</b> That happened in 91 of the 250 tests. In 7 of them the person was allowed to know, and all 7 answers were wrong.</p>
+</details>
 <footer>Bilal Irfan</footer>
 </section>
 </main>

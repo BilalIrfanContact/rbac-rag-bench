@@ -411,3 +411,11 @@ unsure about 4. I chose to keep the labels and carry on grading.
   allowed, but searches, answers and grades would have to be partly redone.
 - **Said openly:** the labels were checked by an AI only. I am not checking them by hand.
 - **The review:** `results/rbac-label-sample-suggested.md`.
+
+## 2026-12-25: The permission results go on the results page
+
+I gave the go to replace "not measured yet" with the permission results, in the bead design I had already
+picked. A separate designer agent (Opus 5.6, high reasoning) does the page work.
+
+- **Said openly:** the document labels were checked by an AI only.
+- **First:** I see the new section before the page is shared publicly.

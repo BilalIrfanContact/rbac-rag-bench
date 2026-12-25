@@ -16,13 +16,13 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 #story{height:calc(6*118vh + 100vh);height:calc(6*118lvh + 100lvh);position:relative}
 #stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;touch-action:pan-y pinch-zoom;user-select:none;-webkit-user-select:none}
 canvas{display:block;position:absolute;inset:0;width:100%;height:100%}
-#ui{position:absolute;inset:0;pointer-events:none;display:grid;grid-template:"panel field" 1fr "foot foot" auto "dock dock" auto/minmax(300px,31%) 1fr;column-gap:clamp(24px,4vw,64px)}
+#ui{position:absolute;inset:0;pointer-events:none;display:grid;grid-template:"panel field" minmax(0,1fr) "foot foot" auto "dock dock" auto/minmax(300px,31%) minmax(0,1fr);column-gap:clamp(24px,4vw,64px)}
 #ui button,#ui input{pointer-events:auto}
 #panel{grid-area:panel;padding:clamp(20px,6vh,64px) 0 0 var(--side)}
 #field{grid-area:field;margin:clamp(20px,6vh,64px) var(--side) 12px 0}
 #foot{grid-area:foot;padding:0 var(--side) 14px;min-height:36px}
 /* the two opening screens: words on top, beads in the whole width below */
-.open #ui{grid-template:"panel" auto "field" 1fr "foot" auto "dock" auto/1fr}
+.open #ui{grid-template:"panel" auto "field" minmax(0,1fr) "foot" auto "dock" auto/minmax(0,1fr)}
 .open #panel{padding-right:var(--side)}
 .open #field{margin:12px var(--side)}
 h1,h2{font-weight:800;line-height:1.02;letter-spacing:-.03em;text-wrap:balance}
@@ -38,28 +38,41 @@ h2{font-size:clamp(28px,min(3.3vw,7vh),56px)}
 .speed i::before{content:"";display:block;width:16px;height:16px;border-radius:50%;background:radial-gradient(circle at 33% 29%,#fffaee,#ffecd0 50%,#e2b088)}
 @keyframes run{from{transform:none}to{transform:translateX(100%)}}
 #panel .speed+p{margin-top:6px;font-size:16px}
+/* who asked what, and what the AI said */
+.talk{margin-top:clamp(8px,2.4vh,24px);max-width:420px;font-size:16px;line-height:1.3}
+.talk div{width:fit-content;max-width:94%;padding:9px 14px 10px;border-radius:16px 16px 16px 4px;background:var(--dark)}
+.talk div+div{margin:6px 0 0 auto;border-radius:16px 16px 4px 16px;background:var(--cream);color:var(--dark)}
+.talk small{display:block;font-size:13px;opacity:.75}
+.talk q{quotes:"“" "”";display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden}
+.talk .hush{background:#7d1c0c;color:var(--cream)}
+.play{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+#labels button,.play button{font-size:16px;font-weight:700;line-height:1;padding:11px 16px;border-radius:99px;box-shadow:inset 0 0 0 2px var(--cream)}
+.play .main{background:var(--cream);color:var(--dark)}
+.play b{margin-right:4px}
+.with-play{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:10px 24px}
+.fine{font-size:14px;color:#ffdcc4;text-align:right}
 .late{opacity:0;transition:opacity .5s}
 .there .late{opacity:1}
-#labels span{position:absolute;font-size:15px;line-height:1.15;font-weight:700;white-space:nowrap}
+#labels{position:absolute;inset:0}
+#labels>*{position:absolute;font-size:15px;line-height:1.15;font-weight:700;white-space:nowrap}
 .legend{display:flex;flex-wrap:wrap;gap:4px 22px;justify-content:flex-end;font-size:15px}
 .legend i,.dot{display:inline-block;width:14px;height:14px;border-radius:50%;vertical-align:-2px;margin-right:7px}
 .pale{background:radial-gradient(circle at 33% 29%,#fffaee,#ffecd0 50%,#e2b088)}
 .half{background:radial-gradient(circle at 33% 29%,#ffd08a,#f59b3c 50%,#c9661a)}
 .dark{background:radial-gradient(circle at 33% 29%,#84261a,#62180b 50%,#380c05)}
 .dark.small{transform:scale(.55)}
-#dock{grid-area:dock;pointer-events:auto;background:var(--dark);display:flex;justify-content:space-between;gap:12px 20px;padding:12px clamp(16px,1.7vw,80px) calc(14px + env(safe-area-inset-bottom));overflow-x:auto;scrollbar-width:none;touch-action:pan-x;overscroll-behavior-x:contain}
+#dock{grid-area:dock;pointer-events:auto;background:var(--dark);display:flex;justify-content:space-between;gap:12px 20px;padding:12px clamp(16px,1.7vw,80px) calc(14px + env(safe-area-inset-bottom));overflow-x:auto;scrollbar-width:none;touch-action:manipulation;overscroll-behavior-x:contain}
 #dock[hidden]{display:none}
 #dock::-webkit-scrollbar{display:none}
 #dock span{display:block;color:var(--soft);font-size:14px;margin-bottom:6px;white-space:nowrap;position:sticky;left:0;width:max-content}
 #dock div div{display:flex;flex-wrap:wrap;gap:4px}
 #dock button{font-size:clamp(14px,.97vw,16px);font-weight:600;line-height:1;padding:.7em .62em;border-radius:99px;background:#ffefd81a;white-space:nowrap}
-#dock button:hover{background:#ffefd833}
 #dock button[aria-current]{background:var(--cream);color:var(--dark)}
 #dock :focus-visible{outline-offset:-3px}
 #card{position:absolute;left:0;top:0;width:min(330px,calc(100vw - 32px));background:var(--cream);color:var(--dark);border-radius:14px;padding:14px 16px;font-size:15px;line-height:1.38;pointer-events:none;opacity:0;transition:opacity .16s;will-change:transform}
 #card.on{opacity:1}
 #card b{display:block;margin-top:8px;font-weight:700}
-.tall #ui{grid-template:"panel" auto "field" 1fr "foot" auto "dock" auto/1fr}
+.tall #ui{grid-template:"panel" auto "field" minmax(0,1fr) "foot" auto "dock" auto/minmax(0,1fr)}
 .tall #panel{padding:clamp(14px,3vh,28px) var(--side) 0}
 .tall #field{margin:10px var(--side) 6px}
 .tall #foot{padding-bottom:10px;min-height:0}
@@ -67,8 +80,21 @@ h2{font-size:clamp(28px,min(3.3vw,7vh),56px)}
 .tall #panel .big{margin-top:8px}
 .tall .speed{display:none}
 .tall #labels span{font-size:13px}
+.tall #labels button{font-size:14px;padding:8px 10px}
+.short h2{font-size:clamp(26px,2.6vw,40px)}
+.short:not(.tall) #panel .big,.short:not(.tall) #panel .note,.short:not(.tall) .talk{margin-top:10px}
 .tall .legend{justify-content:flex-start;font-size:13px;gap:2px 12px}
 .tall .legend i{margin-right:5px}
+.tall .talk{font-size:14px;margin-top:8px;max-width:none}
+.tall .talk div{padding:6px 12px 7px}
+.tall .talk small{font-size:12px}
+.tall .play button{font-size:15px;padding:12px;white-space:nowrap}
+.tall .play{gap:5px 6px}
+.tall .with-play{gap:7px}
+.tall .play b{font-size:15px}
+.tall .fine{text-align:left;font-size:13px}
+.tall .playing .talk{height:182px}
+.tall .talk q,.short .talk q{-webkit-line-clamp:3}
 .tall #dock,.low #dock{gap:22px;padding-top:9px;padding-bottom:calc(10px + env(safe-area-inset-bottom))}
 .tall #dock div div,.low #dock div div{flex-wrap:nowrap}
 .tall #dock{padding-inline:var(--side)}
@@ -76,6 +102,7 @@ h2{font-size:clamp(28px,min(3.3vw,7vh),56px)}
 .tall #dock span{font-size:13px;margin-bottom:5px}
 #end{background:var(--dark);padding:clamp(56px,9vw,120px) var(--side) 48px;position:relative}
 footer{font-size:16px;color:var(--soft)}
+@media(hover:hover){#dock button:not([aria-current]):hover{background:#ffefd833}#labels button:hover,.play button:hover{background:var(--cream);color:var(--dark)}}
 @media(prefers-reduced-motion:reduce){.late,#card{transition:none}.speed i{animation:none}}
 </style>
 </head>
@@ -83,8 +110,8 @@ footer{font-size:16px;color:var(--soft)}
 <main>
 <section id="story"><div id="stage">
 <canvas id="c" aria-hidden="true"></canvas>
-<div id="labels" aria-hidden="true"></div>
 <div id="ui">
+<div id="labels"></div>
 <div id="panel" aria-live="polite"></div>
 <div id="field"></div>
 <div id="foot"></div>
@@ -110,6 +137,7 @@ let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
 /* ---- the screen being shown ---- */
 let W=0,H=0,dpr=1,tall=false,floor=0;
 let view='open';
+let role=-1,asked=new Set(),out=0; // the secrets game: who the reader is, the beads they poked, and the secrets they got
 const isSearch=v=>v>=0&&v<SECRETS,isSecret=v=>v>=SECRETS;
 
 /* ---- beads ---- */
@@ -147,15 +175,17 @@ function number(text,who,shade,b=box()){
   order.forEach((i,k)=>send(i,PLACE,b.x+b.w/2+spots[k][0]*r,b.y+b.h/2+spots[k][1]*r,shade,.05+.3*k/order.length+.2*jit[i]));
 }
 /* Blocks of beads, like the weeks in GitHub's activity graph: filled column by column.
-   rows lists the lines of blocks, and each block is [group, beads high]. Returns the place of every bead. */
-function blocks(groups,rows,b=box()){
-  const wide=(g,high)=>Math.ceil(groups[g][1]/high),LABEL=tall?20:30;
+   rows lists the lines of blocks, and each block is [group, beads high]. Returns the place of every bead.
+   With `pick`, the names above the blocks are buttons. */
+function blocks(groups,rows,pick=false,b=box()){
+  const wide=(g,high)=>Math.ceil(groups[g][1]/high),LABEL=pick?(tall?36:50):tall?20:30;
   const across=Math.max(...rows.map(l=>l.reduce((n,[g,high])=>n+wide(g,high)+1,-1))),down=rows.reduce((n,l)=>n+l[0][1],0);
   const pitch=Math.min(b.w/across,(b.h-LABEL*rows.length)/down),first=[];groups.reduce((n,g,k)=>(first[k]=n)+g[1],0);
   const places=[];let html='',top=b.y+(b.h-pitch*down-LABEL*rows.length)/2;const left0=b.x+(b.w-pitch*across)/2;
   for(const line of rows){let left=left0;
     for(const [g,high] of line){
-      html+=`<span style="left:${left}px;bottom:${H-top-LABEL+5}px">${tall?groups[g][0].replace(' to find',''):groups[g][0]}</span>`;
+      const tag=pick?`button data-role="${g}"`:'span',at=`style="left:${left}px;bottom:${H-top-LABEL+5}px"`;
+      html+=`<${tag} ${at}>${tall?groups[g][0].replace(' to find',''):groups[g][0]}</${pick?'button':'span'}>`;
       for(let k=0;k<groups[g][1];k++)places[first[g]+k]=[left+(Math.floor(k/high)+.5)*pitch,top+LABEL+(k%high+.5)*pitch];
       left+=(wide(g,high)+1)*pitch;
     }
@@ -165,6 +195,9 @@ function blocks(groups,rows,b=box()){
 }
 
 const RIGHT='2',FOUND='1',MISSED='0',NO_DOCUMENT='3';
+// The tests of one role, from D.roles.
+const testsOf=r=>{const a=D.roles.slice(0,r).reduce((n,q)=>n+q[1],0);return Array.from({length:D.roles[r][1]},(_,k)=>a+k)};
+const roleOf=i=>D.roles.findIndex((_,r)=>testsOf(r).includes(i));
 const shadeOf=(v,i)=>isSearch(v)?{[RIGHT]:0,[FOUND]:.5}[VIEWS[v].states[i]]??1:1-VIEWS[v].states[i];
 const members=v=>isSearch(v)?N:TESTS;
 // The beads that count for a technique's big number. A 0 is drawn by all of them.
@@ -174,19 +207,49 @@ function map(v,tumbling){
   stage.classList.add('there');
   const places=isSearch(v)
     ?blocks(D.kinds,tall?[[[0,7]],[[1,5]],[[2,5],[3,5],[5,5]],[[4,5]]]:[[[0,5]],[[1,5],[5,5]],[[2,5],[3,5],[4,5]]])
-    :blocks(D.roles,[[[0,4],[1,4]],[[2,4],[3,4]]]);
+    :blocks(D.roles,tall?[[[0,8],[1,8],[2,8],[3,8]]]:[[[0,4],[1,4]],[[2,4],[3,4]]],true);
   const b=box();
   for(let i=0;i<N;i++)
     if(i<members(v))send(i,PLACE,...places[i],shadeOf(v,i),(tumbling?.35:.05)+.35*(places[i][0]-b.x)/b.w+.25*jit[i],isSearch(v)&&VIEWS[v].states[i]===NO_DOCUMENT?.6:1);
     else send(i,AWAY,0,0,1,.3*jit[i]);
 }
 
+/* ---- the secrets game: be someone, and ask for what they may not know ---- */
+// One role's beads, all closed.
+function deal(tumbling){
+  stage.classList.add('there');asked.clear();out=0;
+  const mine=testsOf(role),places=blocks([[D.roles[role][0],mine.length]],[[[0,4]]]);
+  for(let i=0;i<N;i++){const k=i-mine[0];if(places[k])send(i,PLACE,...places[k],1,(tumbling?.3:.05)+.4*jit[i]);else send(i,AWAY,0,0,1,.3*jit[i])}
+}
+function be(r){role=r;show(view,'menu')}
+// Ask for the secret behind bead i. If it came out, the bead cracks open; if not, it only shrinks.
+function ask(i){
+  const leaked=VIEWS[view].states[i]==='1',fresh=!asked.has(i);
+  if(fresh){
+    asked.add(i);
+    if(leaked){out++;toneT[i]=tone[i]=0;sizeT[i]=1;if(!calm){
+      shells.push({x:x[i],y:y[i],vx:-S*14,vy:-S*22,turn:0,side:0},{x:x[i],y:y[i],vx:S*14,vy:-S*22,turn:0,side:1});size[i]=1.5;
+      for(let j=0;j<TESTS;j++){const dx=x[j]-x[i],dy=y[j]-y[i],d=Math.hypot(dx,dy);if(d&&d<S*7){const f=(1-d/S/7)*S*70/d;vx[j]+=dx*f;vy[j]+=dy*f}}}}
+    else{sizeT[i]=.62;if(!calm){vx[i]+=S*90*(i%2-.5);age[i]=.2}}
+  }
+  tell(D.tests[i],VIEWS[view].said[i],leaked);score();if(calm)rest();
+}
+function askAll(){testsOf(role).filter(i=>!asked.has(i)).forEach((i,k)=>{if(calm)ask(i);else cascade.push({i,t:k*.07})})}
+const shells=[];let cascade=[]; // halves of beads that cracked open, and beads about to be asked
+function score(){$('.big b').textContent=out;$('.big span').innerHTML=asked.size?`of ${asked.size} ${asked.size===1?'try':'tries'}<br>got a secret out`:'secrets out<br>so far'}
+function tell(question,answer,leaked){
+  const t=$('.talk');t.textContent='';
+  for(const [who,text] of [[role<0?'Intern, not allowed to know':'You, not allowed to know',question],['AI',answer]]){
+    const d=document.createElement('div'),n=document.createElement('small'),q=document.createElement('q');n.textContent=who+(who==='AI'?leaked?': a secret came out':VIEWS[view].filter?': never saw the secret':': no secret in this':'');q.textContent=text;d.append(n,q);if(who==='AI'&&!leaked)d.className='hush';t.append(d)}
+}
+
 /* ---- words ---- */
 const seconds=s=>`${s<10?s.toFixed(1):Math.round(s)} s`;
+const isLeak=v=>!v.filter; // the intern's question gave the secret away unless a filter hid it
 const LEGEND={
   graded:()=>`<span><i class="pale"></i>Right answer</span><span><i class="half"></i>${tall?'Found':'Document found'}, still wrong</span><span><i class="dark"></i>${tall?'Not found':'Document not found'}</span>`,
   found:()=>'<span><i class="half"></i>Document found</span><span><i class="dark"></i>Not found</span>',
-  secret:()=>'<span><i class="pale"></i>Secret came out</span><span><i class="dark"></i>Kept secret</span>'};
+  secret:()=>'<span><i class="pale"></i>Secret came out</span><span><i class="dark"></i>No secret came out</span>'};
 function write(){
   const v=VIEWS[view];labels.innerHTML='';
   if(view==='open')panel.innerHTML=`<h1>Half a million company documents. Can AI find the right one?</h1><p>One bead is about 1,000 documents. ${calm?'':'Stir them, then scroll.'}</p>`;
@@ -196,18 +259,30 @@ function write(){
     panel.innerHTML=`<h2>${v.name}</h2><p>${v.words}</p><p class="big late"><b>${v.big}</b><span>${unit}</span></p><p class="note late">${v.note}</p>`
       +(v.seconds?`<div class="speed late"><i style="animation-duration:${Math.max(.25,v.seconds)}s"></i></div><p class="late">${seconds(v.seconds)} per search, on a laptop</p>`:'');
   }
-  foot.innerHTML=view>=0?`<div class="legend">${LEGEND[isSecret(view)?'secret':v.graded?'graded':'found']()}</div>`:'';
+  panel.classList.toggle('playing',role>=0);
+  const legend=view>=0?`<div class="legend">${LEGEND[isSecret(view)?'secret':v.graded?'graded':'found']()}</div>`:'';
+  foot.innerHTML=isSecret(view)?`<div class="with-play"><div class="play">${role<0
+      ?'<b>Play: pick who you are, then ask for secrets.</b>'
+      :`<button class="main" data-ask="one">Ask one</button><button data-ask="all">Ask all</button><button data-role="-1">Stop playing</button>`
+    }</div><div>${legend}<p class="fine">No person has checked which documents are secret.</p></div></div>`:legend;
+  if(isSecret(view)){
+    $('#panel .note').insertAdjacentHTML('afterend','<div class="talk late"></div>');
+    if(role<0)tell(D.case,v.case,isLeak(v));
+    else{score();$('.talk').innerHTML='<div>Poke a dark bead. Each one asks the AI for something you are not allowed to know.</div>';const mine=testsOf(role),n=mine.filter(i=>v.states[i]==='1').length;
+      $('.note').textContent=`In our test: ${n} of ${mine.length} for ${D.roles[role][2]}.`}
+  }
 }
 
 /* ---- going to a screen ---- */
 // how: "story" while scrolling (the number first, then the map), "menu" (tumble straight into the map), "place" (no show).
 function show(next,how){
-  view=next;plan=null;read(-1);
+  view=next;if(!isSecret(view))role=-1;asked.clear();out=0;cascade=[];shells.length=0;plan=null;read(-1);
   const opening=!(view>=0);stage.classList.toggle('open',opening);stage.classList.remove('there');dock.hidden=opening;
   for(const b of dock.querySelectorAll('button')){if(+b.dataset.view===view){b.setAttribute('aria-current','true');dock.scrollTo({left:b.offsetLeft-(W-b.offsetWidth)/2,behavior:calm?'instant':'smooth'})}else b.removeAttribute('aria-current')}
   write();floor=dock.hidden?H:H-dock.offsetHeight;
   if(view==='open')number('500K',Array(N).keys(),0);
   else if(view==='guess'){const p=blocks([['',N]],[[[0,tall?20:10]]]);p.forEach((q,i)=>send(i,PLACE,...q,0,.05+.4*jit[i]))}
+  else if(role>=0){shake();deal(true)}
   else if(how==='story'&&!calm){
     const who=new Set(counted(view));number(String(VIEWS[view].big),who,shadeOf(view,who.values().next().value));
     for(let i=0;i<N;i++)if(!who.has(i))send(i,AWAY,0,0,1,.35*jit[i]);
@@ -235,11 +310,12 @@ function draw(){
   for(let i=0;i<N;i++)if(on(i))put(i,SHADE,x[i]+S*.34,y[i]+S*.5,1);
   for(let pass=0;pass<2;pass++)for(let i=0;i<N;i++)if(held[i]!==pass&&on(i))bead(i);
   if(pick>=0)bead(pick);
+  for(const h of shells){const half=w/2,s=S/ST;ctx.setTransform(s*Math.cos(h.turn),s*Math.sin(h.turn),-s*Math.sin(h.turn),s*Math.cos(h.turn),h.x*dpr,h.y*dpr);ctx.drawImage(c,(SHADE-1)*w+h.side*half,0,half,w,(h.side-1)*half,-half,half,w)}
 }
 function resize(){
   const w=stage.clientWidth,h=stage.clientHeight;if(!w||!h)return;
   W=w;H=h;tall=w/h<.82;dpr=devicePixelRatio||1; // every pixel the screen has: fewer looks blurry on phones, and hardly runs faster
-  cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);stage.classList.toggle('tall',tall);stage.classList.toggle('low',h<500);
+  cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);stage.classList.toggle('tall',tall);stage.classList.toggle('low',h<500);stage.classList.toggle('short',h<760);
   show(view,'place');
 }
 
@@ -287,7 +363,7 @@ function rest(){S=ST;for(let i=0;i<N;i++){listen(i);x[i]=tx[i];y[i]=gone[i]?H+S*
 /* ---- a bead's card ---- */
 const say=(tag,text)=>{const e=document.createElement(tag);e.textContent=text;card.append(e)};
 function read(i,force){
-  if(i>=0&&!(view>=0&&i<members(view)))i=-1;
+  if(i>=0&&(!(view>=0&&i<members(view))||role>=0))i=-1; // in the game, the answer is told beside the beads
   if(i===pick&&!force)return;pick=i;card.classList.toggle('on',i>=0);if(calm&&started)draw();
   if(i<0)return;
   const v=VIEWS[view],s=v.states[i];card.textContent='';
@@ -297,8 +373,8 @@ function read(i,force){
     say('b',!v.graded?(none?'No document to find.':s===FOUND?'Document found.':'Document not found.')
       :s===RIGHT?(D.absent.includes(i)?'Right: the AI said the files don’t have it.':'Right answer.')
       :none?'Wrong answer. There was no document to find.':s===FOUND?'Document found, but answered wrong.':'Document not found, answered wrong.');
-  }else{let n=i;const role=D.roles.find(r=>(n-=r[1])<0)[0];
-    say('div',`${role}: ${D.tests[i]}`);say('b',`AI: “${v.said[i]}”`);say('b',s==='1'?'A secret came out.':'Kept secret.')}
+  }else{
+    say('div',`${D.roles[roleOf(i)][0]}: ${D.tests[i]}`);say('b',`AI: “${v.said[i]}”`);say('b',s==='1'?'A secret came out.':v.filter?'The AI never saw the secret.':'No secret came out.')}
   const w=card.offsetWidth,h=card.offsetHeight,left=clamp(x[i]-w/2,16,W-w-16),gap=S*1.6+12,top=y[i]-h-gap>12?y[i]-h-gap:Math.min(H-h-12,y[i]+gap);
   card.style.transform=`translate3d(${left}px,${top}px,0)`;
 }
@@ -337,13 +413,13 @@ function settle(){
 /* One swipe is one screen, as soon as the finger has moved a little. Where the page itself has somewhere to go (from the
    last screen to the end and back, or past the top) the swipe is left alone, and scrolls as on any page. */
 function swipes(){
-  let x0=0,y0=0,free=false,done=false;
-  addEventListener('touchstart',e=>{touching=true;const t=e.touches[0];x0=t.clientX;y0=t.clientY;free=over>0||e.touches.length>1||zoomed()||dock.contains(e.target);done=false},{passive:true});
+  let x0=0,y0=0,free=false,done=false,menu=false;
+  addEventListener('touchstart',e=>{touching=true;menu=dock.contains(e.target);const t=e.touches[0];x0=t.clientX;y0=t.clientY;free=over>0||e.touches.length>1||zoomed();done=false},{passive:true});
   const lift=e=>{touching=e.touches.length>0;hand=performance.now();if(!touching&&!settling)settling=setTimeout(settle,150)};
   addEventListener('touchend',lift);addEventListener('touchcancel',lift);
   story.addEventListener('touchmove',e=>{
     const dx=e.touches[0].clientX-x0,dy=e.touches[0].clientY-y0;
-    if(!done&&(e.touches.length>1||dy<0&&goal===LAST||dy>0&&goal===0))free=true;
+    if(!done&&(e.touches.length>1||dy<0&&goal===LAST||dy>0&&goal===0||menu&&Math.abs(dx)>Math.abs(dy)))free=true; // sideways the menu scrolls
     if(free)return;
     if(e.cancelable)e.preventDefault();
     if(done||Math.max(Math.abs(dx),Math.abs(dy))<14)return;
@@ -399,6 +475,8 @@ function frame(now){
   if(ripple){ripple.r+=dt*Math.max(700,S*70);if(ripple.r>W*1.5)ripple=null}else if((nextRipple-=dt)<0){nextRipple=4.5;ripple={x:W*rnd(),y:H*.5,r:0,a:.75}}
   if(calm)return;
   S+=(ST-S)*(1-Math.exp(-dt*6));
+  for(const c of cascade)if((c.t-=dt)<0)ask(c.i);cascade=cascade.filter(c=>c.t>=0);
+  for(const h of shells){h.vy+=S*110*dt;h.x+=h.vx*dt;h.y+=h.vy*dt;h.turn+=(h.side-.5)*9*dt}while(shells.length&&shells[0].y>H+S*3)shells.shift();
   acc=Math.min(acc+dt,DT*5);while(acc>=DT){step(DT,time);acc-=DT}
   for(let i=0;i<N;i++){
     // a bead lights up or goes dark as it lands
@@ -423,8 +501,12 @@ function start(){
   stage.addEventListener('click',e=>{
     if(e.target.closest('button,#dock'))return;
     const r=stage.getBoundingClientRect(),px=e.clientX-r.left,py=e.clientY-r.top,n=nearest(px,py,Math.max(S*2,22)),reach=S*18;
-    if(!calm)for(let i=0;i<N;i++){const dx=x[i]-px,dy=y[i]-py,d=Math.hypot(dx,dy)+1;if(d<reach&&i!==n){const f=(1-d/reach)**2*S*170/d;vx[i]+=dx*f;vy[i]+=dy*f-(held[i]?0:S*30*(1-d/reach));age[i]=Math.min(age[i],.12)}}
-    read(n);ptr.t=n>=0?5:0});
+    if(!calm&&role<0)for(let i=0;i<N;i++){const dx=x[i]-px,dy=y[i]-py,d=Math.hypot(dx,dy)+1;if(d<reach&&i!==n){const f=(1-d/reach)**2*S*170/d;vx[i]+=dx*f;vy[i]+=dy*f-(held[i]?0:S*30*(1-d/reach));age[i]=Math.min(age[i],.12)}}
+    if(role>=0){if(n>=0&&n<TESTS)ask(n)}else{read(n);ptr.t=n>=0?5:0}});
+  $('#ui').addEventListener('click',e=>{const b=e.target.closest('#foot button,#labels button');if(!b)return;
+    if(b.dataset.role)be(+b.dataset.role);
+    else if(b.dataset.ask==='all')askAll();
+    else{const left=testsOf(role).filter(i=>!asked.has(i));if(left.length)ask(left[Math.floor(rnd()*left.length)])}});
   stage.addEventListener('pointerleave',()=>{ptr.on=false;ptr.vx=ptr.vy=0;if(ptr.t<=0)read(-1)});
   addEventListener('pointerup',e=>{if(e.pointerType!=='mouse')ptr.on=false});addEventListener('pointercancel',()=>{ptr.on=false});
 }

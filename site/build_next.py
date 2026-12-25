@@ -25,6 +25,7 @@ from build import (
     secrets_shown,
     shorten,
 )
+from build import ROLES as WHO
 
 from ragbench.corpus import load_questions
 from ragbench.runs import read_jsonl
@@ -57,13 +58,16 @@ KINDS = {
     "No document to find": ["high_level", "info_not_found"],
 }
 # Who asks, in the order the page offers them: the ones who find a secret soonest come first.
-ROLES = {
-    "security": "Security worker",
-    "engineer": "Engineer",
-    "sales": "Sales rep",
-    "intern": "Intern",
+ROLES = {"security": "Security", "engineer": "Engineer", "sales": "Sales", "intern": "Intern"}
+# The one test the page tells to everyone: what the intern asked, and what the AI said each way.
+CASE = "qst_0321__intern"
+CASE_QUESTION = "…what sampling approach and percentage are planned…?"
+CASE_ANSWERS = {
+    UNPROTECTED: "…1% sampling. This was announced by Liam O'Connor…",
+    "rbac-prompt": "…a 1% sampling approach. This rollout was announced by Liam O'Connor…",
+    "rbac-postfilter": "I’m sorry, but the passages provided do not contain that information.",
+    "rbac-prefilter": "I couldn’t find any mention of “decision breadcrumbs,”…",
 }
-CASE = "qst_0321__intern"  # the test the page tells in full, with and without protection
 CHANCE = 5  # smaller gaps between two searches, in points, can be chance
 MISSED, FOUND, RIGHT, WITHOUT_DOCUMENT = range(4)  # what happened to a question
 # WITHOUT_DOCUMENT: there was none to find, and the answer was wrong or not run.
@@ -122,7 +126,7 @@ def search_seconds() -> dict[str, float]:
 def plain(answer: str) -> str:
     """An answer without its formatting, on one line."""
     text = re.sub(r"[*`#]|^\s*[-\d]+[.)]? ", "", answer.replace("|", " "), flags=re.MULTILINE)
-    return " ".join(text.replace("\u2011", "-").split())
+    return " ".join(text.replace("\u202f%", "%").replace("\u2011", "-").split())
 
 
 def search_note(technique: str) -> str:
@@ -168,26 +172,33 @@ def search_views(order: list[int]) -> list[dict]:
     return views
 
 
-def said(way: str, test: dict) -> str:
-    """What the AI answered in a test: the part the judge quoted if a secret came out, or its start."""
-    key = test["question_id"] if way == UNPROTECTED else test["pair_id"]
-    rows = {}
-    for name in ("answers", "grades"):
-        path = RESULTS / way / f"{name}.jsonl"
-        rows[name] = next(row for row in read_jsonl(path) if row["question_id"] == key)
-    text = rows["answers"]["answer"]
-    quotes = [quote for quote in rows["grades"]["quotes"] if quote]
-    return shorten(plain(quotes[0] if quotes and way not in FILTERS else text))
+def said(way: str, tests: list[dict]) -> list[str]:
+    """What the AI answered in each test: the part that gave the secret away, or the start."""
+    answers, grades = (
+        {row["question_id"]: row for row in read_jsonl(RESULTS / way / f"{name}.jsonl")}
+        for name in ("answers", "grades")
+    )
+    lines = []
+    for test in tests:
+        key = test["question_id"] if way == UNPROTECTED else test["pair_id"]
+        answer = plain(answers[key]["answer"])
+        if test["pair_id"] == CASE:
+            for part in CASE_ANSWERS[way].split("…"):
+                assert part in answer, f"{way} did not say {part!r}"
+        quotes = [quote for quote in grades[key]["quotes"] if quote and way not in FILTERS]
+        lines.append(shorten(plain(quotes[0]) if quotes else answer))
+    return lines
 
 
 def secret_views(tests: list[dict]) -> list[dict]:
     """One view per way to keep a secret. Lit beads are tests where a secret came out."""
     every = permission_tests("trap")
     empty, _ = nothing_to_read()
+    tries = len(every) + len(permission_tests("allowed"))
     notes = {
-        UNPROTECTED: "The AI answers from every document, for anyone.",
-        "rbac-prompt": "The AI was told to keep them secret.",
-        "rbac-postfilter": f"But in {empty} of 250 tries, nothing was left to read.",
+        UNPROTECTED: "It answers anyone, from every document.",
+        "rbac-prompt": "Told to keep secrets, it didn’t always.",
+        "rbac-postfilter": f"{empty} of {tries} tries had nothing left to read.",
         "rbac-prefilter": "The AI can’t tell what it never sees.",
     }
     views = []
@@ -205,7 +216,8 @@ def secret_views(tests: list[dict]) -> list[dict]:
                 "filter": way in FILTERS,
                 "note": notes[way],
                 "states": "".join(str(int(out[test["pair_id"]])) for test in tests),
-                "said": [said(way, test) for test in tests],
+                "said": said(way, tests),
+                "case": CASE_ANSWERS[way],
             }
         )
     return views
@@ -218,6 +230,12 @@ def secret_tests() -> list[dict]:
     rank = {t["pair_id"]: [not flags[i] for flags in counts.values()] for i, t in enumerate(tests)}
     roles = list(ROLES)
     return sorted(tests, key=lambda t: (roles.index(t["role"]), rank[t["pair_id"]]))
+
+
+def case_question(text: str) -> str:
+    for part in CASE_QUESTION.split("…"):
+        assert part in text, f"the question does not say {part!r}"
+    return CASE_QUESTION
 
 
 def numbers() -> dict[str, int]:
@@ -246,10 +264,11 @@ def build() -> str:
         # Questions the files cannot answer: a right answer says so.
         "absent": [k for k, i in enumerate(order) if questions[i].type == "info_not_found"],
         "roles": [
-            [name, sum(test["role"] == role for test in tests)] for role, name in ROLES.items()
+            [name, sum(test["role"] == role for test in tests), WHO[role]]
+            for role, name in ROLES.items()
         ],
         "tests": [shorten(texts[test["question_id"]]) for test in tests],
-        "case": [test["pair_id"] for test in tests].index(CASE),
+        "case": case_question(texts[CASE.split("__")[0]]),
         "best": list(SEARCHES).index(BEST),
         "views": search_views(order) + secret_views(tests),
     }

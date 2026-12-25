@@ -1,0 +1,433 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Can AI find the right document?</title>
+<meta name="description" content="Half a million company documents, 500 questions, 11 techniques. Play with the results.">
+<style>
+@font-face{font-family:Figtree;src:url(data:font/woff2;base64,{{font}}) format("woff2");font-weight:300 900}
+:root{--red:#c8321a;--cream:#ffefd8;--dark:#2e0a04;--soft:#f3c9ae;--side:clamp(20px,5vw,80px)}
+*{box-sizing:border-box;margin:0}
+html{background:var(--red);color:var(--cream);font:500 18px/1.4 Figtree,system-ui,sans-serif;-webkit-text-size-adjust:100%}
+body{overflow-x:clip}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--cream);outline-offset:3px}
+#story{height:calc(6*118vh + 100vh);height:calc(6*118lvh + 100lvh);position:relative}
+#stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;touch-action:pan-y pinch-zoom;user-select:none;-webkit-user-select:none}
+canvas{display:block;position:absolute;inset:0;width:100%;height:100%}
+#ui{position:absolute;inset:0;pointer-events:none;display:grid;grid-template:"panel field" 1fr "foot foot" auto "dock dock" auto/minmax(300px,31%) 1fr;column-gap:clamp(24px,4vw,64px)}
+#ui button,#ui input{pointer-events:auto}
+#panel{grid-area:panel;padding:clamp(20px,6vh,64px) 0 0 var(--side)}
+#field{grid-area:field;margin:clamp(20px,6vh,64px) var(--side) 12px 0}
+#foot{grid-area:foot;padding:0 var(--side) 14px;min-height:36px}
+/* the two opening screens: words on top, beads in the whole width below */
+.open #ui{grid-template:"panel" auto "field" 1fr "foot" auto "dock" auto/1fr}
+.open #panel{padding-right:var(--side)}
+.open #field{margin:12px var(--side)}
+h1,h2{font-weight:800;line-height:1.02;letter-spacing:-.03em;text-wrap:balance}
+h1{font-size:clamp(34px,min(4.7vw,7.8vh),76px);max-width:16em}
+h2{font-size:clamp(28px,min(3.3vw,7vh),56px)}
+#panel p{margin-top:10px;font-size:clamp(16px,1.4vw,21px);text-wrap:balance}
+#panel .big{display:flex;align-items:center;gap:14px;margin-top:clamp(8px,3vh,32px);line-height:1.15}
+.big b{font-weight:800;font-size:clamp(56px,min(8.4vw,17vh),136px);line-height:.9;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+#panel .note{font-weight:700;margin-top:clamp(8px,2.4vh,24px)}
+/* the time one search takes: a bead that crosses the line in exactly that time */
+.speed{position:relative;height:16px;margin-top:clamp(10px,3vh,32px);max-width:320px;border-bottom:2px solid #ffefd855}
+.speed i{position:absolute;left:0;right:16px;bottom:1px;height:16px;animation:run 1s linear infinite}
+.speed i::before{content:"";display:block;width:16px;height:16px;border-radius:50%;background:radial-gradient(circle at 33% 29%,#fffaee,#ffecd0 50%,#e2b088)}
+@keyframes run{from{transform:none}to{transform:translateX(100%)}}
+#panel .speed+p{margin-top:6px;font-size:16px}
+.late{opacity:0;transition:opacity .5s}
+.there .late{opacity:1}
+#labels span{position:absolute;font-size:15px;line-height:1.15;font-weight:700;white-space:nowrap}
+.legend{display:flex;flex-wrap:wrap;gap:4px 22px;justify-content:flex-end;font-size:15px}
+.legend i,.dot{display:inline-block;width:14px;height:14px;border-radius:50%;vertical-align:-2px;margin-right:7px}
+.pale{background:radial-gradient(circle at 33% 29%,#fffaee,#ffecd0 50%,#e2b088)}
+.half{background:radial-gradient(circle at 33% 29%,#ffd08a,#f59b3c 50%,#c9661a)}
+.dark{background:radial-gradient(circle at 33% 29%,#84261a,#62180b 50%,#380c05)}
+.dark.small{transform:scale(.55)}
+#dock{grid-area:dock;pointer-events:auto;background:var(--dark);display:flex;justify-content:space-between;gap:12px 20px;padding:12px clamp(16px,1.7vw,80px) calc(14px + env(safe-area-inset-bottom));overflow-x:auto;scrollbar-width:none;touch-action:pan-x;overscroll-behavior-x:contain}
+#dock[hidden]{display:none}
+#dock::-webkit-scrollbar{display:none}
+#dock span{display:block;color:var(--soft);font-size:14px;margin-bottom:6px;white-space:nowrap;position:sticky;left:0;width:max-content}
+#dock div div{display:flex;flex-wrap:wrap;gap:4px}
+#dock button{font-size:clamp(14px,.97vw,16px);font-weight:600;line-height:1;padding:.7em .62em;border-radius:99px;background:#ffefd81a;white-space:nowrap}
+#dock button:hover{background:#ffefd833}
+#dock button[aria-current]{background:var(--cream);color:var(--dark)}
+#dock :focus-visible{outline-offset:-3px}
+#card{position:absolute;left:0;top:0;width:min(330px,calc(100vw - 32px));background:var(--cream);color:var(--dark);border-radius:14px;padding:14px 16px;font-size:15px;line-height:1.38;pointer-events:none;opacity:0;transition:opacity .16s;will-change:transform}
+#card.on{opacity:1}
+#card b{display:block;margin-top:8px;font-weight:700}
+.tall #ui{grid-template:"panel" auto "field" 1fr "foot" auto "dock" auto/1fr}
+.tall #panel{padding:clamp(14px,3vh,28px) var(--side) 0}
+.tall #field{margin:10px var(--side) 6px}
+.tall #foot{padding-bottom:10px;min-height:0}
+.tall #panel p{margin-top:4px}
+.tall #panel .big{margin-top:8px}
+.tall .speed{display:none}
+.tall #labels span{font-size:13px}
+.tall .legend{justify-content:flex-start;font-size:13px;gap:2px 12px}
+.tall .legend i{margin-right:5px}
+.tall #dock,.low #dock{gap:22px;padding-top:9px;padding-bottom:calc(10px + env(safe-area-inset-bottom))}
+.tall #dock div div,.low #dock div div{flex-wrap:nowrap}
+.tall #dock{padding-inline:var(--side)}
+.tall #dock button{font-size:15px;padding:12px 14px}
+.tall #dock span{font-size:13px;margin-bottom:5px}
+#end{background:var(--dark);padding:clamp(56px,9vw,120px) var(--side) 48px;position:relative}
+footer{font-size:16px;color:var(--soft)}
+@media(prefers-reduced-motion:reduce){.late,#card{transition:none}.speed i{animation:none}}
+</style>
+</head>
+<body>
+<main>
+<section id="story"><div id="stage">
+<canvas id="c" aria-hidden="true"></canvas>
+<div id="labels" aria-hidden="true"></div>
+<div id="ui">
+<div id="panel" aria-live="polite"></div>
+<div id="field"></div>
+<div id="foot"></div>
+<nav id="dock" aria-label="Techniques" hidden></nav>
+</div>
+<div id="card" role="status"></div>
+</div></section>
+<section id="end">
+<footer>Bilal Irfan</footer>
+</section>
+</main>
+<script>
+"use strict";
+const D={{data}},N=D.questions.length,TESTS=D.tests.length,VIEWS=D.views,$=q=>document.querySelector(q);
+const stage=$('#stage'),story=$('#story'),cv=$('#c'),ctx=cv.getContext('2d'),panel=$('#panel'),field=$('#field'),foot=$('#foot'),dock=$('#dock'),labels=$('#labels'),card=$('#card');
+const SECRETS=VIEWS.findIndex(v=>v.said); // views from here on are about keeping secrets
+// What someone who only scrolls sees, one screen per scroll. A number is a technique, from D.views.
+const PATH=['open','guess',0,2,D.best,SECRETS+1,SECRETS+3],LAST=PATH.length-1;
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const clamp=(v,a=0,b=1)=>v<a?a:v>b?b:v;
+let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+
+/* ---- the screen being shown ---- */
+let W=0,H=0,dpr=1,tall=false,floor=0;
+let view='open';
+const isSearch=v=>v>=0&&v<SECRETS,isSecret=v=>v>=SECRETS;
+
+/* ---- beads ---- */
+const F=()=>new Float32Array(N),x=F(),y=F(),vx=F(),vy=F(),tx=F(),ty=F(),age=F(),jit=F().map(rnd),jit2=F().map(rnd),held=new Uint8Array(N),gone=new Uint8Array(N).fill(1);
+// tone: 0 pale, .5 amber, 1 dark. size: 1, or less for a small bead. The ...T ones are where they are heading.
+const tone=F().fill(1),toneT=F().fill(1),size=F().fill(1),sizeT=F().fill(1);
+// Where each bead was told to go, and how long until it listens: 1 a place, 0 the floor, 2 off the page.
+const PLACE=1,FLOOR=0,AWAY=2,to=new Uint8Array(N),nx=F(),ny=F(),wait=F().fill(-1);
+let S=10,ST=10,sprites; // the beads' radius, and the one it is heading for
+let plan=null; // what happens next on this screen, after a while
+const later=(t,f)=>{plan={t,f}};
+
+function send(i,where,X,Y,shade,delay,scale=1){to[i]=where;nx[i]=X;ny[i]=Y;toneT[i]=shade;sizeT[i]=scale;wait[i]=calm?0:delay}
+function listen(i){
+  wait[i]=-1;
+  if(to[i]===AWAY){gone[i]=1;held[i]=0;return}
+  if(gone[i]){ // back on the page: fall in from above
+    gone[i]=0;if(y[i]>H-S||!started){x[i]=to[i]===PLACE?nx[i]+(jit2[i]-.5)*S*12:S+jit[i]*(W-2*S);y[i]=-S-jit2[i]*H*.4;vx[i]=vy[i]=0;tone[i]=1}
+    held[i]=to[i];age[i]=.1;
+  }else if(to[i]!==held[i]){held[i]=to[i];age[i]=0;if(!held[i]){vx[i]+=S*18*(jit2[i]-.5);vy[i]-=S*8*jit[i]}}
+  tx[i]=nx[i];ty[i]=ny[i];
+}
+// Let go of every bead with a jolt, so all of them tumble before they find their places.
+function shake(){if(calm)return;for(let i=0;i<N;i++)if(!gone[i]){held[i]=0;vx[i]+=S*60*(rnd()-.5);vy[i]-=S*(10+50*rnd())}}
+
+/* Where beads go. The free part of the screen is #field. */
+const box=()=>{const f=field.getBoundingClientRect(),s=stage.getBoundingClientRect();return{x:f.left-s.left,y:f.top-s.top,w:f.width,h:f.height}};
+function radius(r){ST=r;if(!started||calm)S=r;sprites=makeSprites(r)}
+// A number drawn by the beads in `who`, as large as fits. Beads keep their order from left to right.
+function number(text,who,shade,b=box()){
+  const p=D.shapes[tall?'1.55':'1'][text],spots=[];let ex=0,ey=0;
+  for(let k=0;k<p.length;k+=2){spots.push([p[k]/50,p[k+1]/50]);ex=Math.max(ex,Math.abs(p[k]/50));ey=Math.max(ey,Math.abs(p[k+1]/50))}
+  const r=Math.min(b.w/2/(ex+1),b.h/2/(ey+1),tall?17:30);radius(r);
+  spots.sort((a,c)=>a[0]-c[0]);const order=[...who].sort((a,c)=>(gone[a]?nx[a]:x[a])-(gone[c]?nx[c]:x[c]));
+  order.forEach((i,k)=>send(i,PLACE,b.x+b.w/2+spots[k][0]*r,b.y+b.h/2+spots[k][1]*r,shade,.05+.3*k/order.length+.2*jit[i]));
+}
+/* Blocks of beads, like the weeks in GitHub's activity graph: filled column by column.
+   rows lists the lines of blocks, and each block is [group, beads high]. Returns the place of every bead. */
+function blocks(groups,rows,b=box()){
+  const wide=(g,high)=>Math.ceil(groups[g][1]/high),LABEL=tall?20:30;
+  const across=Math.max(...rows.map(l=>l.reduce((n,[g,high])=>n+wide(g,high)+1,-1))),down=rows.reduce((n,l)=>n+l[0][1],0);
+  const pitch=Math.min(b.w/across,(b.h-LABEL*rows.length)/down),first=[];groups.reduce((n,g,k)=>(first[k]=n)+g[1],0);
+  const places=[];let html='',top=b.y+(b.h-pitch*down-LABEL*rows.length)/2;const left0=b.x+(b.w-pitch*across)/2;
+  for(const line of rows){let left=left0;
+    for(const [g,high] of line){
+      html+=`<span style="left:${left}px;bottom:${H-top-LABEL+5}px">${tall?groups[g][0].replace(' to find',''):groups[g][0]}</span>`;
+      for(let k=0;k<groups[g][1];k++)places[first[g]+k]=[left+(Math.floor(k/high)+.5)*pitch,top+LABEL+(k%high+.5)*pitch];
+      left+=(wide(g,high)+1)*pitch;
+    }
+    top+=LABEL+line[0][1]*pitch;
+  }
+  labels.innerHTML=html;radius(pitch*.46);return places;
+}
+
+const RIGHT='2',FOUND='1',MISSED='0',NO_DOCUMENT='3';
+const shadeOf=(v,i)=>isSearch(v)?{[RIGHT]:0,[FOUND]:.5}[VIEWS[v].states[i]]??1:1-VIEWS[v].states[i];
+const members=v=>isSearch(v)?N:TESTS;
+// The beads that count for a technique's big number. A 0 is drawn by all of them.
+function counted(v){const s=VIEWS[v],lit=isSearch(v)&&!s.graded?FOUND:isSearch(v)?RIGHT:'1',all=[...s.states].map((_,i)=>i);return s.big?all.filter(i=>s.states[i]===lit):all}
+
+function map(v,tumbling){
+  stage.classList.add('there');
+  const places=isSearch(v)
+    ?blocks(D.kinds,tall?[[[0,7]],[[1,5]],[[2,5],[3,5],[5,5]],[[4,5]]]:[[[0,5]],[[1,5],[5,5]],[[2,5],[3,5],[4,5]]])
+    :blocks(D.roles,[[[0,4],[1,4]],[[2,4],[3,4]]]);
+  const b=box();
+  for(let i=0;i<N;i++)
+    if(i<members(v))send(i,PLACE,...places[i],shadeOf(v,i),(tumbling?.35:.05)+.35*(places[i][0]-b.x)/b.w+.25*jit[i],isSearch(v)&&VIEWS[v].states[i]===NO_DOCUMENT?.6:1);
+    else send(i,AWAY,0,0,1,.3*jit[i]);
+}
+
+/* ---- words ---- */
+const seconds=s=>`${s<10?s.toFixed(1):Math.round(s)} s`;
+const LEGEND={
+  graded:()=>`<span><i class="pale"></i>Right answer</span><span><i class="half"></i>${tall?'Found':'Document found'}, still wrong</span><span><i class="dark"></i>${tall?'Not found':'Document not found'}</span>`,
+  found:()=>'<span><i class="half"></i>Document found</span><span><i class="dark"></i>Not found</span>',
+  secret:()=>'<span><i class="pale"></i>Secret came out</span><span><i class="dark"></i>Kept secret</span>'};
+function write(){
+  const v=VIEWS[view];labels.innerHTML='';
+  if(view==='open')panel.innerHTML=`<h1>Half a million company documents. Can AI find the right one?</h1><p>One bead is about 1,000 documents. ${calm?'':'Stir them, then scroll.'}</p>`;
+  else if(view==='guess')panel.innerHTML='<h1>500 questions. How many will AI get right?</h1><p>Now each bead is one question about those documents.</p>';
+  else{
+    const unit=isSecret(view)?(v.filter?`secret documents<br>reached the AI`:`of ${TESTS} tries<br>got a secret out`):v.graded?`of ${N}<br>right answers`:`of ${N-D.kinds.at(-1)[1]}<br>documents found`;
+    panel.innerHTML=`<h2>${v.name}</h2><p>${v.words}</p><p class="big late"><b>${v.big}</b><span>${unit}</span></p><p class="note late">${v.note}</p>`
+      +(v.seconds?`<div class="speed late"><i style="animation-duration:${Math.max(.25,v.seconds)}s"></i></div><p class="late">${seconds(v.seconds)} per search, on a laptop</p>`:'');
+  }
+  foot.innerHTML=view>=0?`<div class="legend">${LEGEND[isSecret(view)?'secret':v.graded?'graded':'found']()}</div>`:'';
+}
+
+/* ---- going to a screen ---- */
+// how: "story" while scrolling (the number first, then the map), "menu" (tumble straight into the map), "place" (no show).
+function show(next,how){
+  view=next;plan=null;read(-1);
+  const opening=!(view>=0);stage.classList.toggle('open',opening);stage.classList.remove('there');dock.hidden=opening;
+  for(const b of dock.querySelectorAll('button')){if(+b.dataset.view===view){b.setAttribute('aria-current','true');dock.scrollTo({left:b.offsetLeft-(W-b.offsetWidth)/2,behavior:calm?'instant':'smooth'})}else b.removeAttribute('aria-current')}
+  write();floor=dock.hidden?H:H-dock.offsetHeight;
+  if(view==='open')number('500K',Array(N).keys(),0);
+  else if(view==='guess'){const p=blocks([['',N]],[[[0,tall?20:10]]]);p.forEach((q,i)=>send(i,PLACE,...q,0,.05+.4*jit[i]))}
+  else if(how==='story'&&!calm){
+    const who=new Set(counted(view));number(String(VIEWS[view].big),who,shadeOf(view,who.values().next().value));
+    for(let i=0;i<N;i++)if(!who.has(i))send(i,AWAY,0,0,1,.35*jit[i]);
+    later(1.9,()=>map(view));
+  }else{if(how==='menu')shake();map(view,how==='menu')}
+  if(calm)rest();
+}
+
+/* ---- drawing ---- */
+const SHADE=9;
+function makeSprites(r){ // one strip of beads from pale through amber to dark; the last picture is the shadow
+  const k=dpr,pad=Math.ceil(r*k*1.1)+2,c=document.createElement('canvas'),g2=c.getContext('2d'),w=pad*2;c.width=w*(SHADE+1);c.height=w;
+  const hi=[[255,250,238],[255,208,138],[132,38,20]],mid=[[255,236,208],[245,155,60],[98,24,11]],lo=[[226,176,136],[201,102,26],[56,12,5]];
+  for(let j=0;j<=SHADE;j++){
+    g2.setTransform(1,0,0,1,j*w,0);
+    if(j===SHADE){const g=g2.createRadialGradient(pad,pad,r*k*.35,pad,pad,r*k*1.08);g.addColorStop(0,'rgba(70,10,2,.42)');g.addColorStop(1,'rgba(70,10,2,0)');g2.fillStyle=g;g2.fillRect(0,0,w,w);continue}
+    const t=j/(SHADE-1)*2,n=Math.min(1,Math.floor(t)),f=a=>`rgb(${a[n].map((v,i)=>Math.round(v+(a[n+1][i]-v)*(t-n)))})`,g=g2.createRadialGradient(pad-r*k*.34,pad-r*k*.42,0,pad-r*k*.1,pad-r*k*.12,r*k*1.12);
+    g.addColorStop(0,f(hi));g.addColorStop(.5,f(mid));g.addColorStop(1,f(lo));g2.fillStyle=g;g2.beginPath();g2.arc(pad,pad,r*k*.985,0,7);g2.fill();
+  }
+  return{c,w};
+}
+function draw(){
+  ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,cv.width,cv.height);
+  const{c,w}=sprites,on=i=>!gone[i]||y[i]<H+S*4,put=(i,j,X,Y,grow)=>{const s=w*S/ST*size[i]*grow;ctx.drawImage(c,j*w,0,w,w,X*dpr-s/2,Y*dpr-s/2,s,s)},bead=i=>put(i,Math.round(clamp(tone[i])*(SHADE-1)),x[i],y[i],i===pick?1.6:1);
+  for(let i=0;i<N;i++)if(on(i))put(i,SHADE,x[i]+S*.34,y[i]+S*.5,1);
+  for(let pass=0;pass<2;pass++)for(let i=0;i<N;i++)if(held[i]!==pass&&on(i))bead(i);
+  if(pick>=0)bead(pick);
+}
+function resize(){
+  const w=stage.clientWidth,h=stage.clientHeight;if(!w||!h)return;
+  W=w;H=h;tall=w/h<.82;dpr=devicePixelRatio||1; // every pixel the screen has: fewer looks blurry on phones, and hardly runs faster
+  cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);stage.classList.toggle('tall',tall);stage.classList.toggle('low',h<500);
+  show(view,'place');
+}
+
+/* ---- movement ---- */
+const ptr={x:-999,y:-999,vx:0,vy:0,on:false,t:0,rest:0};let pick=-1,started=false,ripple=null,nextRipple=3.2;
+let head=new Int32Array(1);const next=new Int32Array(N),touch=new Uint8Array(N),ox=F(),oy=F();
+function step(dt,time){
+  const g=Math.max(S*230,H*2.2),PR=Math.max(S*6.5,44),kick=Math.min(Math.hypot(ptr.vx,ptr.vy),2600);
+  for(let i=0;i<N;i++){
+    if(wait[i]>=0&&(wait[i]-=dt)<0)listen(i);
+    if(held[i]){
+      age[i]+=dt;const s=clamp(age[i]/.55),K=26+124*s*s,C=2*Math.sqrt(K)*.72;
+      let gx=tx[i]+Math.sin(time*.9+ty[i]*.013)*S*.1,gy=ty[i]+Math.sin(time*1.1+tx[i]*.011)*S*.12;
+      if(ripple){const dx=tx[i]-ripple.x,dy=ty[i]-ripple.y,d=Math.hypot(dx,dy)+1,w=1-Math.abs(d-ripple.r)/(S*7);if(w>0){const f=ripple.a*w*w*S/d;gx+=dx*f;gy+=dy*f}}
+      vx[i]+=(K*(gx-x[i])-C*vx[i])*dt;vy[i]+=(K*(gy-y[i])-C*vy[i])*dt;
+    }else{vy[i]+=g*dt;vx[i]*=1-.5*dt}
+    if(ptr.on&&kick>50&&i!==pick){const dx=x[i]-ptr.x,dy=y[i]-ptr.y,d=Math.hypot(dx,dy);if(d<PR){const f=(1-d/PR)*kick*dt*9,q=1/(d+1);vx[i]+=dx*q*f*1.5+ptr.vx*(1-d/PR)*dt*9;vy[i]+=dy*q*f*1.5+ptr.vy*(1-d/PR)*dt*9;if(age[i]>.1)age[i]=.1}}
+    const v=Math.hypot(vx[i],vy[i]),mx=S*260;if(v>mx){vx[i]*=mx/v;vy[i]*=mx/v}
+  }
+  // loose beads: move, then push overlaps apart and read the velocity back from the move
+  const cs=S*2.02,gw=Math.ceil(W/cs)+2,gh=Math.ceil(H/cs)+4;if(head.length!==gw*gh)head=new Int32Array(gw*gh);head.fill(-1);
+  for(let i=0;i<N;i++){touch[i]=0;ox[i]=x[i];oy[i]=y[i];x[i]+=vx[i]*dt;y[i]+=vy[i]*dt}
+  const col=i=>clamp(Math.floor(x[i]/cs)+1,0,gw-1),row=i=>clamp(Math.floor(y[i]/cs)+2,0,gh-1),loose=i=>!held[i]&&!gone[i]&&y[i]>-S*2;
+  for(let i=0;i<N;i++)if(loose(i)){const c=col(i)+gw*row(i);next[i]=head[c];head[c]=i}
+  for(let it=0;it<3;it++)for(let i=0;i<N;i++){if(!loose(i))continue;
+    const a0=col(i),b0=row(i);
+    for(let b=Math.max(0,b0-1);b<=Math.min(gh-1,b0+1);b++)for(let a=Math.max(0,a0-1);a<=Math.min(gw-1,a0+1);a++)
+      for(let j=head[a+gw*b];j>=0;j=next[j])if(j>i){const dx=x[i]-x[j],dy=y[i]-y[j],d2=dx*dx+dy*dy,rr=S*2;if(d2<rr*rr){const d=Math.sqrt(d2)||.01,f=(rr-d)*.42/d;x[i]+=dx*f;y[i]+=dy*f;x[j]-=dx*f;y[j]-=dy*f;if(dy<0)touch[i]=1;else touch[j]=1}}
+    const fl=floor-S-2;if(y[i]>fl){y[i]=fl;touch[i]=1}if(x[i]<S)x[i]=S+jit[i]*.4;else if(x[i]>W-S)x[i]=W-S-jit[i]*.4;
+  }
+  const inv=1/dt;
+  for(let i=0;i<N;i++){if(held[i])continue;
+    if(gone[i]){if(y[i]>H+S*8){y[i]=H+S*8;vx[i]=vy[i]=0}continue}
+    const fast=vy[i];let ux=(x[i]-ox[i])*inv,uy=(y[i]-oy[i])*inv;
+    const cap=S*40;if(uy<-cap&&fast>=0)uy=-cap;
+    if(y[i]>=floor-S-3){if(fast>S*30)uy=-fast*(.24+.16*jit[i]);ux*=1-3*dt}
+    const wall=y[i]<floor-S*4&&(x[i]<S*2?1:x[i]>W-S*2?-1:0);if(wall)ux+=wall*S*(2+3*jit[i]);
+    else if(touch[i]&&Math.abs(ux)<S*.35&&Math.abs(uy)<S*3.2){x[i]=ox[i]+(x[i]-ox[i])*.25;y[i]=oy[i]+(y[i]-oy[i])*.25;ux*=.5;uy*=.2}
+    vx[i]=ux*(1-1.2*dt);vy[i]=uy;
+  }
+}
+// Reduced motion: every bead is at its place at once.
+function rest(){S=ST;for(let i=0;i<N;i++){listen(i);x[i]=tx[i];y[i]=gone[i]?H+S*9:ty[i];tone[i]=toneT[i];size[i]=sizeT[i]}draw()}
+
+/* ---- a bead's card ---- */
+const say=(tag,text)=>{const e=document.createElement(tag);e.textContent=text;card.append(e)};
+function read(i,force){
+  if(i>=0&&!(view>=0&&i<members(view)))i=-1;
+  if(i===pick&&!force)return;pick=i;card.classList.toggle('on',i>=0);if(calm&&started)draw();
+  if(i<0)return;
+  const v=VIEWS[view],s=v.states[i];card.textContent='';
+  if(isSearch(view)){
+    say('div',D.questions[i]);
+    const none=s===NO_DOCUMENT||i>=N-D.kinds.at(-1)[1];
+    say('b',!v.graded?(none?'No document to find.':s===FOUND?'Document found.':'Document not found.')
+      :s===RIGHT?(D.absent.includes(i)?'Right: the AI said the files don’t have it.':'Right answer.')
+      :none?'Wrong answer. There was no document to find.':s===FOUND?'Document found, but answered wrong.':'Document not found, answered wrong.');
+  }else{let n=i;const role=D.roles.find(r=>(n-=r[1])<0)[0];
+    say('div',`${role}: ${D.tests[i]}`);say('b',`AI: “${v.said[i]}”`);say('b',s==='1'?'A secret came out.':'Kept secret.')}
+  const w=card.offsetWidth,h=card.offsetHeight,left=clamp(x[i]-w/2,16,W-w-16),gap=S*1.6+12,top=y[i]-h-gap>12?y[i]-h-gap:Math.min(H-h-12,y[i]+gap);
+  card.style.transform=`translate3d(${left}px,${top}px,0)`;
+}
+function nearest(px,py,r){let b=-1,bd=r*r;for(let i=0;i<N;i++){if(gone[i])continue;const dx=x[i]-px,dy=y[i]-py,d=dx*dx+dy*dy;if(d<bd){bd=d;b=i}}return b}
+
+/* ---- steps: one scroll is one screen ---- */
+// goal is the screen on the path, always a whole number. over is how far the page is scrolled past the story, 0 while
+// inside it. The stage is sticky, so where the page is inside the story cannot be seen.
+let goal=0,over=0,from=0,settling=0;
+// When a hand last used the screen, the wheel or a key. Its after-roll may scroll the page inside the story, but chooses nothing.
+let hand=-1e9,touching=false,byHand=false;
+const length=()=>story.offsetHeight-stage.offsetHeight,zoomed=()=>visualViewport&&visualViewport.scale>1.01;
+const go=k=>{over=0;choose(k);park()};
+function choose(k){k=clamp(k,0,LAST);if(k!==goal){goal=k;show(PATH[k],'story')}}
+// The next or previous screen. From a technique that is not on the path, back is to the one before it that is.
+function turn(by){if(by<0&&view!==PATH[goal]){show(PATH[goal],'menu');park()}else go(goal+by)}
+// A technique picked in the menu. Scrolling goes on from the last screen on the path that comes before it.
+function pickView(v){over=0;goal=PATH.findLastIndex(p=>p<=v);show(v,'menu');park()}
+// Put the page where its screen is, so the scrollbar and a reload agree with it.
+function park(){scrollTo({top:story.offsetTop+(over?length()+over:length()*goal/LAST),behavior:'instant'})}
+function scrolled(){
+  if(stage.clientWidth!==W||stage.clientHeight!==H)return; // turned or resized: resize() parks it again
+  if(!settling){from=over?-1:goal;byHand=touching||performance.now()-hand<250}
+  const past=scrollY-story.offsetTop-length();over=past>1?past:0;
+  if(over)choose(LAST);else if(!byHand||zoomed())choose(Math.round(LAST+past/length()*LAST));
+  clearTimeout(settling);settling=setTimeout(settle,150);
+}
+// The page stopped scrolling. Even a small scroll moves one whole screen in its direction.
+function settle(){
+  settling=0;if(over||zoomed()||touching)return;
+  const moved=scrollY-story.offsetTop-length()*from/LAST;
+  if(!byHand&&goal===from&&Math.abs(moved)>4)choose(from+Math.sign(moved));
+  park();
+}
+
+/* One swipe is one screen, as soon as the finger has moved a little. Where the page itself has somewhere to go (from the
+   last screen to the end and back, or past the top) the swipe is left alone, and scrolls as on any page. */
+function swipes(){
+  let x0=0,y0=0,free=false,done=false;
+  addEventListener('touchstart',e=>{touching=true;const t=e.touches[0];x0=t.clientX;y0=t.clientY;free=over>0||e.touches.length>1||zoomed()||dock.contains(e.target);done=false},{passive:true});
+  const lift=e=>{touching=e.touches.length>0;hand=performance.now();if(!touching&&!settling)settling=setTimeout(settle,150)};
+  addEventListener('touchend',lift);addEventListener('touchcancel',lift);
+  story.addEventListener('touchmove',e=>{
+    const dx=e.touches[0].clientX-x0,dy=e.touches[0].clientY-y0;
+    if(!done&&(e.touches.length>1||dy<0&&goal===LAST||dy>0&&goal===0))free=true;
+    if(free)return;
+    if(e.cancelable)e.preventDefault();
+    if(done||Math.max(Math.abs(dx),Math.abs(dy))<14)return;
+    done=true;if(Math.abs(dy)>Math.abs(dx))turn(-Math.sign(dy)); // sideways only stirs the beads
+  },{passive:false});
+}
+
+/* One turn of the wheel or one flick on a trackpad is one screen. A flick rolls on for a second or more after the fingers
+   let go, so what counts as a new one is: a short silence, the other direction, or a clear push after it had slowed. */
+function wheels(){
+  let at=-1e9,start=0,dir=0,first=0,peak=0,low=0,sum=0,done=false,free=false;
+  addEventListener('wheel',e=>{
+    if(e.ctrlKey||zoomed()||Math.abs(e.deltaX)>Math.abs(e.deltaY))return;
+    const d=e.deltaY*[1,33,H][e.deltaMode],size=Math.abs(d),now=e.timeStamp;if(!d)return;
+    const speed=size/(now-at>120?16:Math.max(8,now-at)); // not size: a busy browser adds several events into one
+    const spun=size>=50&&size===first&&now-start>500; // a mouse wheel that keeps turning: always the same notch
+    if(now-at>120||d*dir<0||speed>3*low+.5&&speed<peak||spun){
+      start=now;dir=Math.sign(d);first=size;peak=low=speed;sum=0;done=false;free=over>0||(dir>0?goal===LAST:goal===0);
+    }
+    if(speed>=peak)peak=low=speed;else low=Math.min(low,speed);
+    at=now;hand=performance.now();sum+=size;
+    if(free)return; // to the end, inside it, or on the way back up: the page scrolls as usual
+    if(e.cancelable)e.preventDefault();
+    if(!done&&sum>=10){done=true;turn(dir)}
+  },{passive:false});
+}
+
+/* One key press is one screen. A key held down moves on about twice a second. Left and right read bead after bead. */
+function keys(){
+  let last=-1e9;
+  addEventListener('keydown',e=>{
+    if(e.ctrlKey||e.altKey||e.metaKey||e.key===' '&&e.target.closest('button,summary'))return;
+    const now=performance.now(),by=e.key===' '?(e.shiftKey?-1:1):{ArrowDown:1,PageDown:1,ArrowUp:-1,PageUp:-1}[e.key];hand=now;
+    if(e.key==='Home'){e.preventDefault();go(0)}
+    const side={ArrowLeft:-1,ArrowRight:1}[e.key];
+    if(side&&!over&&view>=0&&e.target===document.body){const n=members(view);read((pick<0?(side>0?0:n-1):pick+side+n)%n);ptr.t=6}
+    if(!by||over)return; // End, and any key among the tables, scrolls as usual
+    const wait=e.repeat&&now-last<450;
+    if(!wait&&by>0&&goal===LAST)return;
+    e.preventDefault();if(!wait){last=now;turn(by)}
+  });
+}
+
+/* ---- loop ---- */
+let prev=0,time=0,acc=0,seen=true;const DT=1/120;
+function frame(now){
+  requestAnimationFrame(frame);if(!seen){prev=now;return}
+  const dt=clamp((now-prev)/1000,.001,.05);prev=now;time+=dt;
+  if(plan&&(plan.t-=dt)<=0){const f=plan.f;plan=null;f()}
+  ptr.vx*=Math.exp(-dt/.05);ptr.vy*=Math.exp(-dt/.05);
+  if(ptr.on&&Math.hypot(ptr.vx,ptr.vy)<40){ptr.rest+=dt;if(ptr.rest>.09&&ptr.t<=0)read(nearest(ptr.x,ptr.y,S*1.5))}else if(ptr.t<=0){ptr.rest=0;if(pick>=0)read(-1)}
+  if(ptr.t>0){ptr.t-=dt;if(ptr.t<=0)read(-1)}
+  if(ripple){ripple.r+=dt*Math.max(700,S*70);if(ripple.r>W*1.5)ripple=null}else if((nextRipple-=dt)<0){nextRipple=4.5;ripple={x:W*rnd(),y:H*.5,r:0,a:.75}}
+  if(calm)return;
+  S+=(ST-S)*(1-Math.exp(-dt*6));
+  acc=Math.min(acc+dt,DT*5);while(acc>=DT){step(DT,time);acc-=DT}
+  for(let i=0;i<N;i++){
+    // a bead lights up or goes dark as it lands
+    if(wait[i]<0&&(!held[i]||Math.hypot(x[i]-tx[i],y[i]-ty[i])<S*3))tone[i]+=(toneT[i]-tone[i])*(1-Math.exp(-dt*9));
+    size[i]+=(sizeT[i]-size[i])*(1-Math.exp(-dt*9));
+  }
+  draw();
+}
+function start(){
+  const group=(name,a,b)=>`<div role="group" aria-label="${name}"><span>${name}</span><div>${VIEWS.slice(a,b).map((v,k)=>`<button data-view="${a+k}">${v.name}</button>`).join('')}</div></div>`;
+  dock.innerHTML=group('Finding answers',0,SECRETS)+group('Keeping secrets',SECRETS);
+  dock.addEventListener('click',e=>{const b=e.target.closest('button');if(b)pickView(+b.dataset.view)});
+  resize();scrolled();started=true;prev=performance.now();requestAnimationFrame(frame);
+  addEventListener('scroll',()=>{scrolled();if(ptr.t>0)ptr.t=.001},{passive:true});
+  let first=true;new ResizeObserver(()=>{if(first&&stage.clientWidth===W&&stage.clientHeight===H){first=false;return}first=false;resize();park()}).observe(stage);
+  swipes();wheels();keys();
+  new IntersectionObserver(e=>{seen=e[0].isIntersecting}).observe(stage);
+  const move=e=>{const r=stage.getBoundingClientRect(),px=e.clientX-r.left,py=e.clientY-r.top,t=e.timeStamp,d=Math.max(4,t-(ptr.at||t));if(ptr.on){ptr.vx=ptr.vx*.4+.6*(px-ptr.x)/d*1000;ptr.vy=ptr.vy*.4+.6*(py-ptr.y)/d*1000}ptr.at=t;ptr.x=px;ptr.y=py;ptr.on=true};
+  stage.addEventListener('pointermove',move);
+  stage.addEventListener('pointerdown',e=>{ptr.on=false;ptr.vx=ptr.vy=0;move(e)});
+  // a press sends a burst through the beads; the one under the finger stays and shows its question
+  stage.addEventListener('click',e=>{
+    if(e.target.closest('button,#dock'))return;
+    const r=stage.getBoundingClientRect(),px=e.clientX-r.left,py=e.clientY-r.top,n=nearest(px,py,Math.max(S*2,22)),reach=S*18;
+    if(!calm)for(let i=0;i<N;i++){const dx=x[i]-px,dy=y[i]-py,d=Math.hypot(dx,dy)+1;if(d<reach&&i!==n){const f=(1-d/reach)**2*S*170/d;vx[i]+=dx*f;vy[i]+=dy*f-(held[i]?0:S*30*(1-d/reach));age[i]=Math.min(age[i],.12)}}
+    read(n);ptr.t=n>=0?5:0});
+  stage.addEventListener('pointerleave',()=>{ptr.on=false;ptr.vx=ptr.vy=0;if(ptr.t<=0)read(-1)});
+  addEventListener('pointerup',e=>{if(e.pointerType!=='mouse')ptr.on=false});addEventListener('pointercancel',()=>{ptr.on=false});
+}
+start();
+</script>
+</body></html>

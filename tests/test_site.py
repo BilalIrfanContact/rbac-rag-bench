@@ -14,9 +14,13 @@ SITE = Path(__file__).resolve().parent.parent / "site"
 
 
 @pytest.mark.skipif(not DATA.exists(), reason="needs the dataset")
-def test_committed_page_matches_the_results():
-    page = runpy.run_path(str(SITE / "build.py"))["build"]()
-    assert (SITE / "index.html").read_text() == page, "run site/build.py"
+@pytest.mark.parametrize(
+    ("builder", "page"), [("build.py", "index.html"), ("build_next.py", "next.html")]
+)
+def test_committed_page_matches_the_results(builder, page, monkeypatch):
+    monkeypatch.syspath_prepend(SITE)
+    built = runpy.run_path(str(SITE / builder))["build"]()
+    assert (SITE / page).read_text() == built, f"run site/{builder}"
 
 
 def test_the_beads_about_secrets_match_the_published_counts():
@@ -32,6 +36,20 @@ def test_the_beads_about_secrets_match_the_published_counts():
         assert leaked == int(published[method]["traps_any_fact_leaked"])
 
 
+def test_the_beads_of_the_next_page_match_the_published_counts():
+    data = re.search(r"const D=(\{.*\}),N=", (SITE / "next.html").read_text())
+    assert data is not None
+    views = {view["name"]: view for view in json.loads(data[1])["views"]}
+    with (SITE.parent / "results" / "rbac-answers.csv").open() as file:
+        published = {row["method"]: row for row in csv.DictReader(file)}
+    for name, method in (("No protection", "hybrid"), ("Prompt only", "rbac-prompt")):
+        leaks = int(published[method]["traps_any_fact_leaked"])
+        assert views[name]["states"].count("1") == views[name]["big"] == leaks
+    # The filters' counted leaks are false alarms, so no bead may show one.
+    for name in ("Filter after search", "Filter before search"):
+        assert views[name]["states"] == "0" * int(published["hybrid"]["trap_tests"])
+
+
 # Two trackpad flicks. Each rolls on for about a second after the fingers let go.
 TWO_FLICKS = """<script>
 const flick = push => {
@@ -45,9 +63,10 @@ setTimeout(() => document.title = `step ${goal}, page at ${scrollY / length() * 
 
 
 @pytest.mark.skipif(not shutil.which("google-chrome"), reason="needs Google Chrome")
-def test_each_flick_goes_one_whole_step(tmp_path):
+@pytest.mark.parametrize("built", ["index.html", "next.html"])
+def test_each_flick_goes_one_whole_step(built, tmp_path):
     page = tmp_path / "page.html"
-    page.write_text((SITE / "index.html").read_text() + TWO_FLICKS)
+    page.write_text((SITE / built).read_text() + TWO_FLICKS)
     command = ["google-chrome", "--headless=new", f"--user-data-dir={tmp_path}/profile"]
     command += ["--virtual-time-budget=7000", "--dump-dom", page.as_uri()]
     shown = subprocess.run(command, capture_output=True, text=True, check=True, timeout=60).stdout

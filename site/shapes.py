@@ -16,6 +16,7 @@ from pathlib import Path
 
 import numpy as np
 from build import SITE, secrets_story, story
+from build_next import numbers
 from scipy.ndimage import distance_transform_edt, maximum_filter
 from scipy.spatial import cKDTree
 
@@ -109,7 +110,7 @@ def spread(mask: np.ndarray, count: int) -> np.ndarray:
 
 
 def main() -> None:
-    beads = {text: int(flags.sum()) for text, flags in story() + secrets_story()}
+    beads = {text: int(flags.sum()) for text, flags in story() + secrets_story()} | numbers()
     jobs = [(text, stretch) for stretch in STRETCHES for text in beads]
     shapes: dict[str, dict[str, list]] = {stretch: {} for stretch in STRETCHES}
     drawn = draw([(text, "1" if beads[text] < FEW else stretch) for text, stretch in jobs])

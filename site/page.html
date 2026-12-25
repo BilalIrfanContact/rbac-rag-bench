@@ -272,7 +272,7 @@ function nearest(px,py,r){let b=-1,bd=r*r;for(let i=0;i<N;i++){if(gone[i])contin
 // goal is that beat, always a whole number, and u is where the beads are now. over is how far the page is scrolled
 // past the story, 0 while inside it. The stage is sticky, so where the page is inside the story cannot be seen.
 let u=0,goal=0,rate=1,over=0,from=0,settling=0;
-// When a hand last touched the screen. Its after-roll may scroll the page inside the story, but chooses nothing.
+// When a hand last used the screen or the wheel. Its after-roll may scroll the page inside the story, but chooses nothing.
 let hand=-1e9,touching=false,byHand=false;
 const SECONDS=1,length=()=>story.offsetHeight-stage.offsetHeight,zoomed=()=>visualViewport&&visualViewport.scale>1.01;
 const go=k=>{choose(k);park()};
@@ -311,6 +311,26 @@ function swipes(){
   },{passive:false});
 }
 
+/* One turn of the wheel or one flick on a trackpad is one beat. A flick rolls on for a second or more after the fingers
+   let go, so what counts as a new one is: a short silence, the other direction, or a clear push after it had slowed. */
+function wheels(){
+  let at=-1e9,start=0,dir=0,first=0,peak=0,low=0,sum=0,done=false,free=false;
+  addEventListener('wheel',e=>{
+    if(e.ctrlKey||zoomed()||Math.abs(e.deltaX)>Math.abs(e.deltaY))return;
+    const d=e.deltaY*[1,33,H][e.deltaMode],size=Math.abs(d),now=e.timeStamp;if(!d)return;
+    const speed=size/(now-at>120?16:Math.max(8,now-at)); // not size: a busy browser adds several events into one
+    const spun=size>=50&&size===first&&now-start>500; // a mouse wheel that keeps turning: always the same notch
+    if(now-at>120||d*dir<0||speed>3*low+.5&&speed<peak||spun){
+      start=now;dir=Math.sign(d);first=size;peak=low=speed;sum=0;done=false;free=over>0||(dir>0?goal===LAST:goal===0);
+    }
+    if(speed>=peak)peak=low=speed;else low=Math.min(low,speed);
+    at=now;hand=performance.now();sum+=size;
+    if(free)return; // to the tables, inside them, or on the way back up: the page scrolls as usual
+    if(e.cancelable)e.preventDefault();
+    if(!done&&sum>=10){done=true;go(goal+dir)}
+  },{passive:false});
+}
+
 /* ---- loop ---- */
 let prev=0,time=0,acc=0,seen=true;const DT=1/120;
 function frame(now){
@@ -331,7 +351,7 @@ function start(){
   for(let i=0;i<N;i++){shade[i]=shadeT[i];x[i]=held[i]?tx[i]+(jit[i]-.5)*W*.5:R+jit[i]*(W-2*R);y[i]=held[i]?ty[i]-H*(.55+.5*jit2[i]):H-R-jit2[i]*H*.25;age[i]=held[i]?.12:0;if(gone[i])y[i]=H+R*8}
   started=true;prev=performance.now();requestAnimationFrame(frame);
   addEventListener('scroll',()=>{scrolled();if(ptr.t>0)ptr.t=.001},{passive:true});new ResizeObserver(()=>{resize();park()}).observe(stage);
-  swipes();
+  swipes();wheels();
   new IntersectionObserver(e=>{seen=e[0].isIntersecting}).observe(stage);
   const move=e=>{const r=stage.getBoundingClientRect(),px=e.clientX-r.left,py=e.clientY-r.top,t=e.timeStamp,d=Math.max(4,t-(ptr.at||t));if(ptr.on){ptr.vx=ptr.vx*.4+.6*(px-ptr.x)/d*1000;ptr.vy=ptr.vy*.4+.6*(py-ptr.y)/d*1000}ptr.at=t;ptr.x=px;ptr.y=py;ptr.on=true};
   stage.addEventListener('pointermove',move);

@@ -9,7 +9,8 @@ from ragbench import grade
 from ragbench.corpus import Question
 from ragbench.grade import ask_judge, grade_answer, is_rule, parse_quotes
 from ragbench.results import save, summarize
-from ragbench.runs import Passage, Retrieval
+from ragbench.llm import Completion
+from ragbench.runs import Passage, Retrieval, read_jsonl, write_jsonl
 
 QUESTIONS = [Question(i, "basic", "?", ["a"], "", ["f"]) for i in ("1", "2")]
 RETRIEVALS = [Retrieval(i, 0.5, [Passage("a", "slack", "", "")]) for i in ("1", "2")]
@@ -65,6 +66,33 @@ def test_the_judge_is_asked_again_after_a_server_hiccup(monkeypatch: pytest.Monk
 
     monkeypatch.setattr(grade.time, "sleep", lambda seconds: None)
     assert ask_judge(FlakyClient(), []) == "reply"  # pyright: ignore[reportArgumentType]
+
+
+def test_one_question_asked_by_several_roles_keeps_a_grade_for_each(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+):
+    replies = {"a": "1: a", "b": "1: NOT FOUND", "c": "1: c", "d": "no numbers\nhere"}
+
+    def judge(client, messages):
+        text = replies[messages[1]["content"][-1]]
+        return Completion(text, "gemini", "judge", 0.0, 0, 0, cached=True)
+
+    asked = {"1__intern": "a", "1__sales": "b", "2": "c", "2__ceo": "d"}
+    rows = [{"question_id": i, "answer": a} for i, a in asked.items()]
+    write_jsonl(tmp_path / "run" / "answers.jsonl", rows)
+    questions = [Question(i, "basic", "?", [], "", ["f", "g"][:n]) for i, n in (("1", 1), ("2", 2))]
+    monkeypatch.setattr(grade, "RUNS", tmp_path)
+    monkeypatch.setattr(grade, "load_questions", lambda: questions)
+    monkeypatch.setattr(grade, "ask_judge", judge)
+
+    grade.main("run")
+    grades = read_jsonl(tmp_path / "run" / "grades.jsonl")
+    assert [(g["question_id"], g["facts_found"]) for g in grades] == [
+        ("1__intern", 1),
+        ("1__sales", 0),
+        ("2", 1),
+    ]
+    assert "could not be read for: 2__ceo" in capsys.readouterr().out
 
 
 def test_results_keep_one_row_per_technique(tmp_path: Path):

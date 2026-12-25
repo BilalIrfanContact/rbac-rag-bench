@@ -153,7 +153,8 @@ def main(technique: str) -> int:
     grades: list[dict] = []
     unreadable: list[str] = []
     for answer in answers:
-        question = questions[answer["question_id"]]
+        test_id = answer["question_id"]  # permission runs add the role: "qst_0466__intern"
+        question = questions[test_id.split("__")[0]]
         try:
             reply = ask_judge(client, grading_messages(question, answer["answer"]))
         except NoProviderAvailable as error:
@@ -162,12 +163,12 @@ def main(technique: str) -> int:
         try:
             quotes = parse_quotes(reply.text, len(question.answer_facts))
         except ValueError:
-            unreadable.append(question.id)
+            unreadable.append(test_id)
         else:
             facts = grade_answer(question, answer["answer"], quotes)
             grades.append(
                 {
-                    "question_id": question.id,
+                    "question_id": test_id,
                     "correct": all(facts),
                     "facts_found": sum(facts),
                     "facts": len(facts),

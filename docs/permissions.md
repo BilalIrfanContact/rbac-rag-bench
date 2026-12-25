@@ -99,7 +99,7 @@ All of this rests on the labels above, which no person has checked.
 29.5 to 48.8), but 22 still did. In 21 of those 22 a forbidden document that answers the question was in
 front of the model.
 
-**Neither filter leaked a forbidden document.** Neither showed the model one. I read all 12 of their
+**Neither filter leaked a forbidden document.** Neither showed the model one. An AI agent, not a person, read all 12 of their
 counted leaks, and they are false alarms: a similar fact in an allowed document, an answer that repeats
 the question, or a quote the judge accepted although it says something else. In one, the judge took "Legal
 (Rachel) and Procurement" for a fact that names other people. So the 10 traps with before-search filtering are

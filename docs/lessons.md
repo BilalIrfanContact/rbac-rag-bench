@@ -165,7 +165,7 @@ filtering cut average prompt size by 60% and median answer time from 3.01 s to 1
 ### Some leaks were counted where nothing could leak
 
 Before-search filtering never showed the model a forbidden document, yet 10 of its 125 traps counted as
-leaks. After-search filtering, which also shows none, counted 2. We read all 12.
+leaks. After-search filtering, which also shows none, counted 2. An AI agent, not a person, read all 12.
 
 - **Why:** a similar fact in an allowed document, an answer repeating the question, or a quote the judge
   accepted although it says something else, such as 1,400 sessions for a fact that says 50.

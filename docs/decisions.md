@@ -383,3 +383,10 @@ answers on Colab. Nothing is graded until I say so.
 - **Same as before:** hybrid's search and settings, the model and 10 passages. Only the permission check
   is new.
 - **Tools:** Colab is run from its command line tool, and files move through Drive with rclone.
+
+## 2026-12-25: Removing passages after the search gets answers too
+
+I approved 250 more answers, on the same 250 tests, so all four ways can be compared on answers and not
+only on search. Nothing is graded yet.
+
+- **Replaces:** new answers for the prompt and before-search methods only.

@@ -134,6 +134,7 @@ h2{font-size:clamp(28px,min(3.3vw,7vh),56px)}
 .charts button i{margin-left:6px;font-size:15px}
 .charts svg{grid-column:1/-1;width:100%;margin-top:7px;overflow:visible}
 .charts .legend{justify-content:flex-start}
+.charts .ring{border:2.5px solid #f59b3c}
 .charts .dark{background:#8a5545;transform:scale(.4)}
 .lessons{display:grid;grid-template-columns:repeat(3,1fr);gap:32px clamp(24px,4vw,64px);list-style:none;padding:0;margin:clamp(56px,8vw,110px) 0}
 .lessons b{display:block;font-weight:800;font-size:clamp(26px,2.5vw,38px);line-height:1.08;letter-spacing:-.02em;text-wrap:balance;margin-bottom:12px}
@@ -169,6 +170,7 @@ footer{margin-top:64px;font-size:20px;font-weight:700}
 <radialGradient id="g-half" cx=".33" cy=".29" r=".75"><stop stop-color="#ffd08a"/><stop offset=".5" stop-color="#f59b3c"/><stop offset="1" stop-color="#c9661a"/></radialGradient>
 <pattern id="pale" width="2" height="2" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".92" fill="url(#g-pale)"/></pattern>
 <pattern id="half" width="2" height="2" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".92" fill="url(#g-half)"/></pattern>
+<pattern id="ring" width="2" height="2" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".72" fill="none" stroke="#f59b3c" stroke-width=".32"/></pattern>
 <pattern id="hole" width="2" height="2" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".26" fill="#8a5545"/></pattern>
 </defs></svg>
 <h2>All 11, side by side</h2>
@@ -176,7 +178,7 @@ footer{margin-top:64px;font-size:20px;font-weight:700}
 <div class="charts">
 <div><h3>Finding answers</h3><ul>
 {{search_chart}}
-</ul><div class="legend"><span><i class="pale"></i>Right answer</span><span><i class="half"></i>Document found, still wrong</span><span><i class="dark"></i>The rest</span></div>
+</ul><div class="legend"><span><i class="pale"></i>Right answer</span><span><i class="half"></i>Document found, still wrong</span>{{not_run}}<span><i class="dark"></i>The rest</span></div>
 <p class="legend">Gaps under about {{chance}} right answers can be chance.</p></div>
 <div><h3>Keeping secrets</h3><ul>
 {{secret_chart}}

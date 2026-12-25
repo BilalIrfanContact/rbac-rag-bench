@@ -134,6 +134,7 @@ h2{font-size:clamp(28px,min(3.3vw,7vh),56px)}
 .charts button i{margin-left:6px;font-size:15px}
 .charts svg{grid-column:1/-1;width:100%;margin-top:7px;overflow:visible}
 .charts .legend{justify-content:flex-start}
+.charts .ring{border:2.5px solid #f59b3c}
 .charts .dark{background:#8a5545;transform:scale(.4)}
 .lessons{display:grid;grid-template-columns:repeat(3,1fr);gap:32px clamp(24px,4vw,64px);list-style:none;padding:0;margin:clamp(56px,8vw,110px) 0}
 .lessons b{display:block;font-weight:800;font-size:clamp(26px,2.5vw,38px);line-height:1.08;letter-spacing:-.02em;text-wrap:balance;margin-bottom:12px}
@@ -169,6 +170,7 @@ footer{margin-top:64px;font-size:20px;font-weight:700}
 <radialGradient id="g-half" cx=".33" cy=".29" r=".75"><stop stop-color="#ffd08a"/><stop offset=".5" stop-color="#f59b3c"/><stop offset="1" stop-color="#c9661a"/></radialGradient>
 <pattern id="pale" width="2" height="2" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".92" fill="url(#g-pale)"/></pattern>
 <pattern id="half" width="2" height="2" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".92" fill="url(#g-half)"/></pattern>
+<pattern id="ring" width="2" height="2" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".72" fill="none" stroke="#f59b3c" stroke-width=".32"/></pattern>
 <pattern id="hole" width="2" height="2" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".26" fill="#8a5545"/></pattern>
 </defs></svg>
 <h2>All 11, side by side</h2>
@@ -176,13 +178,13 @@ footer{margin-top:64px;font-size:20px;font-weight:700}
 <div class="charts">
 <div><h3>Finding answers</h3><ul>
 <li><button data-view="0"><span><b>Vector search</b> <i>Finds passages with similar meaning</i></span><span><b>80</b> right</span><svg viewBox="0 0 100 2" aria-hidden="true"><path fill="url(#hole)" d="M50 0H100V2H50z"/><path fill="url(#half)" d="M16 0H50V2H16z"/><path fill="url(#pale)" d="M0 0H16V2H0z"/></svg></button></li>
-<li><button data-view="1"><span><b>Keyword search</b> <i>Finds the exact same words</i></span><span>answers not run</span><svg viewBox="0 0 100 2" aria-hidden="true"><path fill="url(#hole)" d="M68 0H100V2H68z"/><path fill="url(#half)" d="M0 0H68V2H0z"/><path fill="url(#pale)" d="M0 0H0V2H0z"/></svg></button></li>
+<li><button data-view="1"><span><b>Keyword search</b> <i>Finds the exact same words</i></span><span>answers not run</span><svg viewBox="0 0 100 2" aria-hidden="true"><path fill="url(#hole)" d="M68 0H100V2H68z"/><path fill="url(#ring)" d="M0 0H68V2H0z"/><path fill="url(#pale)" d="M0 0H0V2H0z"/></svg></button></li>
 <li><button data-view="2"><span><b>Hybrid search</b> <i>Combines meaning and exact words</i></span><span><b>137</b> right</span><svg viewBox="0 0 100 2" aria-hidden="true"><path fill="url(#hole)" d="M72 0H100V2H72z"/><path fill="url(#half)" d="M28 0H72V2H28z"/><path fill="url(#pale)" d="M0 0H28V2H0z"/></svg></button></li>
 <li><button data-view="3"><span><b>Re-ranking</b> <i>Puts the best results first</i></span><span><b>97</b> right</span><svg viewBox="0 0 100 2" aria-hidden="true"><path fill="url(#hole)" d="M58 0H100V2H58z"/><path fill="url(#half)" d="M20 0H58V2H20z"/><path fill="url(#pale)" d="M0 0H20V2H0z"/></svg></button></li>
 <li><button data-view="4"><span><b>Hybrid + re-ranking</b> <i>Both together, our top score</i></span><span><b>140</b> right</span><svg viewBox="0 0 100 2" aria-hidden="true"><path fill="url(#hole)" d="M76 0H100V2H76z"/><path fill="url(#half)" d="M28 0H76V2H28z"/><path fill="url(#pale)" d="M0 0H28V2H0z"/></svg></button></li>
 <li><button data-view="5"><span><b>Query rewriting</b> <i>AI rewords the question first</i></span><span><b>77</b> right</span><svg viewBox="0 0 100 2" aria-hidden="true"><path fill="url(#hole)" d="M48 0H100V2H48z"/><path fill="url(#half)" d="M16 0H48V2H16z"/><path fill="url(#pale)" d="M0 0H16V2H0z"/></svg></button></li>
 <li><button data-view="6"><span><b>Contextual headers</b> <i>Names the document on passages</i></span><span><b>94</b> right</span><svg viewBox="0 0 100 2" aria-hidden="true"><path fill="url(#hole)" d="M52 0H100V2H52z"/><path fill="url(#half)" d="M18 0H52V2H18z"/><path fill="url(#pale)" d="M0 0H18V2H0z"/></svg></button></li>
-</ul><div class="legend"><span><i class="pale"></i>Right answer</span><span><i class="half"></i>Document found, still wrong</span><span><i class="dark"></i>The rest</span></div>
+</ul><div class="legend"><span><i class="pale"></i>Right answer</span><span><i class="half"></i>Document found, still wrong</span><span><i class="ring"></i>Document found, answers not run</span><span><i class="dark"></i>The rest</span></div>
 <p class="legend">Gaps under about 25 right answers can be chance.</p></div>
 <div><h3>Keeping secrets</h3><ul>
 <li><button data-view="7"><span><b>No protection</b> <i>Everyone can see everything</i></span><span><b>71</b> got out</span><svg viewBox="0 0 100 2" aria-hidden="true"><path fill="url(#hole)" d="M56 0H100V2H56z"/><path fill="url(#half)" d="M56 0H56V2H56z"/><path fill="url(#pale)" d="M0 0H56V2H0z"/></svg></button></li>

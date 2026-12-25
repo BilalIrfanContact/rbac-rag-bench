@@ -257,6 +257,8 @@ def bead_line(view: dict) -> str:
     states, total = view["states"], len(view["states"])
     lit = states.count("1" if "said" in view else str(RIGHT))
     half = 0 if "said" in view else states.count(str(FOUND))
+    # Without grades nobody knows which answers are wrong, so those beads are only outlines.
+    found_bead = "half" if view.get("graded", True) else "ring"
     lit_end, half_end = (2 * round(50 * part / total) for part in (lit, lit + half))
     if view.get("filter"):
         value = "<b>0</b> reached the AI"
@@ -268,7 +270,7 @@ def bead_line(view: dict) -> str:
         f"<span><b>{view['name']}</b> <i>{view['words']}</i></span><span>{value}</span>"
         '<svg viewBox="0 0 100 2" aria-hidden="true">'
         f'<path fill="url(#hole)" d="M{half_end} 0H100V2H{half_end}z"/>'
-        f'<path fill="url(#half)" d="M{lit_end} 0H{half_end}V2H{lit_end}z"/>'
+        f'<path fill="url(#{found_bead})" d="M{lit_end} 0H{half_end}V2H{lit_end}z"/>'
         f'<path fill="url(#pale)" d="M0 0H{lit_end}V2H0z"/></svg>'
     )
 
@@ -338,6 +340,9 @@ def build() -> str:
     after, before = (int(leaked(way).sum()) for way in FILTERS)
     values = {
         "search_chart": chart(searches, 0),
+        "not_run": ""
+        if all(view["graded"] for view in searches)
+        else '<span><i class="ring"></i>Document found, answers not run</span>',
         "secret_chart": chart(secrets, len(searches)),
         "search_table": search_table(),
         "secret_table": secret_table(),

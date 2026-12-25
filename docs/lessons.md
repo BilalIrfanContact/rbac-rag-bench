@@ -197,6 +197,19 @@ looked slow, so it always ended at a third of its sharpness. We reproduced both 
 - **Why we missed it:** the phone pictures were taken at 2 pixels per point, where nothing looks wrong.
 - **Lesson:** slow frames do not say what is slow. Check that a fallback helps, and test at 3.
 
+### Readers got stuck between two numbers
+
+The scroll position decided where every bead was, so a reader who stopped halfway saw a scattered, unreadable
+picture. Every check so far had stopped at whole steps, where it looks fine.
+
+- **Fix:** a scroll now only chooses a whole step, and the beads fly there in one second by themselves. The
+  picture is pinned while the page scrolls behind it, so the page can line itself up again without being seen.
+- **Browser snapping was not used:** a small wheel notch can snap back to where it started, and it would
+  still have tied the beads to the scroll position.
+- **The trackpad was the hard part:** one flick keeps sending scrolls for a second or more. A new flick is a
+  short silence, a change of direction, or a clear push after slowing down. It has to be measured as speed,
+  because a busy browser adds several scrolls into one, and that looked like a new push.
+
 ## Practical limits
 
 - **The re-ranker was too slow for the laptop:** 34 seconds a question, against about 0.6 on a Colab

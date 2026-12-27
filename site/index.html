@@ -264,7 +264,7 @@ footer a{display:inline-block;padding:12px 5px;margin:0 -5px;color:inherit;text-
 <a class="onward to" href="#secrets">Access control (RBAC)</a></div>
 <div data-of="secrets"><h2>How I tested this</h2>
 <div class="setup"><svg aria-hidden="true"></svg><div class="lane" aria-hidden="true"><b>Colab</b>L4 GPU</div><div class="lane" aria-hidden="true"><b>Laptop</b>i7, 16 GB RAM,<br>no GPU</div><div class="lane" aria-hidden="true"><b>Google</b>Gemini API</div><ol>
-<li class="data"><h3><span style="white-space:nowrap">EnterpriseRAG-Bench</span>, with 5 roles</h3><p>250 tests: in 125 the person may know the answer, in 125 not.</p><p class="but">No person checked which documents are secret. An AI drafted the rules, and an AI checked 50 documents.</p></li>
+<li class="data"><h3><span style="white-space:nowrap">EnterpriseRAG-Bench</span>, with 5 roles</h3><p>250 tests: in 125 the person may know the answer, in 125 not.</p><p class="but">The dataset has no access labels, so I added them with fixed rules. Not human-verified: an LLM spot check agreed on 35 of 50.</p></li>
 <li class="colab" style="--at:2/span 2"><small>Colab, L4 GPU</small><h3>Embed</h3><code>bge-small-en-v1.5</code><p>511,962 documents, in 2,321,372 chunks.</p></li>
 <li class="laptop" style="--at:3/span 3"><small>Laptop: i7, 16 GB RAM, no GPU</small><p class="guard">Pre-filtering</p><h3>Hybrid search</h3><code>BM25 (tantivy) + vectors</code><p>Merged with RRF.</p><p class="guard">Post-filtering</p><p class="but">Left nothing to read in 91 of 250 tests.</p></li>
 <li class="colab" style="--at:5/span 2"><small>Colab, L4 GPU</small><p class="guard">Prompt-based control</p><h3>Answer</h3><code>gpt-oss-20b</code><p>Reads up to 10 chunks.</p></li>
@@ -498,7 +498,7 @@ const LEGEND={
 const ENDS={
   searches:'<h2>Mix meaning with exact words.</h2><p>Hybrid search got 137 right (27.4%), vector search 80 (16.0%). Both take under half a second.</p><p class="note">Finding is not answering: the best search has a retrieval hit on 359 of 470 questions, but 28.0% accuracy.</p>',
   ways:'<h2>Hide secrets. Don’t just ask.</h2><p class="note">People who were allowed to know still got their answers about as often.</p>'};
-const UNCHECKED='<p class="fine">No person has checked which documents are secret.</p>';
+const UNCHECKED='<p class="fine">Access labels are synthetic, set by fixed rules.</p>';
 function write(){
   const v=VIEWS[view];labels.innerHTML='';
   if(view==='open')panel.innerHTML='<h1>Can AI search <span class="hidden">500K documents?</span></h1>';

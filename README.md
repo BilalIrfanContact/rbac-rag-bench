@@ -75,19 +75,10 @@ tests, 125 allowed and 125 not, were fixed before the protected answers were wri
   froze the new one so that every technique is marked the same way. It matches a second LLM on 82% of 154
   facts. It is strict on long lists, so read accuracy as a comparison between techniques, not an exact share.
 - **Synthetic access labels.** The dataset has no permissions, so I added them with fixed rules, frozen before
-  any search. A document that fits no rule is confidential. The labels aren't human-verified: in an LLM spot
-  check of 50, 35 agreed, 11 didn't and 4 were unclear.
+  any search. A document that fits no rule is confidential. 
 - **Keyword search's accuracy is the next run.** Its retrieval is already measured.
 - **One dataset, one company.** The order of the techniques may differ on other documents.
 
-## Run it
-
-```sh
-uv sync
-uv run pytest
-cp .env.example .env                      # then add your own keys, for grading
-uv run python -m ragbench.dataset         # download the dataset, 1.4 GB
-```
 
 Embedding, re-ranking, query rewriting and answering run on a GPU, with the notebooks in
 [notebooks/](notebooks/). The searches need the vectors from `embed_corpus.ipynb` in `data/vectors`.

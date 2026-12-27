@@ -116,6 +116,3 @@ PYTHONPATH=. uv run python site/build.py  # rebuild the results page from result
 - [docs/judge.md](docs/judge.md): how answers are graded, and how far to trust it
 - [docs/lessons.md](docs/lessons.md): what went wrong, and what I changed
 - [docs/decisions.md](docs/decisions.md): every decision, and what I turned down
-
-Built by Bilal Irfan: [portfolio](https://bilalirfanportfolio.online) ·
-[LinkedIn](https://www.linkedin.com/in/bilalirfancontact) · [GitHub](https://github.com/BilalIrfanContact)

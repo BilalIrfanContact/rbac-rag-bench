@@ -39,6 +39,9 @@ function whatDoesNotFit() {
       for (const e of step.children) if (box(e).right > places[i].right || box(e).bottom > places[i].bottom || e.scrollWidth > e.clientWidth + 1 && e.clientWidth > 1) say(`the words of step ${i} stick out`);
     });
     if (document.documentElement.scrollWidth > innerWidth) say("the page scrolls sideways");
+    const signature = document.querySelector("footer"), sign = box(signature);
+    if (sign.left < 0 || sign.right > innerWidth || sign.height > 50) say("the signature does not fit on its line");
+    if ([...places, box(document.querySelector(`#end [data-of=${name}] .onward`))].some(p => hit(p, sign, 0))) say("the signature is on top of something");
   };
   resize();
   for (const [name, screens] of Object.entries(PAGES)) screens.forEach((screen, at) => {

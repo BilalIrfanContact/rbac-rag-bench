@@ -182,11 +182,15 @@ h2 .more{display:inline-block;font-size:.62em;font-weight:600;letter-spacing:-.0
 @media(max-height:440px){.low #panel:has(.talk) h2+p,.low:has([data-how]) h2+p:not(.note){display:none}}
 @media(max-height:720px) and (max-width:560px){.doors{gap:10px 8px}.door{padding:9px 18px 11px;font-size:14px}.door b{font-size:18px}}
 @media(max-height:440px) and (max-width:700px){.low:not(.open) .play button,.low .play a{font-size:13px;padding:8px}}
-#end{background:var(--dark);padding:clamp(32px,5vw,64px) var(--side) 48px;position:relative;min-height:calc(100vh - var(--top))}
+#end{background:var(--dark);padding:clamp(32px,5vw,64px) var(--side) 76px;position:relative;min-height:calc(100vh - var(--top))}
 #end i{font-style:normal;color:var(--soft)}
 #end>div{max-width:1380px}
 #end h2{font-size:clamp(28px,2.2vw,38px)}
 .onward{display:inline-block;margin-top:44px;font-size:clamp(23px,1.55vw,28px);font-weight:800;white-space:nowrap;letter-spacing:-.02em;line-height:1.1;color:var(--cream);text-underline-offset:.16em;text-decoration-thickness:3px}
+/* the signature: one quiet line in the bottom corner. The links' padding makes them easy to tap. */
+footer{position:absolute;right:var(--side);bottom:6px;font-size:13.5px;font-weight:400;line-height:20px;white-space:nowrap;color:#ffefd8a6}
+footer a{display:inline-block;padding:12px 5px;margin:0 -5px;color:inherit;text-decoration:none}
+footer a:focus-visible{color:var(--cream);text-decoration:underline;text-underline-offset:3px}
 .to::after{content:"↓";display:inline-block;margin-left:.3em;transform:rotate(-90deg)} /* the font has no arrow to the right */
 /* how it was tested: the steps on a string of beads. A step has the colour of the machine it ran on. */
 .setup{position:relative;margin-top:28px}
@@ -209,7 +213,7 @@ h2 .more{display:inline-block;font-size:.62em;font-weight:600;letter-spacing:-.0
 /* with room beside each other, every machine has its own row, and the string goes from row to row */
 @media(min-width:1040px){
 .setup{display:grid;grid-template:auto repeat(3,auto)/124px repeat(8,minmax(0,1fr));row-gap:22px;column-gap:14px;margin-top:16px}
-#end{padding-top:28px}.onward{margin-top:26px}.key{grid-area:1/7/auto/-1;align-self:center;margin:0 0 0 12px;font-size:16px}
+#end{padding-top:28px;padding-bottom:24px}.onward{margin-top:26px}.key{grid-area:1/7/auto/-1;align-self:center;margin:0 0 0 12px;font-size:16px}
 .setup li{padding:10px 14px 12px;border-radius:16px;font-size:14.5px;line-height:1.3}
 .setup h3{font-size:18px}.setup code{font-size:14.5px;margin:2px 0}.setup .but{margin-top:4px}
 .guard{font-size:14px;padding:4px 8px 5px;white-space:nowrap}.setup li .guard{margin:2px 0 5px}
@@ -222,8 +226,7 @@ h2 .more{display:inline-block;font-size:.62em;font-weight:600;letter-spacing:-.0
 .setup .data{grid-area:1/2/auto/span 5}
 .setup li:not(.data){grid-column:var(--at)}
 }
-footer{margin-top:48px;font-size:20px;font-weight:700}
-@media(hover:hover){#top a:hover{color:var(--cream)}.door:hover{transform:translateY(-3px)}.pills button:hover{background:#ffefd833}#labels .way:hover b{text-decoration:underline;text-underline-offset:3px}#labels .role:hover,.play a:hover,.play button:not(.main,[aria-pressed=true]):hover{background:#ffefd833}}
+@media(hover:hover){footer a:hover{color:var(--cream);text-decoration:underline;text-underline-offset:3px}#top a:hover{color:var(--cream)}.door:hover{transform:translateY(-3px)}.pills button:hover{background:#ffefd833}#labels .way:hover b{text-decoration:underline;text-underline-offset:3px}#labels .role:hover,.play a:hover,.play button:not(.main,[aria-pressed=true]):hover{background:#ffefd833}}
 @media(prefers-reduced-motion:reduce){.late,#card,#tip{transition:none}.speed i,#labels *,.grip.new::after{animation:none!important}.door{transition:none}}
 </style>
 </head>
@@ -266,7 +269,7 @@ footer{margin-top:48px;font-size:20px;font-weight:700}
 </ol>
 <p class="key">Dark labels show where each protection is applied. We tested them one at a time.</p></div>
 <a class="onward to" href="#answers">Retrieval</a></div>
-<footer>Bilal Irfan</footer>
+<footer>Bilal Irfan · <a href="https://bilalirfanportfolio.online" target="_blank" rel="noopener">Portfolio</a> · <a href="https://www.linkedin.com/in/bilalirfancontact" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/BilalIrfanContact" target="_blank" rel="noopener">GitHub</a></footer>
 </section>
 </main>
 <script>

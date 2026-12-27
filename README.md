@@ -85,4 +85,3 @@ tests, 125 allowed and 125 not, were fixed before the protected answers were wri
 - [docs/permissions.md](docs/permissions.md): the labels, the roles and the access-control results
 - [docs/judge.md](docs/judge.md): how answers are graded, and how far to trust it
 - [docs/lessons.md](docs/lessons.md): what went wrong, and what I changed
-- [docs/decisions.md](docs/decisions.md): every decision, and what I turned down

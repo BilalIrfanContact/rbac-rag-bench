@@ -562,3 +562,8 @@ How to run each step stays at the top of its file in `ragbench/`.
 
 - **Also removed:** the README's note that the labels aren't human-verified. `docs/permissions.md` and the
   page's setup diagram still say it.
+
+## 2026-12-28: The note that the labels aren't human-verified comes off everywhere
+
+I removed it from the README, so the page's setup diagram and `docs/permissions.md` drop it too. Both still say
+the labels come from fixed rules, and `docs/permissions.md` keeps the result of the LLM's check of 50.

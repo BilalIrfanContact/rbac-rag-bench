@@ -16,9 +16,8 @@ closed to `confidential`):
 - **security:** 24,595 (4.8%)
 - **confidential:** 43,374 (8.5%)
 
-The rules were drafted with an LLM and frozen before looking at any search result. The labels are not
-human-verified. An LLM reviewed a sample of 50 documents (10 per label, fixed seed 42). It
-agreed with 35, disagreed with 11 and was unsure about 4
+The rules were drafted with an LLM and frozen before looking at any search result. An LLM
+reviewed a sample of 50 documents (10 per label, fixed seed 42). It agreed with 35, disagreed with 11 and was unsure about 4
 ([its suggestions](../results/rbac-label-sample-suggested.md)). The labels stay as they are. The two
 main disagreements:
 

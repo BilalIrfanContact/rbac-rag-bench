@@ -493,3 +493,11 @@ the laptop, what ran on Colab, with which models, and how answers were graded. S
 - **Names:** "Keeping secrets" becomes a name with RBAC in it, and the opening buttons say what was tested in
   technical words instead of "seven ways to search".
 - **Replaces:** the results tables under "How we tested this".
+
+## 2026-12-27: The page names techniques and measures the way engineers do
+
+I approved the assistant's list: embeddings, BM25, cross-encoder, prompt-based control, post-filtering,
+pre-filtering, retrieval hit (top 10), accuracy, data leak with a leak rate, and chunks.
+
+- **Kept plain:** the short description beside each name, and the opening question, the guess and the game.
+- **Replaces:** everyday names such as "Filter before search" and "Secret came out".

@@ -19,7 +19,7 @@ Flash-Lite then compared each answer with the dataset's reference answer and its
 | Right document found (hit rate, 470 questions that name one) | 47.0% |
 | Answers correct | 16.0% (80 of 500) |
 | Key facts found | 25.4% (617 of 2,427) |
-| Leaks | not measured yet |
+| Leaks | not part of this run |
 | Speed, median | 0.3 s to search, 3.6 s to answer |
 | Cost | 3.8 Colab units per 1,000 answers, plus a few minutes of setup per session |
 
@@ -29,8 +29,8 @@ those "semantic" questions it found a right document for only 16 of 125.
 
 Finding the document is not enough either, since most of those answers still failed.
 
-Leaks are not measured because documents have no access levels yet. The retrieved document ids are
-saved, so leaks can be worked out later without searching again.
+Leaks were measured later, on hybrid search, once the documents had access labels: see
+[permissions.md](permissions.md).
 
 ## Can we trust the judge?
 

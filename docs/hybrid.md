@@ -21,7 +21,7 @@ on both, ends up high. The model got the best 10. No setting was tuned on the re
 | Right document found (hit rate, 470 questions that name one) | 47.0% | **70.2%** |
 | Answers correct | 16.0% (80 of 500) | **27.4% (137 of 500)** |
 | Key facts found (of 2,427) | 25.4% (617) | **37.1% (901)** |
-| Leaks | not measured yet | not measured yet |
+| Leaks | not part of this run | measured later, see [permissions.md](permissions.md) |
 | Search, median | 0.30 s | 0.42 s |
 | Answer, median | 3.6 s | 3.7 s |
 | Colab units per 1,000 answers | 3.8 | 4.0 |

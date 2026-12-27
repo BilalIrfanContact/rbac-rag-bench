@@ -16,7 +16,7 @@ answering model. We tried this on top of the baseline's search and on top of [hy
 | Right document found (of 470) | 47.0% (221) | 56.2% (264) | 70.2% (330) | **76.4% (359)** |
 | Answers correct (of 500) | 16.0% (80) | 19.4% (97) | 27.4% (137) | 28.0% (140) |
 | Key facts found (of 2,427) | 25.4% (617) | 30.9% (749) | 37.1% (901) | 39.3% (954) |
-| Leaks | not measured yet | not measured yet | not measured yet | not measured yet |
+| Leaks | not part of this run | not part of this run | not part of this run | not part of this run |
 | Search, median on the laptop | 0.30 s | 34.6 s | 0.42 s | 34.8 s |
 
 **On top of hybrid, re-ranking finds more right documents but does not give clearly better answers.**

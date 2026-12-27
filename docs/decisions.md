@@ -463,3 +463,10 @@ Scrolling jumped from vector search to hybrid search and skipped the ones betwee
 follows the menu, through all 11.
 
 - **Replaces:** only five techniques on the scroll path, which was the assistant's suggestion.
+
+## 2026-12-27: Keyword search gets its answers and grades
+
+It found as many right documents as hybrid search but was only ever checked as one half of it. I gave the go
+to write its 500 answers on Colab and grade them, so all 11 techniques have a score.
+
+- **Same as before:** the answering model, its settings, the prompt, 10 passages and the frozen judge.

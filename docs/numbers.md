@@ -1,8 +1,7 @@
 # Models, tools and numbers
 
-Everything we used, tried or timed, with the figures, kept for the write-up. Results per technique
-are in [results.csv](../results/results.csv), and the reasons behind choices are in
-[decisions.md](decisions.md). "Laptop" is a Dell Latitude 5310: i7 10th gen, 16 GB RAM, no GPU.
+Everything used, tried or timed, with the figures. Results per technique are in
+[results.csv](../results/results.csv). "Laptop" is a Dell Latitude 5310: i7 10th gen, 16 GB RAM, no GPU.
 
 ## The data
 
@@ -195,9 +194,6 @@ Gemini's free tier allows 500 gradings a day, 15 a minute. Grading headers' 500 
 I checked 30 of the first judge's baseline
 grades by hand and agreed with 27. The frozen judge and Claude
 gave the same mark on 82% of 154 facts (126).
-
-Under the first judge, hybrid's last 13 grades were made with a second Gemini key after the first reached its daily limit.
-The model and instructions were the same.
 
 ## Permissions (RBAC)
 

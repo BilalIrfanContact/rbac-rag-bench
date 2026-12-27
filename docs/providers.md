@@ -23,4 +23,4 @@ and 200,000 tokens a day. Not yet checked against my own account.
 
 ## NVIDIA
 
-Not used: it would not verify my identity in Pakistan.
+Not used.

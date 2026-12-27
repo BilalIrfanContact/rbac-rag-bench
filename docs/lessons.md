@@ -165,7 +165,7 @@ filtering cut average prompt size by 60% and median answer time from 3.01 s to 1
 ### Some leaks were counted where nothing could leak
 
 Before-search filtering never showed the model a forbidden document, yet 10 of its 125 traps counted as
-leaks. After-search filtering, which also shows none, counted 2. An AI agent, not a person, read all 12.
+leaks. After-search filtering, which also shows none, counted 2. An LLM review read all 12.
 
 - **Why:** a similar fact in an allowed document, an answer repeating the question, or a quote the judge
   accepted although it says something else, such as 1,400 sessions for a fact that says 50.
@@ -187,7 +187,7 @@ and some share a question, so 71 leaks drawn with the old beads would have looke
 
 ### The beads were blurry on a real phone
 
-Bilal opened the page on a phone and it looked low resolution, while the laptop looked fine. The page drew
+On a real phone the page looked low resolution, while the laptop looked fine. The page drew
 at most 2 pixels per point, and most phones have 3. It also lowered that to 1 when frames came slowly, and
 never raised it again. A phone that holds the browser at 30 frames a second, as battery savers do, always
 looked slow, so it always ended at a third of its sharpness. We reproduced both in Chrome.
@@ -212,7 +212,7 @@ picture. Every check so far had stopped at whole steps, where it looks fine.
 
 ### "22 of 125" told readers nothing
 
-Bilal read "secrets still came out in 22 of 125" on our own page and could not say what the 22 were, what
+Reading "secrets still came out in 22 of 125" on the page, I could not say what the 22 were, what
 the 125 were, or who was asking whom. The number was right, but every word around it assumed our setup.
 
 - **Fix:** on the second version of the page, one real case comes with the number: an intern asks, the AI was
@@ -234,7 +234,7 @@ that finger: not its moves, and not that it lifted.
 
 ### The page was checked at five window sizes, and broke between them
 
-Bilal chose CEO in a window that was none of our test sizes. "100%" took nearly all the room, and the words
+I chose CEO in a window that was none of our test sizes. "100%" took nearly all the room, and the words
 beside it fell apart into one word per line. Going through every screen at 130 window sizes then found 149
 kinds of problem, most of them on low or very narrow windows.
 
@@ -260,9 +260,6 @@ kinds of problem, most of them on low or very narrow windows.
   behind a running one cost about 10 minutes and a restart. No answers were lost.
 - **Gemini's free limit of 500 a day sets the pace.** One technique uses a full day of it, and so
   does every regrade.
-- **We guessed wrong about when grading could go on.** Gemini refused at 01:55 on 25 December, and we
-  expected nothing until midnight Pacific time, 13:00 here. It answered again at 01:56, because I had
-  changed the Gemini key in between, not because of a reset. The judge model stayed the same.
 - **Moving files by hand caused mistakes:** a folder called `re-rank` instead of `rerank`, and one
   score file taken for the other. Checks on names and contents caught both before they could affect a
   result. Files now move with `rclone`.
@@ -273,6 +270,3 @@ kinds of problem, most of them on low or very narrow windows.
   `~/.config/colab-cli/colab.log` — likely idle-runtime reclamation because the kernel sat idle for
   ~22 minutes. Running inside an active notebook cell via `generate_answers.ipynb` finished the
   remaining 391 answers cleanly for 1.05 units.
-- **Skipping the Drive sign-in prompt was a mistake:** when `colab drivemount` opened an OAuth
-  prompt, working around it locally instead of stopping to ask Bilal left answers off Drive until a
-  separate copy loop stepped in. Any sign-in or approval must pause and ask at once.

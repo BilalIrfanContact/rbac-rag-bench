@@ -91,7 +91,6 @@ h2{font-size:clamp(28px,min(3.3vw,7vh),56px)}
 .tall #foot{padding-bottom:10px;min-height:0}
 .tall #panel p{margin-top:4px}
 .tall #panel .big{margin-top:8px}
-.tall .speed{display:none}
 .tall #labels span{font-size:13px}
 .tall #labels button{font-size:14px;padding:8px 10px}
 .short h2{font-size:clamp(26px,2.6vw,40px)}
@@ -283,18 +282,20 @@ function number(text,who,shade,b=box()){
    rows lists the lines of blocks, and each block is [group, beads high]. Returns the place of every bead.
    With `pick`, the names above the blocks are buttons. */
 function blocks(groups,rows,pick=false,b=box()){
-  const wide=(g,high)=>Math.ceil(groups[g][1]/high),LABEL=pick?(tall||H<500?36:50):tall||H<500?20:30;
-  const across=Math.max(...rows.map(l=>l.reduce((n,[g,high])=>n+wide(g,high)+1,-1))),down=rows.reduce((n,l)=>n+l[0][1],0);
-  const pitch=Math.min(b.w/across,(b.h-LABEL*rows.length)/down),first=[];groups.reduce((n,g,k)=>(first[k]=n)+g[1],0);
-  const places=[];let html='',top=b.y+(b.h-pitch*down-LABEL*rows.length)/2;const left0=b.x+(b.w-pitch*across)/2;
-  for(const line of rows){let left=left0;
+  const small=tall||H<500,wide=(g,high)=>Math.ceil(groups[g][1]/high),SIDE=2; // SIDE: free columns between two blocks
+  // the height of a name, the room between it and its beads, and the wider room to the beads above it
+  const [NAME,BELOW,ABOVE]=pick?(small?[30,7,16]:[38,10,28]):small?[15,5,H<620?10:15]:[18,8,H<760?20:34];
+  const across=Math.max(...rows.map(l=>l.reduce((n,[g,high])=>n+wide(g,high)+SIDE,-SIDE))),down=rows.reduce((n,l)=>n+l[0][1],0);
+  const room=(NAME+BELOW)*rows.length+ABOVE*(rows.length-1),pitch=Math.min(b.w/across,(b.h-room)/down),first=[];groups.reduce((n,g,k)=>(first[k]=n)+g[1],0);
+  const places=[];let html='',top=b.y+(b.h-pitch*down-room)/2;const left0=b.x+(b.w-pitch*across)/2;
+  for(const line of rows){let left=left0;const beads=top+NAME+BELOW;
     for(const [g,high] of line){
-      const tag=pick?`button data-role="${g}"`:'span',at=`style="left:${left}px;bottom:${H-top-LABEL+5}px"`;
+      const tag=pick?`button data-role="${g}"`:'span',at=`style="left:${left}px;bottom:${H-beads+BELOW}px"`;
       html+=`<${tag} ${at}>${groups[g][0]}</${pick?'button':'span'}>`;
-      for(let k=0;k<groups[g][1];k++)places[first[g]+k]=[left+(Math.floor(k/high)+.5)*pitch,top+LABEL+(k%high+.5)*pitch];
-      left+=(wide(g,high)+1)*pitch;
+      for(let k=0;k<groups[g][1];k++)places[first[g]+k]=[left+(Math.floor(k/high)+.5)*pitch,beads+(k%high+.5)*pitch];
+      left+=(wide(g,high)+SIDE)*pitch;
     }
-    top+=LABEL+line[0][1]*pitch;
+    top=beads+line[0][1]*pitch+ABOVE;
   }
   labels.innerHTML=html;radius(pitch*.46);return places;
 }
@@ -388,9 +389,10 @@ function write(){
   if(view==='open')panel.innerHTML=`<h1>Half a million company documents. Can AI find the right one?</h1><p>One bead is about 1,000 documents. ${calm?'':'Stir them, then scroll.'}</p>`;
   else if(view==='guess')panel.innerHTML=ASK;
   else{
+    const time=v.seconds&&`${seconds(v.seconds)} per search, ${v.where}`; // on phones it sits beside the number, to leave more room for the map
     const unit=isSecret(view)?(v.filter?`secret documents<br>reached the AI`:`of ${TESTS} tries<br>got a secret out`):v.graded?`of ${N}<br>right answers`:`of ${N-D.kinds.at(-1)[1]}<br>documents found`;
-    panel.innerHTML=`<h2>${v.name}</h2><p>${v.words}</p><p class="big late"><b>${v.big}</b><span>${unit}</span></p><p class="note late">${v.note}</p>`
-      +(v.seconds?`<div class="speed late"><i style="animation-duration:${Math.max(.25,v.seconds)}s"></i></div><p class="late">${seconds(v.seconds)} per search, ${v.where}</p>`:'');
+    panel.innerHTML=`<h2>${v.name}</h2><p>${v.words}</p><p class="big late"><b>${v.big}</b><span>${tall&&v.seconds?`${unit.replace('<br>',' ')}<br>${time}`:unit}</span></p><p class="note late">${v.note}</p>`
+      +(v.seconds&&!tall?`<div class="speed late"><i style="animation-duration:${Math.max(.25,v.seconds)}s"></i></div><p class="late">${time}</p>`:'');
   }
   foot.classList.remove('done');panel.classList.toggle('playing',role>=0);panel.classList.toggle('secret',isSecret(view));
   const legend=view>=0?`<div class="legend">${LEGEND[isSecret(view)?'secret':v.graded?'graded':'found']()}</div>`:'';

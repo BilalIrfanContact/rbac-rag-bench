@@ -521,6 +521,7 @@ Only three screens did it, which looked like a mistake. Now scrolling down to an
 from the bottom menu, shows its number in beads first and then drops them into the details. Scrolling up
 skips it, because it makes no sense there.
 
+- **Size:** the beaded numbers are a bit smaller than before, since 80 nearly filled the screen.
 - **Not chosen:** removing it everywhere, which the assistant suggested.
 
 ## 2026-12-27: My name sits quietly in the corner, with links

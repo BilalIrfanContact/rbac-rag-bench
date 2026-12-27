@@ -786,7 +786,7 @@ For repeated-issue grouping, it uses fingerprint-based regression grouping (prom
 
 ---
 
-## Notes on close calls (marked by Claude, not by Bilal)
+## Notes on close calls (marked by Claude)
 
 - 1.3 ticked: upstream reset, timeouts and ambiguous count as failures, but the answer lets a client-abort flag override an upstream failure.
 - 1.4 empty: excluded from streaming reliability, but latency SLIs not mentioned.

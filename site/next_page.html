@@ -278,9 +278,6 @@ const SECRETS=VIEWS.findIndex(v=>v.said); // views from here on are about keepin
 const IDS=[...VIEWS.keys()],PAGES={open:['open'],answers:['guess',...IDS.slice(0,SECRETS),'searches'],secrets:['setup',...IDS.slice(SECRETS),'ways']};
 const TITLES={open:'Can AI search 500K documents?',answers:'Retrieval in 500K documents',secrets:'Access control (RBAC) in 500K documents'};
 const GAME=VIEWS.findIndex(v=>v.play); // the screen where the reader can ask for secrets
-// So many in a row must go quickly, so only these form their big number out of beads first: the first search, the big
-// jump, and the start of the secrets, where a bead becomes something else.
-const NUMBER_FIRST=[0,VIEWS.findIndex(v=>v.jump),SECRETS];
 const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const clamp=(v,a=0,b=1)=>v<a?a:v>b?b:v;
 let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
@@ -323,11 +320,11 @@ function shake(){if(calm)return;for(let i=0;i<N;i++)if(!gone[i]){held[i]=0;vx[i]
 /* Where beads go. The free part of the screen is #field. */
 const box=()=>{const f=field.getBoundingClientRect(),s=stage.getBoundingClientRect();return{x:f.left-s.left,y:f.top-s.top,w:f.width,h:f.height}};
 function radius(r){ST=r=Math.max(r,1);if(!started||calm)S=r;sprites=makeSprites(r)}
-// A number drawn by the beads in `who`, as large as fits. Beads keep their order from left to right.
-function number(text,who,shade,b=box()){
+// A number drawn by the beads in `who`, `high` pixels tall or as large as fits. Beads keep their order from left to right.
+function number(text,who,shade,b=box(),high=0){
   const p=D.shapes[tall?'1.55':'1'][text],spots=[];let ex=0,ey=0;
   for(let k=0;k<p.length;k+=2){spots.push([p[k]/50,p[k+1]/50]);ex=Math.max(ex,Math.abs(p[k]/50));ey=Math.max(ey,Math.abs(p[k+1]/50))}
-  const r=Math.min(b.w/2/(ex+1),b.h/2/(ey+1),tall?17:30);radius(r);
+  const r=high?high/2/(ey+1):Math.min(b.w/2/(ex+1),b.h/2/(ey+1),tall?17:30);radius(r);
   spots.sort((a,c)=>a[0]-c[0]);const order=[...who].sort((a,c)=>(gone[a]?nx[a]:x[a])-(gone[c]?nx[c]:x[c]));
   order.forEach((i,k)=>send(i,PLACE,b.x+b.w/2+spots[k][0]*r,b.y+b.h/2+spots[k][1]*r,shade,.05+.3*k/order.length+.2*jit[i]));
 }
@@ -365,8 +362,8 @@ const testsOf=r=>{const a=D.roles.slice(0,r).reduce((n,q)=>n+q[1],0);return Arra
 const roleOf=i=>D.roles.findIndex((_,r)=>testsOf(r).includes(i));
 const shadeOf=(v,i)=>isSearch(v)?{[RIGHT]:0,[FOUND]:.5}[VIEWS[v].states[i]]??1:1-VIEWS[v].states[i];
 const members=v=>isSearch(v)?N:isSecret(v)?TESTS:0; // the beads that have a card
-// The beads that draw a technique's big number.
-const counted=v=>[...VIEWS[v].states].flatMap((s,i)=>s===(isSearch(v)?RIGHT:'1')?[i]:[]);
+// The beads that draw a technique's big number. No bead stands for a filter's 0, so all its tests draw it.
+const counted=v=>{const{states,graded,filter}=VIEWS[v],one=!isSearch(v)?'1':graded?RIGHT:FOUND;return[...states].flatMap((s,i)=>filter||s===one?[i]:[])};
 
 /* A comparison is made of the same beads. One line per search, where a bead is TEN questions, or one block per way to keep a
    secret, where a bead is still one try. */
@@ -540,9 +537,12 @@ function show(next,how){
   else if(view==='guess'){there=false;ask500()}
   else if(role>=0){shake();deal(true)}
   else if(how==='number'&&!calm){
-    const who=new Set(counted(view));number(String(VIEWS[view].big),who,shadeOf(view,who.values().next().value));
+    // As tall for every technique, so 0, 80 and 342 are one set. In the middle of the room that the words leave.
+    const who=new Set(counted(view)),b=box(),said=[...panel.children].filter(e=>!e.classList.contains('late')).at(-1).getBoundingClientRect().bottom-stage.getBoundingClientRect().top;
+    if(tall){b.h+=b.y-said;b.y=said}
+    number(String(VIEWS[view].big),who,shadeOf(view,who.values().next().value),b,tall?Math.min(.3*H,.6*b.w):Math.min(.465*H,.37*b.w));
     for(let i=0;i<N;i++)if(!who.has(i))send(i,AWAY,0,0,1,held[i]?.35*jit[i]:0);
-    later(1.9,()=>map(view));
+    later(1.4,()=>map(view));
   }else{if(how==='tumble')shake();map(view,how==='tumble')}
   if(calm)rest();
 }
@@ -675,13 +675,15 @@ let goal=0,over=0,from=0,settling=0;
 let hand=-1e9,touching=false,byHand=false;
 const length=()=>story.offsetHeight-stage.offsetHeight,zoomed=()=>visualViewport&&visualViewport.scale>1.01;
 const go=k=>{over=0;choose(k);park()};
-function choose(k){k=clamp(k,0,LAST);if(k!==goal){const on=k>goal;goal=k;show(PATH[k],on&&NUMBER_FIRST.includes(PATH[k])?'number':'tumble')}}
+function choose(k){k=clamp(k,0,LAST);if(k!==goal){const on=k>goal;goal=k;show(PATH[k],on?entrance(PATH[k]):'tumble')}}
+// A technique starts with its big number in beads. On the way back up the reader has seen it, so it is skipped.
+const entrance=v=>v in VIEWS?'number':'tumble';
 // The next or previous screen. The opening is above both pages, and scrolling down from it leads to retrieval.
 function turn(by){if(page==='open'){if(by>0)visit('answers')}else if(goal+by<0)visit('open');else go(goal+by)}
 // Whether the page itself scrolls that way: past the top of the opening, and from a last screen to the end.
 const scrolls=by=>by<0?page==='open':goal===LAST&&page!=='open';
 // A screen picked in the menu or in a comparison. Scrolling goes on from there.
-function pickView(v){over=0;goal=PATH.indexOf(v);show(v,'tumble');park()}
+function pickView(v){over=0;goal=PATH.indexOf(v);show(v,entrance(v));park()}
 // Past the last screen, to how it was tested.
 function how(){go(LAST);scrollTo({top:$('#end').offsetTop-topBar,behavior:calm?'instant':'smooth'})}
 // Put the page where its screen is, so the scrollbar agrees with it. The browser's history remembers it, for a reload or a way back.

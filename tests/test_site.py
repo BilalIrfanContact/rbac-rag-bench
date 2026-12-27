@@ -122,7 +122,7 @@ def test_the_files_each_person_may_open_match_the_label_counts():
 @pytest.mark.skipif(not DATA.exists(), reason="needs the dataset")
 @pytest.mark.parametrize(
     ("right", "lesson"),
-    [(110, "Mix meaning with exact words."), (130, "Exact words made the difference.")],
+    [(97, "Mix meaning with exact words."), (125, "Exact words made the difference.")],
 )
 def test_the_next_page_builds_with_answers_for_keyword_search(right, lesson, monkeypatch):
     monkeypatch.syspath_prepend(SITE)
@@ -134,3 +134,15 @@ def test_the_next_page_builds_with_answers_for_keyword_search(right, lesson, mon
     page = build_next.build()
     assert lesson in page
     assert "Accuracy wasn’t run" not in page
+
+
+@pytest.mark.skipif(not DATA.exists(), reason="needs the dataset")
+def test_a_regrade_cannot_leave_an_old_number_in_beads(monkeypatch):
+    monkeypatch.syspath_prepend(SITE)
+    import build_next
+
+    real = build_next.correct
+    flags = np.arange(500) < 111  # a count that has no beads drawn for it
+    monkeypatch.setattr(build_next, "correct", lambda t: flags if t == "words" else real(t))
+    with pytest.raises(AssertionError, match=r"run site/shapes\.py"):
+        build_next.build()

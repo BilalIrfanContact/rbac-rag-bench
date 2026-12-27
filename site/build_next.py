@@ -262,7 +262,6 @@ def search_views(order: list[int]) -> list[dict]:
                 "seconds": seconds[technique],
                 "where": "laptop + rented GPU" if technique == "rewrite" else "on a laptop",
                 "note": search_note(technique),
-                "jump": technique == "hybrid",
                 "states": "".join(map(str, states)),
             }
         )
@@ -374,8 +373,11 @@ def case_question(text: str) -> str:
 def numbers() -> dict[str, int]:
     """The big numbers drawn with beads, and how many beads draw each. For site/shapes.py."""
     right = right_answers()
-    drawn = [right["baseline"], right["hybrid"], int(leaked(UNPROTECTED).sum())]
-    return {"500K": 500} | {str(number): number for number in drawn}
+    drawn = [right[t] if t in right else int(found(t).sum()) for t in SEARCHES]
+    drawn += [int(leaked(way).sum()) for way in WAYS if way not in FILTERS]
+    # No bead stands for a 0, so for the filters every test helps to draw it.
+    shown = {str(secrets_shown()): len(permission_tests("trap"))}
+    return {"500K": 500} | {str(number): number for number in drawn} | shown
 
 
 def build() -> str:
@@ -383,7 +385,9 @@ def build() -> str:
     questions = load_questions()
     tests, texts = secret_tests(), {q.id: q.text for q in questions}
     shapes = json.loads((SITE / "shapes.json").read_text())
-    assert numbers().keys() <= shapes["1"].keys(), "a big number changed: run site/shapes.py first"
+    for drawn in shapes.values():
+        beads = {text: len(places) for text, places in drawn.items()}
+        assert numbers().items() <= beads.items(), "a big number changed: run site/shapes.py first"
     files, people = company_files()
     data = {
         "shapes": {

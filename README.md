@@ -46,8 +46,8 @@ did. Filtering by role in code kept every forbidden document away from the AI.
 | Post-filtering (after the search) | 0* | none | 34.4% |
 | Pre-filtering (before the search) | 0* | none | 40.0% |
 
-*The judge flagged 2 and 10 answers here. An AI agent read all 12 and found false alarms, such as a similar
-fact in a document the person may open. The first
+*The judge flagged 2 and 10 answers here. A review of all 12 by an LLM found only false alarms, such as a
+similar fact in a document the person may open. The first
 two counts may hold a few false alarms too. The gaps in accuracy can be chance.
 
 **I would use pre-filtering.** It always left ten chunks to read, while post-filtering left none in 91 of the
@@ -69,13 +69,15 @@ two counts may hold a few false alarms too. The gaps in accuracy can be chance.
 For access control, every document got one of five labels, and five roles may open different ones. The 250
 tests, 125 allowed and 125 not, were fixed before the protected answers were written.
 
-## What to keep in mind
+## Design choices and limits
 
-- **An AI judge did the grading.** Another AI gave the same mark on 82% of 154 facts. The judge misses facts in
-  long lists, so accuracy is best for comparing techniques, not as an exact share.
-- **No person checked which documents are secret.** The dataset has no permissions, so an AI drafted the rules.
-  An AI check of 50 documents agreed with 35, disagreed with 11 and was unsure about 4.
-- **Keyword search has no accuracy yet.** Its retrieval is measured, but its answers haven't been written.
+- **An LLM judge that has to show its evidence.** I replaced my first judge after finding it too lenient, then
+  froze the new one so that every technique is marked the same way. It matches a second LLM on 82% of 154
+  facts. It is strict on long lists, so read accuracy as a comparison between techniques, not an exact share.
+- **Synthetic access labels.** The dataset has no permissions, so I added them with fixed rules, frozen before
+  any search. A document that fits no rule is confidential. The labels aren't human-verified: in an LLM spot
+  check of 50, 35 agreed, 11 didn't and 4 were unclear.
+- **Keyword search's accuracy is the next run.** Its retrieval is already measured.
 - **One dataset, one company.** The order of the techniques may differ on other documents.
 
 ## Run it

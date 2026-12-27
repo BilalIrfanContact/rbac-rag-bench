@@ -272,7 +272,7 @@ function blocks(groups,rows,pick=false,b=box()){
   for(const line of rows){let left=left0;
     for(const [g,high] of line){
       const tag=pick?`button data-role="${g}"`:'span',at=`style="left:${left}px;bottom:${H-top-LABEL+5}px"`;
-      html+=`<${tag} ${at}>${tall||H<500?groups[g][0].replace(' to find','').replace(/Across (one|a)/,'One'):groups[g][0]}</${pick?'button':'span'}>`;
+      html+=`<${tag} ${at}>${groups[g][0]}</${pick?'button':'span'}>`;
       for(let k=0;k<groups[g][1];k++)places[first[g]+k]=[left+(Math.floor(k/high)+.5)*pitch,top+LABEL+(k%high+.5)*pitch];
       left+=(wide(g,high)+1)*pitch;
     }
@@ -293,7 +293,7 @@ function counted(v){const s=VIEWS[v],lit=isSearch(v)&&!s.graded?FOUND:isSearch(v
 function map(v,tumbling){
   stage.classList.add('there');
   const places=isSearch(v)
-    ?blocks(D.kinds,tall?[[[0,7]],[[1,5]],[[2,5],[3,5],[5,5]],[[4,5]]]:[[[0,5]],[[1,5],[5,5]],[[2,5],[3,5],[4,5]]])
+    ?blocks(D.kinds,tall?[[[0,9]],[[1,5]],[[2,2]],[[3,5],[4,5]]]:[[[0,6]],[[1,6],[2,6]],[[3,6],[4,6]]])
     :blocks(D.roles,tall?[[[0,8],[1,8],[2,8],[3,8]]]:[[[0,4],[1,4]],[[2,4],[3,4]]],true);
   const b=box();
   for(let i=0;i<N;i++)

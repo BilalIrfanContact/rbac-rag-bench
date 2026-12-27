@@ -53,12 +53,11 @@ WAYS = {
 # the map. The last two types have no document to find: broad questions, and ones the files
 # cannot answer, where saying so is the right answer.
 KINDS = {
-    "Simple facts": ["basic"],
-    "Asked in other words": ["semantic"],
-    "Across one file": ["intra_document_reasoning"],
-    "Across a project": ["project_related"],
+    "Answer in one file": ["basic", "intra_document_reasoning"],
+    "Asked in different words": ["semantic"],
+    "Answer spread over files": ["project_related"],
     "Tricky ones": ["constrained", "conflicting_info", "completeness", "miscellaneous"],
-    "No document to find": ["high_level", "info_not_found"],
+    "No file to find": ["high_level", "info_not_found"],
 }
 # Who asks, in the order the page offers them: the ones who find a secret soonest come first.
 ROLES = {"security": "Security", "engineer": "Engineer", "sales": "Sales", "intern": "Intern"}

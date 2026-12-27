@@ -514,3 +514,11 @@ They felt too big for the screen. The opening's words and buttons, the guess scr
 only a little.
 
 - **Kept:** technique names and headlines, which are alright as they are.
+
+## 2026-12-27: Every technique opens with its big number in beads
+
+Only three screens did it, which looked like a mistake. Now scrolling down to any technique, or picking it
+from the bottom menu, shows its number in beads first and then drops them into the details. Scrolling up
+skips it, because it makes no sense there.
+
+- **Not chosen:** removing it everywhere, which the assistant suggested.

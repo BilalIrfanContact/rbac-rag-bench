@@ -437,9 +437,6 @@ def build() -> str:
         "found": found(BEST).sum(),
         "named": sum(bool(q.expected_doc_ids) for q in questions),
         "chance": CHANCE * len(questions) // 100,
-        "allowed_right": "{}, {}, {} and {}".format(
-            *(score(way)[0]["allowed_correct"] for way in WAYS)
-        ),
         "asked": secrets[1]["big"],
         "unprotected": secrets[0]["big"],
         "traps": traps,

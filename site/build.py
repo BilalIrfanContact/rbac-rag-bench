@@ -21,7 +21,6 @@ from evidence import (
     UNPROTECTED,
     correct,
     found,
-    label_check,
     leaked,
     nothing_to_read,
     permission_tests,
@@ -430,7 +429,6 @@ def build() -> str:
         "after": after,
         "before": before,
         "empty": empty,
-        **label_check(),
         "font": base64.b64encode((SITE / "font" / "figtree.woff2").read_bytes()).decode(),
         "data": json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/"),
     }

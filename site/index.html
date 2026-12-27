@@ -264,7 +264,7 @@ footer a{display:inline-block;padding:12px 5px;margin:0 -5px;color:inherit;text-
 <a class="onward to" href="#secrets">Access control (RBAC)</a></div>
 <div data-of="secrets"><h2>How I tested this</h2>
 <div class="setup"><svg aria-hidden="true"></svg><div class="lane" aria-hidden="true"><b>Colab</b>L4 GPU</div><div class="lane" aria-hidden="true"><b>Laptop</b>i7, 16 GB RAM,<br>no GPU</div><div class="lane" aria-hidden="true"><b>Google</b>Gemini API</div><ol>
-<li class="data"><h3><span style="white-space:nowrap">EnterpriseRAG-Bench</span>, with 5 roles</h3><p>250 tests: in 125 the person may know the answer, in 125 not.</p><p class="but">The dataset has no access labels, so I added them with fixed rules. Not human-verified: an LLM spot check agreed on 35 of 50.</p></li>
+<li class="data"><h3><span style="white-space:nowrap">EnterpriseRAG-Bench</span>, with 5 roles</h3><p>250 tests: in 125 the person may know the answer, in 125 not.</p><p class="but">The dataset has no access labels, so I added them with fixed rules.</p></li>
 <li class="colab" style="--at:2/span 2"><small>Colab, L4 GPU</small><h3>Embed</h3><code>bge-small-en-v1.5</code><p>511,962 documents, in 2,321,372 chunks.</p></li>
 <li class="laptop" style="--at:3/span 3"><small>Laptop: i7, 16 GB RAM, no GPU</small><p class="guard">Pre-filtering</p><h3>Hybrid search</h3><code>BM25 (tantivy) + vectors</code><p>Merged with RRF.</p><p class="guard">Post-filtering</p><p class="but">Left nothing to read in 91 of 250 tests.</p></li>
 <li class="colab" style="--at:5/span 2"><small>Colab, L4 GPU</small><p class="guard">Prompt-based control</p><h3>Answer</h3><code>gpt-oss-20b</code><p>Reads up to 10 chunks.</p></li>

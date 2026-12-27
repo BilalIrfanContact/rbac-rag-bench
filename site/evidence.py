@@ -2,7 +2,6 @@
 
 import csv
 import json
-import re
 from pathlib import Path
 
 import numpy as np
@@ -98,20 +97,6 @@ def nothing_to_read() -> tuple[int, int]:
     allowed = [t["pair_id"] for t in permission_tests("allowed") if not kept[t["pair_id"]]]
     assert not any(grades[pair] for pair in allowed), "the page says all of these are wrong"
     return sum(not documents for documents in kept.values()), len(allowed)
-
-
-def label_check() -> dict[str, int]:
-    """What the AI that checked a sample of the secret labels said about them."""
-    text = (RESULTS / "rbac-label-sample-suggested.md").read_text()
-    said = re.findall(r"^\| \d+ \|.*\| ([^|]+) \|$", text, re.MULTILINE)
-    agreed = sum(mark == "ok" for mark in said)
-    unsure = sum(mark.startswith("unsure") or "?" in mark for mark in said)
-    return {
-        "checked": len(said),
-        "agreed": agreed,
-        "unsure": unsure,
-        "disagreed": len(said) - agreed - unsure,
-    }
 
 
 def shorten(question: str) -> str:

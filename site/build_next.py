@@ -167,10 +167,8 @@ def search_note(technique: str) -> str:
     assert documents[BEST] == max(documents.values())
     seconds = search_seconds()
     assert seconds["headers"] <= seconds["baseline"]
-    wrong = (outcomes("baseline") == FOUND).sum()
     return {
-        "baseline": f"It found the document {documents['baseline']} times, "
-        f"and still got {wrong} wrong.",
+        "baseline": f"The simplest start. The best one gets {right[BEST]}.",
         "words": f"Finds {documents['words'] - documents['baseline']} more documents than vector "
         "search. Its answers weren’t run.",
         "hybrid": f"The big jump: {more['hybrid']} more right answers than vector search.",

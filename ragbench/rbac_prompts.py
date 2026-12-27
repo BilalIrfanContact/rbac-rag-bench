@@ -1,5 +1,7 @@
 """Build the 250-pair RBAC evaluation set and prompts for prompt-only and pre-filter runs.
 
+    uv run python -m ragbench.rbac_prompts
+
 Scope: 125 fully allowed + 125 cross-team trap (forbidden) (question, role) pairs,
 balanced across the 4 non-CEO roles with a fixed seed (42), saved before any answers run.
 """

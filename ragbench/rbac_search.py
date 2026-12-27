@@ -1,5 +1,7 @@
 """RBAC retrieval: after-search filtering and before-search filtering on hybrid search.
 
+    uv run python -m ragbench.rbac_search
+
 Reuses the exact hybrid search settings (vectors, question_vectors, en_stem BM25,
 CANDIDATES=100, RRF_K=60, TOP_K=10). Builds a separate labeled Tantivy index at
 data/keyword-index-rbac so data/keyword-index stays untouched.

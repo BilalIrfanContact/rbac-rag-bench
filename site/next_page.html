@@ -38,7 +38,7 @@ canvas{display:block;position:absolute;inset:0;width:100%;height:100%}
 .open #panel{padding-right:var(--side)}
 .open #field{margin:clamp(12px,5vh,56px) var(--side) 16px}
 h1,h2{font-weight:800;line-height:1.02;letter-spacing:-.03em;text-wrap:balance}
-h1{font-size:clamp(34px,min(4.7vw,7.8vh),76px);max-width:16em}
+h1{font-size:clamp(34px,min(3.7vw,6vh),60px);max-width:16em}
 h1 span{display:block;text-wrap:balance}
 h2{font-size:clamp(28px,min(3.3vw,7vh),56px)}
 h2 .more{display:inline-block;font-size:.62em;font-weight:600;letter-spacing:-.01em} /* the technical part of a name */
@@ -76,18 +76,21 @@ h2 .more{display:inline-block;font-size:.62em;font-weight:600;letter-spacing:-.0
 #ui #guess{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
 #ui:has(#guess:focus-visible) .grip span{outline:3px solid var(--cream);outline-offset:3px}
 /* the opening is one sentence, with the beads as its middle word, and two doors shaped like long beads */
-.first #ui{grid-template:"panel" 1fr "field" min(46vh,29vw) "foot" 1.5fr/minmax(0,1fr);text-align:center}
+.first #ui{grid-template:"panel" 1fr "field" min(42.5vh,26.5vw) "foot" 1.5fr/minmax(0,1fr);text-align:center}
 .first.tall #ui{grid-template-rows:1fr min(42vh,47vw) 1.5fr}
 .first #panel{align-self:end;padding-bottom:0}.first #field{margin-block:clamp(6px,2vh,20px)}
-.first h1{max-width:none;font-size:clamp(34px,min(6.2vw,9vh),104px)}.first.tall h1{font-size:min(12vw,8vh)}
+.first h1{max-width:none;font-size:clamp(34px,min(4.9vw,7.1vh),82px)}.first.tall h1{font-size:min(12vw,8vh)}
 .doors{display:flex;flex-wrap:wrap;justify-content:center;gap:12px 20px;margin-top:clamp(12px,4vh,44px)}
 .door{padding:12px 34px 14px;border-radius:99px;text-decoration:none;font-size:16px;line-height:1.25;color:var(--dark);background:radial-gradient(120% 190% at 30% 12%,#fffaee,#ffecd0 55%,#e2b088);box-shadow:3px 6px 14px #46080259;transition:transform .2s}
 .door b{display:block;font-size:22px}
 .door+.door{color:var(--cream);background:radial-gradient(120% 190% at 30% 12%,#84261a,#62180b 50%,#380c05)}
+/* beside a mouse the buttons can be smaller than under a finger */
+@media(min-height:621px){.first:not(.tall) .door{padding:8px 26px 10px;font-size:14px}.first:not(.tall) .door b{font-size:17px}}
 .hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .done .main{visibility:hidden}
 .open .play{justify-content:center}
 .open .play .main{font-size:18px;padding:15px 24px}
+@media(min-height:621px){.open:not(.tall) .play .main{font-size:16px;padding:12px 22px}}
 .with-play{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:10px 24px}
 .with-play>:last-child{margin-left:auto}.tall .with-play>:last-child{margin-left:0}
 .fine{font-size:14px;color:#ffdcc4;text-align:right;text-wrap:balance}

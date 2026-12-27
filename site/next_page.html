@@ -327,11 +327,12 @@ function shake(){if(calm)return;for(let i=0;i<N;i++)if(!gone[i]){held[i]=0;vx[i]
 /* Where beads go. The free part of the screen is #field. */
 const box=()=>{const f=field.getBoundingClientRect(),s=stage.getBoundingClientRect();return{x:f.left-s.left,y:f.top-s.top,w:f.width,h:f.height}};
 function radius(r){ST=r=Math.max(r,1);if(!started||calm)S=r;sprites=makeSprites(r)}
-// A number drawn by the beads in `who`, `high` pixels tall or as large as fits. Beads keep their order from left to right.
+// A number drawn by the beads in `who`, `high` pixels tall or as large as fits. With few beads, as in 22, it is lower,
+// because beads much larger than in the other numbers look heavy. Beads keep their order from left to right.
 function number(text,who,shade,b=box(),high=0){
   const p=D.shapes[tall?'1.55':'1'][text],spots=[];let ex=0,ey=0;
   for(let k=0;k<p.length;k+=2){spots.push([p[k]/50,p[k+1]/50]);ex=Math.max(ex,Math.abs(p[k]/50));ey=Math.max(ey,Math.abs(p[k+1]/50))}
-  const r=high?high/2/(ey+1):Math.min(b.w/2/(ex+1),b.h/2/(ey+1),tall?17:30);radius(r);
+  const r=high?Math.min(high/2/(ey+1),.07*high):Math.min(b.w/2/(ex+1),b.h/2/(ey+1),tall?17:30);radius(r);
   spots.sort((a,c)=>a[0]-c[0]);const order=[...who].sort((a,c)=>(gone[a]?nx[a]:x[a])-(gone[c]?nx[c]:x[c]));
   order.forEach((i,k)=>send(i,PLACE,b.x+b.w/2+spots[k][0]*r,b.y+b.h/2+spots[k][1]*r,shade,.05+.3*k/order.length+.2*jit[i]));
 }
@@ -544,7 +545,7 @@ function show(next,how){
   else if(view==='guess'){there=false;ask500()}
   else if(role>=0){shake();deal(true)}
   else if(how==='number'&&!calm){
-    // As tall for every technique, so 0, 80 and 342 are one set. In the middle of the room that the words leave.
+    // The same size for every technique, so 0, 80 and 342 are one set. In the middle of the room that the words leave.
     const who=new Set(counted(view)),b=box(),said=[...panel.children].filter(e=>!e.classList.contains('late')).at(-1).getBoundingClientRect().bottom-stage.getBoundingClientRect().top;
     if(tall){b.h+=b.y-said;b.y=said}
     number(String(VIEWS[view].big),who,shadeOf(view,who.values().next().value),b,tall?Math.min(.3*H,.6*b.w):Math.min(.465*H,.37*b.w));

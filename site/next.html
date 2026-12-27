@@ -182,10 +182,11 @@ h2 .more{display:inline-block;font-size:.62em;font-weight:600;letter-spacing:-.0
 @media(max-height:440px){.low #panel:has(.talk) h2+p,.low:has([data-how]) h2+p:not(.note){display:none}}
 @media(max-height:720px) and (max-width:560px){.doors{gap:10px 8px}.door{padding:9px 18px 11px;font-size:14px}.door b{font-size:18px}}
 @media(max-height:440px) and (max-width:700px){.low:not(.open) .play button,.low .play a{font-size:13px;padding:8px}}
-#end{background:var(--dark);padding:clamp(32px,5vw,64px) var(--side) 48px;position:relative}
+#end{background:var(--dark);padding:clamp(32px,5vw,64px) var(--side) 48px;position:relative;min-height:calc(100vh - var(--top))}
 #end i{font-style:normal;color:var(--soft)}
-#end>div{max-width:1240px}
-.onward{display:inline-block;margin-top:44px;font-size:clamp(23px,3vw,40px);font-weight:800;white-space:nowrap;letter-spacing:-.02em;line-height:1.1;color:var(--cream);text-underline-offset:.16em;text-decoration-thickness:3px}
+#end>div{max-width:1380px}
+#end h2{font-size:clamp(28px,2.2vw,38px)}
+.onward{display:inline-block;margin-top:44px;font-size:clamp(23px,1.55vw,28px);font-weight:800;white-space:nowrap;letter-spacing:-.02em;line-height:1.1;color:var(--cream);text-underline-offset:.16em;text-decoration-thickness:3px}
 .to::after{content:"↓";display:inline-block;margin-left:.3em;transform:rotate(-90deg)} /* the font has no arrow to the right */
 /* how it was tested: the steps on a string of beads. A step has the colour of the machine it ran on. */
 .setup{position:relative;margin-top:28px}
@@ -202,15 +203,19 @@ h2 .more{display:inline-block;font-size:.62em;font-weight:600;letter-spacing:-.0
 .laptop{background:radial-gradient(130% 160% at 25% 10%,#ffd08a,#f59b3c 75%,#e58a2b)}
 .setup .google{color:var(--cream);background:radial-gradient(130% 160% at 25% 10%,#a83a22,#84261a 60%,#62180b)}
 .guard{display:inline-block;padding:7px 13px 8px;border-radius:99px;font-size:15px;font-weight:700;line-height:1;background:var(--dark);color:var(--cream);box-shadow:0 0 0 2px var(--cream)}
-.setup .guard{margin:6px 0 8px}
+.setup li .guard{margin:6px 0 8px}
 .key{margin-top:24px}.key .guard{margin-right:4px}
 .lane{display:none}
 /* with room beside each other, every machine has its own row, and the string goes from row to row */
 @media(min-width:1040px){
-.setup{display:grid;grid-template:auto repeat(3,auto)/124px repeat(8,minmax(0,1fr));row-gap:34px;column-gap:14px}
+.setup{display:grid;grid-template:auto repeat(3,auto)/124px repeat(8,minmax(0,1fr));row-gap:22px;column-gap:14px;margin-top:16px}
+#end{padding-top:28px}.onward{margin-top:26px}.key{grid-area:1/7/auto/-1;align-self:center;margin:0 0 0 12px;font-size:16px}
+.setup li{padding:10px 14px 12px;border-radius:16px;font-size:14.5px;line-height:1.3}
+.setup h3{font-size:18px}.setup code{font-size:14.5px;margin:2px 0}.setup .but{margin-top:4px}
+.guard{font-size:14px;padding:4px 8px 5px;white-space:nowrap}.setup li .guard{margin:2px 0 5px}
 .setup ol{display:contents}
-.lane{display:block;font-size:15px;line-height:1.35;grid-column:1/-1;border-top:1px solid #ffefd833;padding-top:12px;margin-top:-17px}
-.lane b{display:block;font-size:20px}
+.lane{display:block;font-size:15px;line-height:1.35;grid-column:1/-1;border-top:1px solid #ffefd833;padding-top:8px;margin-top:-11px}
+.lane b{display:block;font-size:18px}
 .lane:nth-of-type(1),.colab{grid-row:2}.lane:nth-of-type(2),.laptop{grid-row:3}.lane:nth-of-type(3),.google{grid-row:4}
 .setup li{align-self:start}
 .setup small{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)} /* the row says it */
@@ -258,8 +263,8 @@ footer{margin-top:48px;font-size:20px;font-weight:700}
 <li class="colab" style="--at:5/span 2"><small>Colab, L4 GPU</small><p class="guard">Prompt-based control</p><h3>Answer</h3><code>gpt-oss-20b</code><p>Reads up to 10 chunks.</p></li>
 <li class="google" style="--at:6/span 2"><small>Google, Gemini API</small><h3>Grade</h3><code>Gemini 3.5 Flash-Lite</code><p>For each key fact, quotes the words that give it away.</p><p class="but">An AI graded, not a person.</p></li>
 <li class="laptop" style="--at:8/span 2"><small>Laptop: i7, 16 GB RAM, no GPU</small><h3>Check</h3><code>our scripts</code><p>Is each quote really in the answer?</p><p class="but">With the filters it flagged 2 and 10 answers. All false alarms: no forbidden document reached the AI. Small gaps can be chance.</p></li>
-</ol></div>
-<p class="key"><span class="guard">Like this</span> is where each protection sits. We tested each one alone, and once without any.</p>
+</ol>
+<p class="key"><span class="guard">Like this</span> is where each protection sits. We tested each one alone, and once without any.</p></div>
 <a class="onward to" href="#answers">Retrieval</a></div>
 <footer>Bilal Irfan</footer>
 </section>
@@ -813,7 +818,7 @@ function start(){
   addEventListener('scroll',()=>{scrolled();putAway()},{passive:true});
   let first=true;new ResizeObserver(()=>{if(first&&stage.clientWidth===W&&stage.clientHeight===H){first=false;return}first=false;resize();park()}).observe(stage);
   addEventListener('pointerdown',e=>{press=e.pointerType;putAway()});addEventListener('focusin',putAway);
-  new ResizeObserver(string).observe($('#end'));
+  const strung=new ResizeObserver(string);for(const e of document.querySelectorAll('.setup'))strung.observe(e); // also when its page opens
   swipes();wheels();keys();names();pages();
   new IntersectionObserver(e=>{seen=e[0].isIntersecting}).observe(stage);
   const move=e=>{const r=stage.getBoundingClientRect(),px=e.clientX-r.left,py=e.clientY-r.top,t=e.timeStamp,d=Math.max(4,t-(ptr.at||t));if(e.target.closest('.name')){ptr.on=false;return}explain(null);if(e.pointerType==='mouse')stay=false;if(ptr.on){ptr.vx=ptr.vx*.4+.6*(px-ptr.x)/d*1000;ptr.vy=ptr.vy*.4+.6*(py-ptr.y)/d*1000}ptr.at=t;ptr.x=px;ptr.y=py;ptr.on=true};

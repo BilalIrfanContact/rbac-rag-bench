@@ -87,7 +87,7 @@ h2{font-size:clamp(28px,min(3.3vw,7vh),56px)}
 /* the name of a section of the map, and what it means. The ring with a question mark says it can be opened. */
 #labels .name{display:flex;align-items:center;gap:6px;cursor:help;padding:0;border-radius:6px;box-shadow:none;font-size:15px;line-height:18px}
 #labels .name::after{content:"?";width:15px;height:15px;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--soft);color:var(--soft);font-size:11px;line-height:15px;text-align:center}
-#labels .name::before{content:"";position:absolute;inset:-9px -10px -6px} /* a bigger target for a finger */
+#labels .name::before{content:"";position:absolute;inset:-11px -10px -1px} /* a bigger target for a finger */
 #labels .name[aria-describedby]::after{background:var(--cream);color:var(--dark)}
 #tip b{margin:0 0 4px}#tip q{display:block;margin-top:8px;font-style:italic;quotes:"“" "”"}
 #card b,#tip b{display:block;margin-top:8px;font-weight:700}
@@ -244,7 +244,8 @@ const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const clamp=(v,a=0,b=1)=>v<a?a:v>b?b:v;
 let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
 
-const ptr={x:-999,y:-999,vx:0,vy:0,on:false,t:0,rest:0}; // the mouse or finger
+const ptr={x:-999,y:-999,vx:0,vy:0,on:false,rest:0}; // the mouse or finger
+let press='mouse'; // what pressed the screen last: "mouse", "touch" or "pen"
 
 /* ---- the screen being shown ---- */
 let W=0,H=0,dpr=1,tall=false,floor=0;
@@ -420,7 +421,7 @@ function write(){
 // how: "story" while scrolling (the number first, then the map), "menu" (tumble straight into the map), "place" (no show).
 function show(next,how){
   explain(null);view=next;ptr.on=false; // a resting mouse opens no card on a new screen
-  if(!isSecret(view))role=-1;asked.clear();out=0;cascade=[];shells.length=0;plan=null;read(-1);
+  if(!isSecret(view))role=-1;asked.clear();out=0;cascade=[];shells.length=0;plan=null;putAway();
   const opening=!(view>=0);stage.classList.toggle('open',opening);stage.classList.remove('there');dock.hidden=opening;
   for(const b of dock.querySelectorAll('button')){if(+b.dataset.view===view){b.setAttribute('aria-current','true');dock.scrollTo({left:b.offsetLeft-(W-b.offsetWidth)/2,behavior:calm?'instant':'smooth'})}else b.removeAttribute('aria-current')}
   write();floor=dock.hidden?H:H-dock.offsetHeight;
@@ -505,6 +506,10 @@ function step(dt,time){
 function rest(){S=ST;for(let i=0;i<N;i++){listen(i);x[i]=tx[i];y[i]=gone[i]?H+S*9:ty[i];tone[i]=toneT[i];size[i]=sizeT[i]}draw()}
 
 /* ---- a bead's card ---- */
+// Under a mouse the card lasts as long as the mouse rests on its bead, clicked or not. Opened by a finger or the arrow
+// keys it stays, until a press, a scroll, Escape or Tab.
+let stay=false;
+const putAway=()=>{stay=false;read(-1)};
 const say=(tag,text)=>{const e=document.createElement(tag);e.textContent=text;card.append(e)};
 function read(i,force){
   if(i>=0&&(!(view>=0&&i<members(view))||role>=0))i=-1; // in the game, the answer is told beside the beads
@@ -529,7 +534,7 @@ const tip=$('#tip');let named=null; // the name whose meaning is open
 function explain(name){
   if(named)named.removeAttribute('aria-describedby');
   named=name;tip.classList.toggle('on',!!name);if(!name)return;
-  read(-1);ptr.on=false;ptr.t=0;name.setAttribute('aria-describedby','tip');
+  putAway();ptr.on=false;name.setAttribute('aria-describedby','tip');
   const [title,,meaning,example]=D.kinds[name.dataset.kind];tip.textContent='';
   for(const [tag,text] of [['b',title],['span',meaning],['q',example]]){const e=document.createElement(tag);e.textContent=text;tip.append(e)}
   // above the name, so its own beads stay in sight. Without room there, below its beads.
@@ -539,16 +544,16 @@ function explain(name){
 }
 function names(){
   const of=e=>e.target.closest&&e.target.closest('.name');
-  let press='mouse',was=null,shut=null; // shut: closed with Escape, so it stays closed until the mouse has left it
+  let was=null,shut=null; // shut: closed with Escape, so it stays closed until the mouse has left it
   // on a move, not on entering: a resting mouse opens nothing when a new screen puts a name under it
   labels.addEventListener('pointermove',e=>{const n=of(e);if(e.pointerType==='mouse'&&n&&n!==named&&n!==shut)explain(n)});
   labels.addEventListener('pointerout',e=>{if(e.pointerType==='mouse'&&of(e)){shut=null;explain(null)}});
   labels.addEventListener('focusin',e=>{if(of(e)&&of(e).matches(':focus-visible'))explain(of(e))});
   labels.addEventListener('focusout',()=>explain(null));
-  addEventListener('pointerdown',e=>{press=e.pointerType;was=named;if(named&&of(e)!==named)explain(null)});
+  addEventListener('pointerdown',e=>{was=named;if(named&&of(e)!==named)explain(null)});
   // a tap opens it and a second tap closes it; under a mouse it is open already
   labels.addEventListener('click',e=>{if(of(e)&&press!=='mouse')explain(was===of(e)?null:of(e))});
-  addEventListener('keydown',e=>{if(e.key==='Escape'){shut=named;explain(null)}});
+  addEventListener('keydown',e=>{if(e.key==='Escape'){shut=named;explain(null);putAway()}});
 }
 
 /* ---- steps: one scroll is one screen ---- */
@@ -626,7 +631,7 @@ function keys(){
     const now=performance.now(),by=e.key===' '?(e.shiftKey?-1:1):{ArrowDown:1,PageDown:1,ArrowUp:-1,PageUp:-1}[e.key];hand=now;
     if(e.key==='Home'){e.preventDefault();go(0)}
     const side={ArrowLeft:-1,ArrowRight:1}[e.key];
-    if(side&&!over&&view>=0&&e.target===document.body){const n=members(view);read((pick<0?(side>0?0:n-1):pick+side+n)%n);ptr.t=6}
+    if(side&&!over&&view>=0&&e.target===document.body){const n=members(view);read((pick<0?(side>0?0:n-1):pick+side+n)%n);stay=true}
     if(!by||over)return; // End, and any key among the tables, scrolls as usual
     const wait=e.repeat&&now-last<450;
     if(!wait&&by>0&&goal===LAST)return;
@@ -641,8 +646,7 @@ function frame(now){
   const dt=clamp((now-prev)/1000,.001,.05);prev=now;time+=dt;
   if(plan&&(plan.t-=dt)<=0){const f=plan.f;plan=null;f()}
   ptr.vx*=Math.exp(-dt/.05);ptr.vy*=Math.exp(-dt/.05);
-  if(ptr.on&&Math.hypot(ptr.vx,ptr.vy)<40){ptr.rest+=dt;if(ptr.rest>.09&&ptr.t<=0)read(nearest(ptr.x,ptr.y,S*1.5))}else if(ptr.t<=0){ptr.rest=0;if(pick>=0)read(-1)}
-  if(ptr.t>0){ptr.t-=dt;if(ptr.t<=0)read(-1)}
+  if(stay);else if(ptr.on&&Math.hypot(ptr.vx,ptr.vy)<40){ptr.rest+=dt;if(ptr.rest>.09)read(nearest(ptr.x,ptr.y,S*1.5))}else{ptr.rest=0;read(-1)}
   if(ripple){ripple.r+=dt*Math.max(700,S*70);if(ripple.r>W*1.5)ripple=null}else if((nextRipple-=dt)<0){nextRipple=4.5;ripple={x:W*rnd(),y:H*.5,r:0,a:.75}}
   if(calm)return;
   S+=(ST-S)*(1-Math.exp(-dt*6));
@@ -661,11 +665,12 @@ function start(){
   dock.innerHTML=group('Finding answers',0,SECRETS)+group('Keeping secrets',SECRETS);
   for(const menu of [dock,$('#end')])menu.addEventListener('click',e=>{const b=e.target.closest('[data-view]');if(b)pickView(+b.dataset.view)});
   resize();scrolled();started=true;prev=performance.now();requestAnimationFrame(frame);
-  addEventListener('scroll',()=>{scrolled();if(ptr.t>0)ptr.t=.001},{passive:true});
+  addEventListener('scroll',()=>{scrolled();putAway()},{passive:true});
   let first=true;new ResizeObserver(()=>{if(first&&stage.clientWidth===W&&stage.clientHeight===H){first=false;return}first=false;resize();park()}).observe(stage);
+  addEventListener('pointerdown',e=>{press=e.pointerType;putAway()});addEventListener('focusin',putAway);
   swipes();wheels();keys();names();
   new IntersectionObserver(e=>{seen=e[0].isIntersecting}).observe(stage);
-  const move=e=>{const r=stage.getBoundingClientRect(),px=e.clientX-r.left,py=e.clientY-r.top,t=e.timeStamp,d=Math.max(4,t-(ptr.at||t));if(e.target.closest('.name')){ptr.on=false;return}explain(null);if(ptr.on){ptr.vx=ptr.vx*.4+.6*(px-ptr.x)/d*1000;ptr.vy=ptr.vy*.4+.6*(py-ptr.y)/d*1000}ptr.at=t;ptr.x=px;ptr.y=py;ptr.on=true};
+  const move=e=>{const r=stage.getBoundingClientRect(),px=e.clientX-r.left,py=e.clientY-r.top,t=e.timeStamp,d=Math.max(4,t-(ptr.at||t));if(e.target.closest('.name')){ptr.on=false;return}explain(null);if(e.pointerType==='mouse')stay=false;if(ptr.on){ptr.vx=ptr.vx*.4+.6*(px-ptr.x)/d*1000;ptr.vy=ptr.vy*.4+.6*(py-ptr.y)/d*1000}ptr.at=t;ptr.x=px;ptr.y=py;ptr.on=true};
   // on the guess screen a sideways drag, or a press, fills the beads up to the finger
   let from0=null;const fillTo=e=>{const a=places[0][0],b=places[N-1][0];fill((e.clientX-stage.getBoundingClientRect().left-a+S)/(b-a+2*S)*N)};
   stage.addEventListener('pointermove',e=>{move(e);if(view==='guess'&&from0&&(from0.drag||Math.abs(e.clientX-from0.x)>8&&Math.abs(e.clientX-from0.x)>Math.abs(e.clientY-from0.y))){from0.drag=true;fillTo(e)}});
@@ -677,14 +682,14 @@ function start(){
     if(view==='guess'){fillTo(e);return}
     const r=stage.getBoundingClientRect(),px=e.clientX-r.left,py=e.clientY-r.top,n=nearest(px,py,Math.max(S*2,22)),reach=S*18;
     if(!calm&&role<0)for(let i=0;i<N;i++){const dx=x[i]-px,dy=y[i]-py,d=Math.hypot(dx,dy)+1;if(d<reach&&i!==n){const f=(1-d/reach)**2*S*170/d;vx[i]+=dx*f;vy[i]+=dy*f-(held[i]?0:S*30*(1-d/reach));age[i]=Math.min(age[i],.12)}}
-    if(role>=0){if(n>=0&&n<TESTS)ask(n)}else{read(n);ptr.t=n>=0?5:0}});
+    if(role>=0){if(n>=0&&n<TESTS)ask(n)}else{read(n);stay=n>=0&&press!=='mouse'}});
   foot.addEventListener('input',e=>fill(+e.target.value));
   $('#ui').addEventListener('click',e=>{const b=e.target.closest('#foot button,#labels button:not(.name)');if(!b)return;
     if('check' in b.dataset)check();
     else if(b.dataset.role)be(+b.dataset.role);
     else if(b.dataset.ask==='all')askAll();
     else{const left=testsOf(role).filter(i=>!asked.has(i));if(left.length)ask(left[Math.floor(rnd()*left.length)])}});
-  stage.addEventListener('pointerleave',()=>{ptr.on=false;ptr.vx=ptr.vy=0;if(ptr.t<=0)read(-1)});
+  stage.addEventListener('pointerleave',()=>{ptr.on=false;ptr.vx=ptr.vy=0});
   addEventListener('pointerup',e=>{if(e.pointerType!=='mouse')ptr.on=false});addEventListener('pointercancel',()=>{ptr.on=false;from0=null});
 }
 start();

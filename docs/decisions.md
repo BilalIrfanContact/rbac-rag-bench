@@ -506,3 +506,11 @@ pre-filtering, retrieval hit (top 10), accuracy, data leak with a leak rate, and
 
 Colab kept answering that no L4 was available, so I stopped the tries for now. The page says keyword
 search's answers weren't run. The questions and their chunks are saved, so the run can start later.
+
+## 2026-12-27: Headings, buttons and the setup diagrams get smaller on a laptop
+
+They felt too big for the screen. The opening's words and buttons, the guess screen's heading and button,
+"How we tested this" with its diagrams, and the link to the other page all shrink. The beaded 500K shrinks
+only a little.
+
+- **Kept:** technique names and headlines, which are alright as they are.

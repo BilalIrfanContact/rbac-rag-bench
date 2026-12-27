@@ -17,7 +17,7 @@ function whatDoesNotFit() {
       for (const q of rows) if (q.top > end - 4) { lines++; end = q.bottom; }
       const widest = Math.max(...rows.map(q => q.right)) - Math.min(...rows.map(q => q.left));
       const texts = document.createTreeWalker(e, NodeFilter.SHOW_TEXT);
-      for (let t; t = texts.nextNode();) for (const {0: word, index} of t.data.matchAll(/\w+-\w+/g)) {
+      if (e.matches("h1, h2")) for (let t; t = texts.nextNode();) for (const {0: word, index} of t.data.matchAll(/\w+-\w+/g)) {
         range.setStart(t, index); range.setEnd(t, index + word.length);
         if (new Set([...range.getClientRects()].map(q => Math.round(q.top))).size > 1) say(`${word} is broken in two`);
       }

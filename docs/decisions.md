@@ -522,3 +522,10 @@ from the bottom menu, shows its number in beads first and then drops them into t
 skips it, because it makes no sense there.
 
 - **Not chosen:** removing it everywhere, which the assistant suggested.
+
+## 2026-12-27: My name sits quietly in the corner, with links
+
+The name at the bottom of both pages was big and bold. It becomes one small, quiet line with links to my
+portfolio, LinkedIn and GitHub profile.
+
+- **Still open:** whether this project's code becomes public, so the page doesn't link to it.

@@ -1,4 +1,4 @@
-// Runs inside site/next.html. Goes through every screen in the window as it is now, and returns what does not fit.
+// Runs inside site/index.html. Goes through every screen in the window as it is now, and returns what does not fit.
 function whatDoesNotFit() {
   const problems = [];
   const box = e => e.getBoundingClientRect();

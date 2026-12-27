@@ -1,4 +1,4 @@
-"""Work out where the beads go so that 330 of them read as "330". Writes site/shapes.json.
+"""Work out where the beads go so that 342 of them read as "342". Writes site/shapes.json.
 
     PYTHONPATH=. uv run python site/shapes.py    # takes a minute or so, and needs Google Chrome
 
@@ -15,8 +15,7 @@ import tempfile
 from pathlib import Path
 
 import numpy as np
-from build import SITE, secrets_story, story
-from build_next import numbers
+from build import SITE, numbers
 from scipy.ndimage import distance_transform_edt, maximum_filter
 from scipy.spatial import cKDTree
 
@@ -108,7 +107,7 @@ def spread(mask: np.ndarray, count: int) -> np.ndarray:
 
 
 def main() -> None:
-    beads = {text: int(flags.sum()) for text, flags in story() + secrets_story()} | numbers()
+    beads = numbers()
     jobs = [(text, stretch) for stretch in STRETCHES for text in beads]
     shapes: dict[str, dict[str, list]] = {stretch: {} for stretch in STRETCHES}
     drawn = draw([(text, "1" if beads[text] < FEW else stretch) for text, stretch in jobs])

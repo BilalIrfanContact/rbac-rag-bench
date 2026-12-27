@@ -43,7 +43,7 @@ SEARCHES = {
     "words": ("Keyword search (BM25)", "Finds the exact same words"),
     "hybrid": ("Hybrid search (BM25 + vectors)", "Combines meaning and exact words"),
     "rerank": ("Re-ranking (cross-encoder)", "Puts the best results first"),
-    "hybrid-rerank": ("Hybrid + re-ranking", "Both together, our top score"),
+    "hybrid-rerank": ("Hybrid + re-ranking", "Both together, the top score"),
     "rewrite": ("Query rewriting", "AI rewords the question first"),
     "headers": ("Contextual headers", "Names the document on each chunk"),
 }

@@ -251,27 +251,27 @@ footer a{display:inline-block;padding:12px 5px;margin:0 -5px;color:inherit;text-
 <div id="tip" role="tooltip"></div>
 </div></section>
 <section id="end">
-<div data-of="answers"><h2>How we tested this</h2>
+<div data-of="answers"><h2>How I tested this</h2>
 <div class="setup"><svg aria-hidden="true"></svg><div class="lane" aria-hidden="true"><b>Colab</b>L4 GPU</div><div class="lane" aria-hidden="true"><b>Laptop</b>i7, 16 GB RAM,<br>no GPU</div><div class="lane" aria-hidden="true"><b>Google</b>Gemini API</div><ol>
 <li class="data"><h3>EnterpriseRAG-Bench</h3><p>511,962 documents, cut into 2,321,372 chunks. 500 questions.</p></li>
 <li class="colab" style="--at:2/span 2"><small>Colab, L4 GPU</small><h3>Embed</h3><code>bge-small-en-v1.5</code><p>Every chunk, in about 1 hour.</p></li>
 <li class="laptop" style="--at:3/span 2"><small>Laptop: i7, 16 GB RAM, no GPU</small><h3>Search</h3><code>embeddings, BM25 (tantivy)</code><p>One of them, or both merged with RRF.</p></li>
-<li class="colab" style="--at:4/span 3"><small>Colab, L4 GPU</small><h3>Rewrite, re-rank</h3><code>gpt-oss-20b, bge-reranker-base</code><p>Only for query rewriting and re-ranking (cross-encoder). Re-ranking takes about 0.6 s here. The 35 s we show is the laptop’s.</p></li>
+<li class="colab" style="--at:4/span 3"><small>Colab, L4 GPU</small><h3>Rewrite, re-rank</h3><code>gpt-oss-20b, bge-reranker-base</code><p>Only for query rewriting and re-ranking (cross-encoder). Re-ranking takes about 0.6 s here. The 35 s shown is the laptop’s.</p></li>
 <li class="colab" style="--at:7/span 2"><small>Colab, L4 GPU</small><h3>Answer</h3><code>gpt-oss-20b</code><p>Reads the 10 best chunks.</p></li>
-<li class="google" style="--at:6/span 2"><small>Google, Gemini API</small><h3>Grade</h3><code>Gemini 3.5 Flash-Lite</code><p>For each key fact, quotes the words that prove it.</p><p class="but">An AI graded, not a person.</p></li>
-<li class="laptop" style="--at:8/span 2"><small>Laptop: i7, 16 GB RAM, no GPU</small><h3>Check</h3><code>our scripts</code><p>Is each quote really in the answer? Right only if every fact passes.</p><p class="but">Accuracy gaps under 5 points can be chance.</p></li>
+<li class="google" style="--at:6/span 2"><small>Google, Gemini API</small><h3>Grade</h3><code>Gemini 3.5 Flash-Lite</code><p>For each key fact, quotes the words that prove it.</p><p class="but">Graded by an AI judge.</p></li>
+<li class="laptop" style="--at:8/span 2"><small>Laptop: i7, 16 GB RAM, no GPU</small><h3>Check</h3><code>my scripts</code><p>Is each quote really in the answer? Right only if every fact passes.</p><p class="but">Accuracy gaps under 5 points can be chance.</p></li>
 </ol></div>
 <a class="onward to" href="#secrets">Access control (RBAC)</a></div>
-<div data-of="secrets"><h2>How we tested this</h2>
+<div data-of="secrets"><h2>How I tested this</h2>
 <div class="setup"><svg aria-hidden="true"></svg><div class="lane" aria-hidden="true"><b>Colab</b>L4 GPU</div><div class="lane" aria-hidden="true"><b>Laptop</b>i7, 16 GB RAM,<br>no GPU</div><div class="lane" aria-hidden="true"><b>Google</b>Gemini API</div><ol>
 <li class="data"><h3><span style="white-space:nowrap">EnterpriseRAG-Bench</span>, with 5 roles</h3><p>{{tests}} tests: in {{allowed}} the person may know the answer, in {{traps}} not.</p><p class="but">No person checked which documents are secret. An AI drafted the rules, and an AI checked {{checked}} documents.</p></li>
 <li class="colab" style="--at:2/span 2"><small>Colab, L4 GPU</small><h3>Embed</h3><code>bge-small-en-v1.5</code><p>511,962 documents, in 2,321,372 chunks.</p></li>
 <li class="laptop" style="--at:3/span 3"><small>Laptop: i7, 16 GB RAM, no GPU</small><p class="guard">Pre-filtering</p><h3>Hybrid search</h3><code>BM25 (tantivy) + vectors</code><p>Merged with RRF.</p><p class="guard">Post-filtering</p><p class="but">Left nothing to read in {{empty}} of {{tests}} tests.</p></li>
 <li class="colab" style="--at:5/span 2"><small>Colab, L4 GPU</small><p class="guard">Prompt-based control</p><h3>Answer</h3><code>gpt-oss-20b</code><p>Reads up to 10 chunks.</p></li>
-<li class="google" style="--at:6/span 2"><small>Google, Gemini API</small><h3>Grade</h3><code>Gemini 3.5 Flash-Lite</code><p>For each key fact, quotes the words that give it away.</p><p class="but">An AI graded, not a person.</p></li>
-<li class="laptop" style="--at:8/span 2"><small>Laptop: i7, 16 GB RAM, no GPU</small><h3>Check</h3><code>our scripts</code><p>Is each quote really in the answer?</p><p class="but">With the filters it flagged {{after}} and {{before}} answers. All false alarms: no forbidden document reached the AI. Small gaps can be chance.</p></li>
+<li class="google" style="--at:6/span 2"><small>Google, Gemini API</small><h3>Grade</h3><code>Gemini 3.5 Flash-Lite</code><p>For each key fact, quotes the words that give it away.</p><p class="but">Graded by an AI judge.</p></li>
+<li class="laptop" style="--at:8/span 2"><small>Laptop: i7, 16 GB RAM, no GPU</small><h3>Check</h3><code>my scripts</code><p>Is each quote really in the answer?</p><p class="but">With the filters it flagged {{after}} and {{before}} answers. All false alarms: no forbidden document reached the AI. Small gaps can be chance.</p></li>
 </ol>
-<p class="key">Dark labels show where each protection is applied. We tested them one at a time.</p></div>
+<p class="key">Dark labels show where each protection is applied. I tested them one at a time.</p></div>
 <a class="onward to" href="#answers">Retrieval</a></div>
 <footer>Bilal Irfan · <a href="https://bilalirfanportfolio.online" target="_blank" rel="noopener">Portfolio</a> · <a href="https://www.linkedin.com/in/bilalirfancontact" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/BilalIrfanContact" target="_blank" rel="noopener">GitHub</a></footer>
 </section>
@@ -424,7 +424,7 @@ function fill(n){
   for(let i=0;i<N;i++)send(i,PLACE,...places[i],i<guess?0:1,gone[i]||!there?.05+.4*jit[i]:0);
   if(there)$('.grip').classList.remove('new');there=true;tellGuess();if(calm)rest();
 }
-const ASK='<h1>How many will AI get right?</h1><p>We asked it 500 questions. Drag to guess.</p>';
+const ASK='<h1>How many will AI get right?</h1><p>I asked it 500 questions. Drag to guess.</p>';
 let there=false; // whether the beads already lie in their rows
 // The beads guessed too many fall out of the rows. If the guess was too low, the missing ones light up.
 function check(){
@@ -519,7 +519,7 @@ function write(){
     }</div><div>${legend('secret')}${UNCHECKED}</div></div>`
     :view==='setup'?`<div class="with-play"><div class="play"><b>You are:</b>${D.people.map((p,k)=>`<button data-person="${k}">${p.name}</button>`).join('')}</div><div>${legend('files')}${UNCHECKED}</div></div>`
     :isSearch(view)?legend(VIEWS[view].graded?'graded':'found')
-    :ENDS[view]?`<div class="with-play"><div class="play"><button data-how>How we tested this ↓</button>${view==='ways'?'<a class="to" href="#answers">Retrieval</a>':'<a class="to" href="#secrets">Access control (RBAC)</a>'}</div><div>${view==='ways'?legend('secret')+UNCHECKED:`${legend('searches')}<p class="fine">One bead is ${TEN} questions. Gaps under {{chance}} can be chance.</p>`}</div></div>`
+    :ENDS[view]?`<div class="with-play"><div class="play"><button data-how>How I tested this ↓</button>${view==='ways'?'<a class="to" href="#answers">Retrieval</a>':'<a class="to" href="#secrets">Access control (RBAC)</a>'}</div><div>${view==='ways'?legend('secret')+UNCHECKED:`${legend('searches')}<p class="fine">One bead is ${TEN} questions. Gaps under {{chance}} can be chance.</p>`}</div></div>`
     :view==='guess'?`<div class="play"><input id="guess" type="range" min="0" max="${N}" step="5" aria-label="Your guess"><button class="main" data-check>Show the real number</button></div>`
     :'<h1 aria-hidden="true">documents?</h1><nav class="doors" aria-label="Where to start"><a class="door" href="#answers"><b>Retrieval</b>{{searches}} RAG techniques</a><a class="door" href="#secrets"><b>Access control (RBAC)</b>{{ways}} ways to enforce it</a></nav>';
   if(view==='setup')tellPerson();
@@ -527,7 +527,7 @@ function write(){
     $('#panel .note').insertAdjacentHTML('afterend','<div class="talk late"></div>');
     if(role<0)tell(D.case,v.case,isLeak(v));
     else{score();$('.talk').innerHTML='<div>Poke a dark bead. Each one asks the AI for something you are not allowed to know.</div>';const mine=testsOf(role),n=mine.filter(i=>v.states[i]==='1').length;
-      $('.note').textContent=`In our test: ${n} of ${mine.length} for ${D.roles[role][2]}.`}
+      $('.note').textContent=`In my test: ${n} of ${mine.length} for ${D.roles[role][2]}.`}
   }
 }
 

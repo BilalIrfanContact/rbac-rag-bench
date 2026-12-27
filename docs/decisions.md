@@ -532,3 +532,10 @@ portfolio, LinkedIn and GitHub profile.
 - **One row:** the link to the other page gets smaller and thinner and my line a bit bigger, so the left and
   right of the footer match.
 - **Still open:** whether this project's code becomes public, so the page doesn't link to it.
+
+## 2026-12-27: The page says "I", not "we"
+
+It is a portfolio, signed with only my name, so "we" would leave readers wondering whose work it is. The note
+on grading now says "Graded by an AI judge" instead of adding that it wasn't a person.
+
+- **Kept:** the note that no person checked the secret labels.

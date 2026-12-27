@@ -12,6 +12,7 @@ are in [results.csv](../results/results.csv), and the reasons behind choices are
 | Chunks, up to 1,500 characters each | 2,321,372 |
 | Questions | 500 |
 | Questions that name the documents answering them | 470 |
+| Questions the files cannot answer, so the right answer says so | 20 |
 
 ## Models in use
 

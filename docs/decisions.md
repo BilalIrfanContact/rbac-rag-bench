@@ -447,3 +447,12 @@ I found the page too wordy in places and unclear in others: a reader scrolls wit
   the reader can try to get a secret out.
 - **Words:** few, and only where they add to the picture. The long text folds away.
 - **Until I approve it:** the current page stays as it is, and the new version is a separate file.
+
+## 2026-12-27: Five clearer sections on the bead map
+
+"Simple facts" and "Across one file" looked the same to me, and both are answered by one document, so they
+become one section. The five are: answer in one file (215), asked in different words (125), answer spread
+over files (40), tricky ones (90) and no file to find (30).
+
+- **Definitions:** pointing at a section's name shows what it means.
+- **Room:** more space between the sections.

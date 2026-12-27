@@ -165,29 +165,72 @@ def plain(answer: str) -> str:
     return " ".join(text.replace("\u202f%", "%").replace("\u2011", "-").split())
 
 
+def right_answers() -> dict[str, int]:
+    """The right answers of every search that has grades."""
+    right = {t: int(flags.sum()) for t in SEARCHES if (flags := correct(t)) is not None}
+    top = max(right, key=lambda t: right[t])
+    assert right[top] == right[BEST], (
+        f"{SEARCHES[top][0]} is now the best with {right[top]}, but the page says {BEST} is: "
+        "change BEST in site/build.py and the names in SEARCHES"
+    )
+    return right
+
+
+def tie(a: int, b: int) -> bool:
+    """Whether the gap between two numbers of right answers can be chance."""
+    return abs(a - b) < CHANCE * len(load_questions()) / 100
+
+
 def search_note(technique: str) -> str:
     """The one new thing to notice about a search, for a reader who sees them all in a row."""
     documents = {t: int(found(t).sum()) for t in SEARCHES}
-    right = {t: int(r.sum()) for t in SEARCHES if (r := correct(t)) is not None}
-    more = {t: n - right["baseline"] for t, n in right.items()}
-    small = CHANCE * len(load_questions()) / 100
+    right = right_answers()
+    vector, hybrid, words = right["baseline"], right["hybrid"], right.get("words")
+    more = {t: n - vector for t, n in right.items()}
     # The words below hold only while these do.
-    assert "words" not in right, "keyword search has answers now: give it a real note"
-    assert more["hybrid"] >= small and 0 < more["rerank"] < small and 0 < more["headers"] < small
-    assert more["rewrite"] <= 0 and abs(right[BEST] - right["hybrid"]) < small
-    assert documents[BEST] == max(documents.values())
+    assert not tie(hybrid, vector) and hybrid > vector, "hybrid search is no longer a big jump"
+    assert all(tie(right[t], vector) for t in ("rerank", "rewrite", "headers"))
+    assert more["rerank"] > 0 and more["headers"] > 0 and more["rewrite"] <= 0
+    assert tie(right[BEST], hybrid) and documents[BEST] == max(documents.values())
     seconds = search_seconds()
     assert seconds["headers"] <= seconds["baseline"]
+    if technique == "words":
+        if words is None:
+            return (
+                f"Finds {documents['words'] - documents['baseline']} more documents than vector "
+                "search. Its answers weren’t run."
+            )
+        if tie(words, vector):
+            return "About the same as vector search. The gap can be chance."
+        return f"{abs(more['words'])} {'more' if words > vector else 'fewer'} than vector search."
     return {
         "baseline": f"The simplest start. The best one gets {right[BEST]}.",
-        "words": f"Finds {documents['words'] - documents['baseline']} more documents than vector "
-        "search. Its answers weren’t run.",
-        "hybrid": f"The big jump: {more['hybrid']} more right answers than vector search.",
+        "hybrid": f"The big jump: {more['hybrid']} more right answers than vector search."
+        if words is None or not tie(words, hybrid)
+        else f"A tie with keyword search ({words}).",
         "rerank": f"Its {more['rerank']} more than vector search can be chance.",
         BEST: f"Finds the most documents, {documents[BEST]}, but only ties with hybrid search.",
-        "rewrite": f"The extra step didn’t help: vector search got {right['baseline']}.",
+        "rewrite": f"The extra step didn’t help: vector search got {vector}.",
         "headers": f"As fast as vector search. Its {more['headers']} more can be chance.",
     }[technique]
+
+
+def search_lesson() -> tuple[str, str]:
+    """What the first chapter ends with. Mixing is the lesson only while it beats both its halves."""
+    right, seconds = right_answers(), search_seconds()
+    vector, hybrid, words = right["baseline"], right["hybrid"], right.get("words")
+    assert max(seconds[t] for t in ("baseline", "words", "hybrid")) < 0.5, "not under half a second"
+    if words is None or not tie(words, hybrid):
+        return (
+            "Mix meaning with exact words.",
+            f"Hybrid search got {hybrid} right, vector search {vector}. "
+            "Both take under half a second.",
+        )
+    return (
+        "Exact words made the difference.",
+        f"Keyword search got {words} right, hybrid search {hybrid}, vector search {vector}. "
+        "All take under half a second.",
+    )
 
 
 def search_views(order: list[int]) -> list[dict]:
@@ -317,12 +360,9 @@ def case_question(text: str) -> str:
 
 def numbers() -> dict[str, int]:
     """The big numbers drawn with beads, and how many beads draw each. For site/shapes.py."""
-    _, order = places()
-    tests = secret_tests()
-    texts = {"500K": 500}
-    for view in search_views(order) + secret_views(tests):
-        texts[str(view["big"])] = view["big"] or len(tests)
-    return texts
+    right = right_answers()
+    drawn = [right["baseline"], right["hybrid"], int(leaked(UNPROTECTED).sum())]
+    return {"500K": 500} | {str(number): number for number in drawn}
 
 
 def search_table() -> str:
@@ -378,20 +418,20 @@ def build() -> str:
         "best": list(SEARCHES).index(BEST),
         "views": search_views(order) + secret_views(tests),
     }
-    searches, secrets = data["views"][: len(SEARCHES)], data["views"][len(SEARCHES) :]
-    right = {view["name"]: view["big"] for view in searches}
-    best, hybrid, plainest = (SEARCHES[t][0] for t in (BEST, "hybrid", "baseline"))
+    secrets = data["views"][len(SEARCHES) :]
+    right = right_answers()
+    lesson, lesson_why = search_lesson()
     traps, allowed = len(tests), len(permission_tests("allowed"))
     empty, empty_allowed = nothing_to_read()
     after, before = (int(leaked(way).sum()) for way in FILTERS)
     values = {
         "search_table": search_table(),
         "secret_table": secret_table(),
-        "hybrid": right[hybrid],
-        "plainest": right[plainest],
-        "best": right[best],
-        "best_share": f"{right[best] / len(questions):.1%}",
-        "hybrid_share": f"{right[hybrid] / len(questions):.1%}",
+        "lesson": lesson,
+        "lesson_why": lesson_why,
+        "best": right[BEST],
+        "best_share": f"{right[BEST] / len(questions):.1%}",
+        "hybrid_share": f"{right['hybrid'] / len(questions):.1%}",
         "found": found(BEST).sum(),
         "named": sum(bool(q.expected_doc_ids) for q in questions),
         "chance": CHANCE * len(questions) // 100,

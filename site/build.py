@@ -69,6 +69,8 @@ def correct(technique: str) -> Flags | None:
     if not path.exists():
         return None
     grades = {row["question_id"]: row["correct"] for row in read_jsonl(path)}
+    if len(grades) < len(load_questions()):
+        return None
     return np.array([grades[q.id] for q in load_questions()])
 
 

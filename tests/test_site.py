@@ -6,6 +6,7 @@ import shutil
 import subprocess
 from pathlib import Path
 
+import numpy as np
 import pytest
 
 from ragbench.corpus import DATA
@@ -83,3 +84,20 @@ def test_the_files_each_person_may_open_match_the_label_counts():
     assert {p["name"]: p["share"] for p in page["people"]} == {
         "Intern": 5, "Engineer": 53, "Sales": 38, "Security": 9, "CEO": 100,
     }
+
+
+@pytest.mark.skipif(not DATA.exists(), reason="needs the dataset")
+@pytest.mark.parametrize(
+    ("right", "lesson"),
+    [(110, "Mix meaning with exact words."), (130, "Exact words made the difference.")],
+)
+def test_the_next_page_builds_with_answers_for_keyword_search(right, lesson, monkeypatch):
+    monkeypatch.syspath_prepend(SITE)
+    import build_next
+
+    real = build_next.correct
+    flags = np.arange(500) < right
+    monkeypatch.setattr(build_next, "correct", lambda t: flags if t == "words" else real(t))
+    page = build_next.build()
+    assert lesson in page
+    assert "answers weren’t run" not in page

@@ -243,6 +243,13 @@ kinds of problem, most of them on low or very narrow windows.
   screen at 16 window sizes and fails if words are squeezed, cut off or on top of each other.
 - **Lesson:** checking a few known sizes only shows that those sizes work. Let a script try the ones between.
 
+### Numbers of the same height did not look the same size
+
+- **What happened:** the numbers in beads were made equally tall, but 22 still looked much bigger than 80 or 137.
+  It is drawn with 22 beads, so each bead had to be about twice as large.
+- **Fix:** a bead can be at most 7% of the number's height, so 22 is lower and its beads are close to the others'.
+- **Lesson:** equal measurements are not always equal to the eye. Look at the whole set side by side.
+
 ## Practical limits
 
 - **The re-ranker was too slow for the laptop:** 34 seconds a question, against about 0.6 on a Colab

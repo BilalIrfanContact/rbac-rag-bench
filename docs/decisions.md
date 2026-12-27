@@ -554,3 +554,11 @@ the page now say what was built and why, and still state the limit: an LLM judge
 from fixed rules, and that the labels aren't human-verified.
 
 - **Replaces:** the earlier wording on the page that no person has checked the secret labels.
+
+## 2026-12-28: The README has no setup or commands
+
+This is research, not a tool someone installs, so the README stops at the findings, the method and the limits.
+How to run each step stays at the top of its file in `ragbench/`.
+
+- **Also removed:** the README's note that the labels aren't human-verified. `docs/permissions.md` and the
+  page's setup diagram still say it.

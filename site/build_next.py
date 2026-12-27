@@ -205,7 +205,7 @@ def search_note(technique: str) -> str:
         return f"{abs(more['words'])} {'more' if words > vector else 'fewer'} than vector search."
     return {
         "baseline": f"The simplest start. The best one gets {right[BEST]}.",
-        "hybrid": f"The big jump: {more['hybrid']} more right answers than vector search."
+        "hybrid": f"The big jump: {more['hybrid']} more than vector search."
         if words is None or not tie(words, hybrid)
         else f"A tie with keyword search ({words}).",
         "rerank": f"Its {more['rerank']} more than vector search can be chance.",
@@ -425,6 +425,8 @@ def build() -> str:
     empty, empty_allowed = nothing_to_read()
     after, before = (int(leaked(way).sum()) for way in FILTERS)
     values = {
+        "searches": COUNTS[len(SEARCHES)].capitalize(),
+        "ways": COUNTS[len(WAYS)].capitalize(),
         "search_table": search_table(),
         "secret_table": secret_table(),
         "lesson": lesson,

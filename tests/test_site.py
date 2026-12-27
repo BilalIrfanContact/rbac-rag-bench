@@ -64,8 +64,9 @@ setTimeout(() => document.title = `step ${goal}, page at ${scrollY / length() * 
 
 
 @pytest.mark.skipif(not shutil.which("google-chrome"), reason="needs Google Chrome")
-@pytest.mark.parametrize("built", ["index.html", "next.html"])
-def test_each_flick_goes_one_whole_step(built, tmp_path):
+# In next.html the first flick goes from the opening to the first step of Finding answers.
+@pytest.mark.parametrize(("built", "steps"), [("index.html", 2), ("next.html", 1)])
+def test_each_flick_goes_one_whole_step(built, steps, tmp_path):
     page = tmp_path / "page.html"
     page.write_text((SITE / built).read_text() + TWO_FLICKS)
     command = ["google-chrome", "--headless=new", f"--user-data-dir={tmp_path}/profile"]
@@ -73,7 +74,7 @@ def test_each_flick_goes_one_whole_step(built, tmp_path):
     shown = subprocess.run(command, capture_output=True, text=True, check=True, timeout=60).stdout
     chosen = re.search(r"<title>step (\d+), page at (.+?)</title>", shown)
     assert chosen is not None
-    assert (int(chosen[1]), round(float(chosen[2]), 2)) == (2, 2)
+    assert (int(chosen[1]), round(float(chosen[2]), 2)) == (steps, steps)
 
 
 def test_the_files_each_person_may_open_match_the_label_counts():

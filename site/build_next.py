@@ -27,7 +27,6 @@ from build import (
     permission_tests,
     score,
     secrets_shown,
-    share,
     shorten,
 )
 from build import ROLES as WHO
@@ -365,31 +364,6 @@ def numbers() -> dict[str, int]:
     return {"500K": 500} | {str(number): number for number in drawn}
 
 
-def search_table() -> str:
-    named = sum(bool(q.expected_doc_ids) for q in load_questions())
-    seconds, rows = search_seconds(), []
-    for technique, (name, _) in SEARCHES.items():
-        right = correct(technique)
-        answered = "<i>not run</i>" if right is None else share(right, len(right))
-        rows.append(
-            f'<tr><th scope="row">{name}</th><td>{share(found(technique), named)}</td>'
-            f"<td>{answered}</td><td>{seconds[technique]} s</td></tr>"
-        )
-    return "\n".join(rows)
-
-
-def secret_table() -> str:
-    rows = []
-    for way, (name, _) in WAYS.items():
-        row, _ = score(way)
-        note = " <i>false alarms</i>" if way in FILTERS else ""
-        rows.append(
-            f'<tr><th scope="row">{name}</th><td>{row["traps_any_fact_leaked"]}{note}</td>'
-            f"<td>{row['allowed_correct']}</td></tr>"
-        )
-    return "\n".join(rows)
-
-
 def build() -> str:
     kinds, order = places()
     questions = load_questions()
@@ -418,35 +392,25 @@ def build() -> str:
         "best": list(SEARCHES).index(BEST),
         "views": search_views(order) + secret_views(tests),
     }
-    secrets = data["views"][len(SEARCHES) :]
     right = right_answers()
     lesson, lesson_why = search_lesson()
     traps, allowed = len(tests), len(permission_tests("allowed"))
-    empty, empty_allowed = nothing_to_read()
+    empty, _ = nothing_to_read()
     after, before = (int(leaked(way).sum()) for way in FILTERS)
     values = {
         "searches": len(SEARCHES),
         "ways": len(WAYS),
-        "search_table": search_table(),
-        "secret_table": secret_table(),
         "lesson": lesson,
         "lesson_why": lesson_why,
         "best": right[BEST],
-        "best_share": f"{right[BEST] / len(questions):.1%}",
-        "hybrid_share": f"{right['hybrid'] / len(questions):.1%}",
         "found": found(BEST).sum(),
-        "named": sum(bool(q.expected_doc_ids) for q in questions),
         "chance": CHANCE * len(questions) // 100,
-        "asked": secrets[1]["big"],
-        "unprotected": secrets[0]["big"],
         "traps": traps,
         "allowed": allowed,
         "tests": traps + allowed,
         "after": after,
         "before": before,
-        "alarms": after + before,
         "empty": empty,
-        "empty_allowed": empty_allowed,
         **label_check(),
         "font": base64.b64encode((SITE / "font" / "figtree.woff2").read_bytes()).decode(),
         "data": json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/"),

@@ -27,6 +27,17 @@ function whatDoesNotFit() {
     if (placed.some(p => p.left < 0 || p.right > innerWidth || p.bottom > floor)) say("beads are cut off");
     if (ST < 1.8) say(`beads are only ${ST.toFixed(1)} px`);
   };
+  // How it was tested: the steps lie apart, with their words inside them.
+  const lookAtSetup = name => {
+    const say = what => problems.push(`${innerWidth}x${innerHeight} setup of ${name}: ${what}`);
+    const steps = [...document.querySelectorAll(`#end [data-of=${name}] li`)], places = steps.map(box);
+    steps.forEach((step, i) => {
+      if (places[i].width < 170) say(`step ${i} is only ${Math.round(places[i].width)} px wide`);
+      if (places.some((p, j) => j > i && hit(places[i], p, 0))) say(`step ${i} is on top of another`);
+      for (const e of step.children) if (box(e).right > places[i].right || box(e).bottom > places[i].bottom || e.scrollWidth > e.clientWidth + 1 && e.clientWidth > 1) say(`the words of step ${i} stick out`);
+    });
+    if (document.documentElement.scrollWidth > innerWidth) say("the page scrolls sideways");
+  };
   resize();
   for (const [name, screens] of Object.entries(PAGES)) screens.forEach((screen, at) => {
     turnTo(name, at);
@@ -35,6 +46,7 @@ function whatDoesNotFit() {
     if (screen === "guess") for (const n of [0, 90, 140, 145, 500]) { fill(n); check(); look(`guess of ${n}`); }
     if (screen === "setup") D.people.forEach((person, k) => { meet(k); look(`setup as ${person.name}`); });
     if (screen === GAME) for (const k of D.roles.keys()) { be(k); askAll(); look(`game as ${D.roles[k][0]}`); }
+    if (name !== "open" && at === 0) lookAtSetup(name);
   });
   return [...new Set(problems)];
 }

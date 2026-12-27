@@ -484,3 +484,12 @@ As two chapters in one long scroll, a reader had to pass through the searches an
 the end. Each becomes its own page with its own start and end, and the reader chooses between them.
 
 - **The switch between them:** gets a proper place on every screen, not a small box in the corner.
+
+## 2026-12-27: "How we tested this" explains the setup, and the page uses the technical names
+
+It repeated the numbers the page had already shown. It should show how the work was done instead: what ran on
+the laptop, what ran on Colab, with which models, and how answers were graded. Simple, with a diagram.
+
+- **Names:** "Keeping secrets" becomes a name with RBAC in it, and the opening buttons say what was tested in
+  technical words instead of "seven ways to search".
+- **Replaces:** the results tables under "How we tested this".

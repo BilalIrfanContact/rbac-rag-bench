@@ -223,6 +223,15 @@ the 125 were, or who was asking whom. The number was right, but every word aroun
 - **Lesson:** a count needs one example beside it, and a label has to fit every answer it is put on, not
   only the typical one.
 
+### A swipe went missing when its button did
+
+The names above the beads became buttons, and swipes that started on one left the page a little off its step.
+The new screen replaces those buttons, and once the one under the finger is gone, the page no longer hears
+that finger: not its moves, and not that it lifted.
+
+- **Fix:** the button itself keeps listening until the finger lifts, even after it left the page.
+- **Lesson:** test swipes that start on every kind of thing on the screen, not only on the empty parts.
+
 ## Practical limits
 
 - **The re-ranker was too slow for the laptop:** 34 seconds a question, against about 0.6 on a Colab

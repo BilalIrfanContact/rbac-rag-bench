@@ -43,11 +43,11 @@ def test_the_beads_of_the_next_page_match_the_published_counts():
     views = {view["name"]: view for view in json.loads(data[1])["views"]}
     with (SITE.parent / "results" / "rbac-answers.csv").open() as file:
         published = {row["method"]: row for row in csv.DictReader(file)}
-    for name, method in (("No protection", "hybrid"), ("Prompt only", "rbac-prompt")):
+    for name, method in (("No protection", "hybrid"), ("Prompt-based control", "rbac-prompt")):
         leaks = int(published[method]["traps_any_fact_leaked"])
         assert views[name]["states"].count("1") == views[name]["big"] == leaks
     # The filters' counted leaks are false alarms, so no bead may show one.
-    for name in ("Filter after search", "Filter before search"):
+    for name in ("Post-filtering", "Pre-filtering"):
         assert views[name]["states"] == "0" * int(published["hybrid"]["trap_tests"])
 
 

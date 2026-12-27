@@ -529,4 +529,6 @@ skips it, because it makes no sense there.
 The name at the bottom of both pages was big and bold. It becomes one small, quiet line with links to my
 portfolio, LinkedIn and GitHub profile.
 
+- **One row:** the link to the other page gets smaller and thinner and my line a bit bigger, so the left and
+  right of the footer match.
 - **Still open:** whether this project's code becomes public, so the page doesn't link to it.

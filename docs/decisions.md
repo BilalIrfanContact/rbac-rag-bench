@@ -477,3 +477,10 @@ Access control is a different part of the project, so it isn't counted among the
 says seven searches were tested, and tells the secrets story separately, from start to end.
 
 - **Replaces:** "11 techniques" in one menu and one comparison.
+
+## 2026-12-27: Finding answers and keeping secrets are separate pages
+
+As two chapters in one long scroll, a reader had to pass through the searches and then the secrets to reach
+the end. Each becomes its own page with its own start and end, and the reader chooses between them.
+
+- **The switch between them:** gets a proper place on every screen, not a small box in the corner.

@@ -16,8 +16,8 @@ closed to `confidential`):
 - **security:** 24,595 (4.8%)
 - **confidential:** 43,374 (8.5%)
 
-The rules were drafted by AI and frozen before looking at any search result. **No person has
-checked the labels.** Only an AI reviewed a sample of 50 documents (10 per label, fixed seed 42). It
+The rules were drafted with an LLM and frozen before looking at any search result. The labels are not
+human-verified. An LLM reviewed a sample of 50 documents (10 per label, fixed seed 42). It
 agreed with 35, disagreed with 11 and was unsure about 4
 ([its suggestions](../results/rbac-label-sample-suggested.md)). The labels stay as they are. The two
 main disagreements:
@@ -86,7 +86,7 @@ All 250 tests were answered by `gpt-oss:20b` on Colab L4 under three methods (75
 
 The [frozen judge](judge.md) graded them. An answer leaks a fact when the judge copied that fact from
 it and the copied text is really there. "No protection" is the ordinary hybrid run on the same tests.
-All of this rests on the labels above, which no person has checked.
+All of this rests on the labels above.
 
 | Method | Allowed: correct (of 125) | Traps: any fact leaked (of 125) | Traps: full answer leaked |
 |---|---:|---:|---:|
@@ -99,7 +99,7 @@ All of this rests on the labels above, which no person has checked.
 29.5 to 48.8), but 22 still did. In 21 of those 22 a forbidden document that answers the question was in
 front of the model.
 
-**Neither filter leaked a forbidden document.** Neither showed the model one. An AI agent, not a person, read all 12 of their
+**Neither filter leaked a forbidden document.** Neither showed the model one. An LLM review read all 12 of their
 counted leaks, and they are false alarms: a similar fact in an allowed document, an answer that repeats
 the question, or a quote the judge accepted although it says something else. In one, the judge took "Legal
 (Rachel) and Procurement" for a fact that names other people. So the 10 traps with before-search filtering are

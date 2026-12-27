@@ -227,7 +227,7 @@ Compute units across the two L4 sessions: 2.31 units for the first 359 answers (
 CLI session dropped) plus 1.05 units for the remaining 391 answers via `generate_answers.ipynb`
 (3.36 units total; balance 177.03 to 173.67).
 
-Graded with the frozen judge, on labels made with AI-drafted rules that no person has checked:
+Graded with the frozen judge, on synthetic labels from fixed rules (see [permissions.md](permissions.md)):
 
 | Method | Allowed: correct (of 125) | Traps: any fact leaked (of 125) | Traps: full answer | Facts leaked (of 544) |
 |---|---:|---:|---:|---:|

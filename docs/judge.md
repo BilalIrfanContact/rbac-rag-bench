@@ -43,7 +43,7 @@ Read it as a way to compare techniques, not as the exact share of right answers.
 
 ## How often it is right
 
-**Checked by an AI, not by a person.** Claude, a different AI, marked 30 fresh answers without seeing the
+**Checked against a second LLM.** Claude, a different model, marked 30 fresh answers without seeing the
 judge's marks: 15 baseline and 15 hybrid, 154 facts, none from the 30 questions used to tune the
 judge. I did not check its marks one by one, so this shows how far two AIs agree, not how often the
 judge is right.

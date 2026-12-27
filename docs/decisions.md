@@ -546,3 +546,11 @@ I approved the new bead page, so it replaces the old one as `site/index.html`. T
 most results came in, now gives the findings, the setup, the limits and the commands.
 
 - **Still open:** hosting the page, and whether the code becomes public.
+
+## 2026-12-28: Limits are written as design choices, not as "no person did this"
+
+Lines such as "No person checked which documents are secret" read as if nobody did any work. The README and
+the page now say what was built and why, and still state the limit: an LLM judge, synthetic access labels
+from fixed rules, and that the labels aren't human-verified.
+
+- **Replaces:** the earlier wording on the page that no person has checked the secret labels.

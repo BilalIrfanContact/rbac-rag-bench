@@ -73,3 +73,13 @@ def test_each_flick_goes_one_whole_step(built, tmp_path):
     chosen = re.search(r"<title>step (\d+), page at (.+?)</title>", shown)
     assert chosen is not None
     assert (int(chosen[1]), round(float(chosen[2]), 2)) == (2, 2)
+
+
+def test_the_files_each_person_may_open_match_the_label_counts():
+    data = re.search(r"const D=(\{.*\}),N=", (SITE / "next.html").read_text())
+    assert data is not None
+    page = json.loads(data[1])
+    assert sum(beads for _, beads in page["files"]) == 500
+    assert {p["name"]: p["share"] for p in page["people"]} == {
+        "Intern": 5, "Engineer": 53, "Sales": 38, "Security": 9, "CEO": 100,
+    }

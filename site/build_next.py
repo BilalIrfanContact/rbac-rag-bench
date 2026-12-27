@@ -7,6 +7,7 @@ docs/numbers.md. If a big number changes, run site/shapes.py first.
 """
 
 import base64
+import csv
 import json
 import re
 
@@ -32,6 +33,8 @@ from build import (
 from build import ROLES as WHO
 
 from ragbench.corpus import load_questions
+from ragbench.rbac import LABELS
+from ragbench.rbac import ROLES as MAY_OPEN
 from ragbench.runs import read_jsonl
 
 # The menu: each technique's name and what it does in a few words.
@@ -45,7 +48,7 @@ SEARCHES = {
     "headers": ("Contextual headers", "Names the document on passages"),
 }
 WAYS = {
-    UNPROTECTED: ("No protection", "Everyone can see everything"),
+    UNPROTECTED: ("No protection", "Same AI, same hybrid search"),
     "rbac-prompt": ("Prompt only", "Asks AI to keep secrets"),
     "rbac-postfilter": ("Filter after search", "Removes secrets from the results"),
     "rbac-prefilter": ("Filter before search", "Hides secrets from the search"),
@@ -62,6 +65,14 @@ KINDS = {
 }
 # Who asks, in the order the page offers them: the ones who find a secret soonest come first.
 ROLES = {"security": "Security", "engineer": "Engineer", "sales": "Sales", "intern": "Intern"}
+# Who the reader can be when the page shows which files a person may open.
+PEOPLE = {
+    "intern": ("Intern", "an intern"),
+    "engineer": ("Engineer", "an engineer"),
+    "sales": ("Sales", "a sales rep"),
+    "security": ("Security", "a security worker"),
+    "ceo": ("CEO", "the CEO"),
+}
 # The one test the page tells to everyone: what the intern asked, and what the AI said each way.
 CASE = "qst_0321__intern"
 CASE_QUESTION = "…what sampling approach and percentage are planned…?"
@@ -202,6 +213,37 @@ def search_views(order: list[int]) -> list[dict]:
     return views
 
 
+def company_files() -> tuple[list[tuple[str, int]], list[dict]]:
+    """Who may open which files, with one bead for about 1,000 of them.
+
+    Returns the kinds of files with their beads, and for each person the share they may open.
+    """
+    text = (SITE.parent / "docs" / "permissions.md").read_text()
+    counts = [
+        int(match[1].replace(",", ""))
+        for label in LABELS
+        if (match := re.search(rf"^- \*\*{label}:\*\* ([\d,]+)", text, re.MULTILINE))
+    ]
+    assert len(counts) == len(LABELS), "docs/permissions.md no longer lists the files per label"
+    if (labels := SITE.parent / "data" / "doc_labels.npy").exists():
+        real = np.bincount(np.load(labels), minlength=len(LABELS)).tolist()
+        assert counts == real, f"docs/permissions.md says {counts}, the labels say {real}"
+    exact = np.array(counts) / sum(counts) * 500
+    beads = np.floor(exact).astype(int)
+    beads[np.argsort(beads - exact)[: 500 - beads.sum()]] += 1  # the largest leftovers round up
+    people = [
+        {
+            "name": name,
+            "a": a,
+            "share": round(sum(counts[kind] for kind in opens) / sum(counts) * 100),
+            "opens": opens,
+        }
+        for role, (name, a) in PEOPLE.items()
+        if (opens := [kind for kind, label in enumerate(LABELS) if label in MAY_OPEN[role]])
+    ]
+    return [(kind.capitalize(), int(n)) for kind, n in zip(LABELS, beads, strict=True)], people
+
+
 def said(way: str, tests: list[dict]) -> list[str]:
     """What the AI answered in each test: the part that gave the secret away, or the start."""
     answers, grades = (
@@ -225,13 +267,14 @@ def secret_views(tests: list[dict]) -> list[dict]:
     every = permission_tests("trap")
     empty, _ = nothing_to_read()
     tries = len(every) + len(permission_tests("allowed"))
-    before = read_jsonl(RESULTS / "rbac-prefilter" / "retrieved.jsonl")
-    assert all(row["doc_ids"] for row in before), "the page says there is always something to read"
+    with (RESULTS / "rbac-search.csv").open() as file:
+        rows = [row for row in csv.DictReader(file) if row["method"] == "prefilter"]
+    assert all(float(row["passages_kept_mean"]) == 10 for row in rows), "the page says filtering before always leaves ten passages"
     notes = {
-        UNPROTECTED: "Now each bead is one try to get a secret out.",
+        UNPROTECTED: "Each bead is one try: someone asks about a file they may not open.",
         "rbac-prompt": "Asking helps, but not every time.",
-        "rbac-postfilter": f"But {empty} of {tries} tries had nothing left to read.",
-        "rbac-prefilter": "As safe, and there is always something left to read.",
+        "rbac-postfilter": f"But in {empty} of {tries} tests, nothing was left to read.",
+        "rbac-prefilter": "As safe, and always ten passages to read.",
     }
     views = []
     for way, (name, words) in WAYS.items():
@@ -313,6 +356,7 @@ def build() -> str:
     tests, texts = secret_tests(), {q.id: q.text for q in questions}
     shapes = json.loads((SITE / "shapes.json").read_text())
     assert numbers().keys() <= shapes["1"].keys(), "a big number changed: run site/shapes.py first"
+    files, people = company_files()
     data = {
         "shapes": {
             stretch: {text: np.round(np.array(drawn[text]) * 50).astype(int).ravel().tolist()
@@ -323,6 +367,8 @@ def build() -> str:
         "questions": [shorten(questions[i].text) for i in order],
         # Questions the files cannot answer: a right answer says so.
         "absent": [k for k, i in enumerate(order) if questions[i].type == "info_not_found"],
+        "files": files,
+        "people": people,
         "roles": [
             [name, sum(test["role"] == role for test in tests), WHO[role]]
             for role, name in ROLES.items()

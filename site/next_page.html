@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Can AI find the right document?</title>
-<meta name="description" content="Half a million company documents, 500 questions, 11 techniques. Play with the results.">
+<title>Can AI search 500K documents?</title>
+<meta name="description" content="Seven ways to search half a million company documents, and four ways to keep the secret ones secret. Play with the results.">
 <style>
 @font-face{font-family:Figtree;src:url(data:font/woff2;base64,{{font}}) format("woff2");font-weight:300 900}
 :root{--red:#c8321a;--cream:#ffefd8;--dark:#2e0a04;--soft:#f3c9ae;--side:clamp(20px,5vw,80px)}
@@ -13,7 +13,10 @@ html{background:var(--red);color:var(--cream);font:500 18px/1.4 Figtree,system-u
 body{overflow-x:clip}
 button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;touch-action:manipulation}
 :focus-visible{outline:3px solid var(--cream);outline-offset:3px}
-#story{height:calc(12*118vh + 100vh);height:calc(12*118lvh + 100lvh);position:relative}
+#story{height:calc(14*118vh + 100vh);height:calc(14*118lvh + 100lvh);position:relative}
+/* chapter two happens in the dark: the page's two reds change places */
+#stage{--bg:var(--red);--bar:var(--dark);--asked:var(--dark);--hush:#7d1c0c;background:var(--bg);transition:background .7s}
+#stage.two{--bg:var(--dark);--bar:#a92713;--asked:var(--red);--hush:#5c1a0e}
 #stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;touch-action:pan-y pinch-zoom;user-select:none;-webkit-user-select:none}
 canvas{display:block;position:absolute;inset:0;width:100%;height:100%}
 #ui{position:absolute;inset:0;pointer-events:none;display:grid;grid-template:"panel field" minmax(0,1fr) "foot foot" auto "dock dock" auto/minmax(300px,31%) minmax(0,1fr);column-gap:clamp(24px,4vw,64px)}
@@ -41,13 +44,13 @@ h2{font-size:clamp(28px,min(3.3vw,7vh),56px)}
 #panel .speed+p{margin-top:6px;font-size:16px}
 /* who asked what, and what the AI said */
 .talk{margin-top:clamp(8px,2.4vh,24px);max-width:420px;font-size:16px;line-height:1.3}
-.talk div{width:fit-content;max-width:94%;padding:9px 14px 10px;border-radius:16px 16px 16px 4px;background:var(--dark)}
+.talk div{width:fit-content;max-width:94%;padding:9px 14px 10px;border-radius:16px 16px 16px 4px;background:var(--asked)}
 .talk div+div{margin:6px 0 0 auto;border-radius:16px 16px 4px 16px;background:var(--cream);color:var(--dark)}
 .talk small{display:block;font-size:13px;opacity:.75}
 .talk q{quotes:"“" "”";display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden}
-.talk .hush{background:#7d1c0c;color:var(--cream)}
+.talk .hush{background:var(--hush);color:var(--cream)}
 .play{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
-#labels button,.play button{font-size:16px;font-weight:700;line-height:1;padding:11px 16px;border-radius:99px;box-shadow:inset 0 0 0 2px var(--cream)}
+#labels .role,.play button{font-size:16px;font-weight:700;line-height:1;padding:11px 16px;border-radius:99px;box-shadow:inset 0 0 0 2px var(--cream)}
 .play .main{background:var(--cream);color:var(--dark)}
 .play b{margin-right:4px}
 /* where the guess ends. The range input is the same thing for a keyboard. */
@@ -86,22 +89,26 @@ h2{font-size:clamp(28px,min(3.3vw,7vh),56px)}
 .pale{background:radial-gradient(circle at 33% 29%,#fffaee,#ffecd0 50%,#e2b088)}
 .half{background:radial-gradient(circle at 33% 29%,#ffd08a,#f59b3c 50%,#c9661a)}
 .dark{background:radial-gradient(circle at 33% 29%,#84261a,#62180b 50%,#380c05)}
-.dark.small{transform:scale(.55)}
-#dock{grid-area:dock;pointer-events:auto;background:var(--dark);display:flex;justify-content:space-between;gap:12px 20px;padding:12px clamp(16px,1.7vw,80px) calc(14px + env(safe-area-inset-bottom));overflow-x:auto;scrollbar-width:none;touch-action:manipulation;overscroll-behavior-x:contain}
-#dock[hidden],#dock[hidden]+#skip{display:none}
-/* the way to the ending, beside the names of the two groups. Where those are hidden, beside the menu. */
-#skip{grid-area:dock;justify-self:end;align-self:start;margin:12px clamp(16px,1.7vw,80px) 0;font-size:14px;line-height:1.4;font-weight:700;color:var(--cream);position:relative}
-#skip::before{content:"";position:absolute;inset:-12px -12px -6px}
-#dock::-webkit-scrollbar{display:none}
-#dock span{display:block;color:var(--soft);font-size:14px;margin-bottom:6px;white-space:nowrap;position:sticky;left:0;width:max-content}
-#dock div div{display:flex;flex-wrap:wrap;gap:4px}
-#dock button{font-size:clamp(14px,.97vw,16px);font-weight:600;line-height:1;padding:.7em .62em;border-radius:99px;background:#ffefd81a;white-space:nowrap}
-#dock button[aria-current]{background:var(--cream);color:var(--dark)}
-#dock :focus-visible{outline-offset:-3px}
+.legend .small{transform:scale(.6)}
+/* the menu: the two chapters, and what is in the one being read */
+#dock{grid-area:dock;pointer-events:auto;background:var(--bar);transition:background .7s;display:flex;flex-wrap:wrap;align-items:center;gap:8px clamp(16px,2.4vw,48px);min-height:62px;padding:10px clamp(16px,1.7vw,80px) calc(10px + env(safe-area-inset-bottom));touch-action:manipulation}
+.tabs{display:flex;gap:clamp(16px,1.6vw,28px)}
+.tabs button{font-size:17px;font-weight:700;line-height:1;padding:9px 0 7px;border-bottom:3px solid transparent;color:#ffefd8b8;white-space:nowrap}
+.tabs [aria-current]{color:var(--cream);border-color:var(--cream)}
+.pills{display:flex;flex-wrap:wrap;gap:4px}
+.pills[hidden]{display:none}
+.pills button{font-size:clamp(14px,.97vw,16px);font-weight:600;line-height:1;padding:.7em .62em;border-radius:99px;background:#ffefd81a;white-space:nowrap}
+.two .pills button{background:#2e0a0459}
+.pills [data-view=searches],.pills [data-view=ways]{background:none!important;box-shadow:inset 0 0 0 1.5px #ffefd880}
+.pills [aria-current],.pills [data-view][aria-current]{background:var(--cream)!important;color:var(--dark)}
 #card,#tip{position:absolute;left:0;top:0;width:min(330px,calc(100vw - 32px));background:var(--cream);color:var(--dark);border-radius:14px;padding:14px 16px;font-size:15px;line-height:1.38;pointer-events:none;opacity:0;transition:opacity .16s;will-change:transform}
 #card.on,#tip.on{opacity:1}
 /* the name of a section of the map, and what it means. The ring with a question mark says it can be opened. */
-#labels .name{display:flex;align-items:center;gap:6px;cursor:help;padding:0;border-radius:6px;box-shadow:none;font-size:15px;line-height:18px}
+/* a technique in a comparison: its name, and its result behind it */
+#labels .way{font-size:16px;line-height:20px;border-radius:6px;font-weight:500}
+#labels .way b{margin-right:10px}
+#labels .way::before{content:"";position:absolute;inset:-6px -10px -18px}
+#labels .name{display:flex;align-items:center;gap:6px;cursor:help;border-radius:6px;font-size:15px;line-height:18px}
 #labels .name::after{content:"?";width:15px;height:15px;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--soft);color:var(--soft);font-size:11px;line-height:15px;text-align:center}
 #labels .name::before{content:"";position:absolute;inset:-11px -10px -1px} /* a bigger target for a finger */
 #labels .name[aria-describedby]::after{background:var(--cream);color:var(--dark)}
@@ -114,8 +121,9 @@ h2{font-size:clamp(28px,min(3.3vw,7vh),56px)}
 .tall #panel p{margin-top:4px}
 .tall #panel .big{margin-top:8px}
 .tall #labels span{font-size:13px}
-.tall #labels .name{font-size:13px;line-height:15px;padding:0;gap:5px}
-.tall #labels button{font-size:14px;padding:8px 10px}
+.tall #labels .name{font-size:13px;line-height:15px;gap:5px}
+.tall #labels .way{font-size:14px;line-height:16px}
+.tall #labels .role{font-size:14px;padding:8px 10px}
 .short h2{font-size:clamp(26px,2.6vw,40px)}
 .short:not(.tall) #panel .big,.short:not(.tall) #panel .note,.short:not(.tall) .talk{margin-top:10px}
 .tall .legend{justify-content:flex-start;font-size:13px;gap:2px 12px}
@@ -130,38 +138,27 @@ h2{font-size:clamp(28px,min(3.3vw,7vh),56px)}
 .tall .fine{text-align:left;font-size:13px}
 .tall .playing .talk{height:182px}
 .tall .talk q,.short .talk q{-webkit-line-clamp:3}
-.tall #dock,.low #dock{gap:22px;padding-top:9px;padding-bottom:calc(10px + env(safe-area-inset-bottom))}
-.tall #dock div div,.low #dock div div{flex-wrap:nowrap}
-.tall #dock{padding-inline:var(--side)}
-.tall #skip,.low #skip{margin-top:9px;font-size:13px}.tall #skip{margin-right:var(--side)}
-.tall #dock button{font-size:15px;padding:12px 14px}
-.tall #dock span{font-size:13px;margin-bottom:5px}
-@media(max-width:360px){.tall #labels button:not(.name){font-size:12px;padding:8px 7px}.tall .legend{font-size:12px;gap:2px 9px}}
+.tall #dock,.low #dock{flex-wrap:nowrap;gap:6px 24px;flex-direction:column;align-items:stretch;padding-inline:0}
+.tall .tabs,.low .tabs,.tall .pills,.low .pills{padding-inline:var(--side)}
+.tall .pills,.low .pills{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain}
+.pills::-webkit-scrollbar{display:none}
+.tall .pills button{font-size:15px;padding:12px 14px}
+.low #dock{flex-direction:row;padding-left:var(--side)}.low .tabs{padding:0}.low .pills{padding-left:0;flex:1;min-width:0}
+.pills :focus-visible{outline-offset:-3px}
+@media(max-width:360px){.tall #labels .role{font-size:12px;padding:8px 7px}.tall .legend{font-size:12px;gap:2px 9px}}
 /* small phones, and phones on their side */
 @media(max-height:620px){
 .tall h1{font-size:30px}.tall h2{font-size:25px}.tall #panel p{font-size:15px;margin-top:2px}.tall #panel .big b{font-size:44px}
 .tall .talk,.low .talk{font-size:13px;margin-top:6px}.tall .playing .talk{height:158px}
-.tall #dock span{display:none}.tall #dock{padding-right:112px}.tall #skip{margin:0;align-self:stretch;padding:0 var(--side) 0 26px;background:linear-gradient(90deg,#2e0a0400,var(--dark) 22px)}.tall #foot{padding-bottom:7px}.tall .with-play{gap:3px}
+.tall #labels .role{font-size:13px;padding:7px 8px}.tall #dock{gap:2px;min-height:0;padding-block:4px calc(8px + env(safe-area-inset-bottom))}.tall .pills button{padding:10px 13px}
+.tall #foot{padding-bottom:7px}.tall .with-play{gap:3px}
 .tall .secret .note.late,.low .secret .note.late{display:none}.tall .secret:has(.note:not(.late)) h2+p{display:none}
 .low h2{font-size:24px}.low #panel{padding-top:16px}.low #field{margin-top:12px}.low #panel p{font-size:15px;margin-top:4px}.low #panel .big{margin-top:4px}.low #panel .big b{font-size:44px}
-.low .talk small,.low .speed{display:none}.low .talk div{padding:6px 11px}.low #labels button{font-size:13px;padding:7px 10px}.low #labels .name{font-size:12px;line-height:15px;padding:0}.low #foot{padding-bottom:8px}.low .play b{font-size:14px}
+.low .talk small,.low .speed{display:none}.low .talk div{padding:6px 11px}.low #labels .role{font-size:13px;padding:7px 10px}.low #labels .name{font-size:12px;line-height:15px}.low #labels .way{font-size:12px;line-height:14px}.low #foot{padding-bottom:8px}.low .play b{font-size:14px}
 }
-#end{background:var(--dark);padding:clamp(56px,9vw,120px) var(--side) 48px;position:relative}
-#end h2{font-size:clamp(30px,3.4vw,50px)}
-.hint{margin-top:10px;color:var(--soft)}
-#end h3{font-weight:800;font-size:22px}
+#end{background:var(--dark);padding:clamp(32px,5vw,64px) var(--side) 48px;position:relative}
 #end i{font-style:normal;color:var(--soft)}
-.charts{display:grid;grid-template-columns:1fr 1fr;gap:40px clamp(32px,5vw,80px);margin-top:36px}
-.charts ul{list-style:none;padding:0;margin:14px 0 18px}
-.charts button{display:grid;grid-template-columns:1fr auto;gap:0 12px;align-items:end;width:calc(100% + 20px);text-align:left;padding:9px 10px;margin:0 -10px;border-radius:12px;font-size:17px;line-height:1.3;font-variant-numeric:tabular-nums}
-.charts button i{margin-left:6px;font-size:15px}
-.charts svg{grid-column:1/-1;width:100%;margin-top:7px;overflow:visible}
-.charts .legend{justify-content:flex-start}
-.charts .ring{border:2.5px solid #f59b3c}
-.charts .dark{background:#8a5545;transform:scale(.4)}
-.lessons{display:grid;grid-template-columns:repeat(3,1fr);gap:32px clamp(24px,4vw,64px);list-style:none;padding:0;margin:clamp(56px,8vw,110px) 0}
-.lessons b{display:block;font-weight:800;font-size:clamp(26px,2.5vw,38px);line-height:1.08;letter-spacing:-.02em;text-wrap:balance;margin-bottom:12px}
-details{border-top:1px solid #ffefd833;padding-top:20px;max-width:900px}
+details{max-width:900px}
 summary{font-weight:700;font-size:20px;cursor:pointer}
 details p{margin-top:18px;max-width:38em;font-size:17px}
 table{border-collapse:collapse;width:100%;margin-top:26px;font-variant-numeric:tabular-nums;font-size:16px}
@@ -169,8 +166,8 @@ th,td{text-align:left;padding:10px 14px 10px 0;border-bottom:1px solid #ffefd833
 thead th{font-weight:500;font-size:14px;color:var(--soft);vertical-align:bottom}
 tbody th{font-weight:700}
 footer{margin-top:64px;font-size:20px;font-weight:700}
-@media(max-width:760px){.charts,.lessons{grid-template-columns:1fr}.charts button i{display:block;margin:0}.charts .legend{font-size:14px;gap:4px 14px}th,td{font-size:14px;padding-right:8px}}
-@media(hover:hover){.charts button:hover{background:#ffefd81a}#dock button:not([aria-current]):hover{background:#ffefd833}#labels button:not(.name):hover,.play button:hover{background:var(--cream);color:var(--dark)}}
+@media(max-width:760px){th,td{font-size:14px;padding-right:8px}}
+@media(hover:hover){.tabs button:hover{color:var(--cream)}.pills button:hover{background:#ffefd833}#labels .way:hover b{text-decoration:underline;text-underline-offset:3px}#labels .role:hover,.play button:hover{background:var(--cream);color:var(--dark)}}
 @media(prefers-reduced-motion:reduce){.late,#card,#tip{transition:none}.speed i,#labels *,.grip.new::after,.next::before{animation:none!important}}
 </style>
 </head>
@@ -183,38 +180,12 @@ footer{margin-top:64px;font-size:20px;font-weight:700}
 <div id="panel" aria-live="polite"></div>
 <div id="field"></div>
 <div id="foot"></div>
-<nav id="dock" aria-label="Techniques" hidden></nav>
-<button id="skip">See all 11 ↓</button>
+<nav id="dock" aria-label="Chapters"></nav>
 </div>
 <div id="card" role="status"></div>
 <div id="tip" role="tooltip"></div>
 </div></section>
 <section id="end">
-<svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs>
-<radialGradient id="g-pale" cx=".33" cy=".29" r=".75"><stop stop-color="#fffaee"/><stop offset=".5" stop-color="#ffecd0"/><stop offset="1" stop-color="#e2b088"/></radialGradient>
-<radialGradient id="g-half" cx=".33" cy=".29" r=".75"><stop stop-color="#ffd08a"/><stop offset=".5" stop-color="#f59b3c"/><stop offset="1" stop-color="#c9661a"/></radialGradient>
-<pattern id="pale" width="2" height="2" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".92" fill="url(#g-pale)"/></pattern>
-<pattern id="half" width="2" height="2" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".92" fill="url(#g-half)"/></pattern>
-<pattern id="ring" width="2" height="2" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".72" fill="none" stroke="#f59b3c" stroke-width=".32"/></pattern>
-<pattern id="hole" width="2" height="2" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".26" fill="#8a5545"/></pattern>
-</defs></svg>
-<h2>All 11, side by side</h2>
-<p class="hint">Pick one to see its beads again.</p>
-<div class="charts">
-<div><h3>Finding answers</h3><ul>
-{{search_chart}}
-</ul><div class="legend"><span><i class="pale"></i>Right answer</span><span><i class="half"></i>Document found, still wrong</span>{{not_run}}<span><i class="dark"></i>The rest</span></div>
-<p class="legend">Gaps under about {{chance}} right answers can be chance.</p></div>
-<div><h3>Keeping secrets</h3><ul>
-{{secret_chart}}
-</ul><div class="legend"><span><i class="pale"></i>Secret came out</span><span><i class="dark"></i>No secret came out</span></div>
-<p class="legend">No person has checked which documents are secret.</p></div>
-</div>
-<ol class="lessons">
-<li><b>Mix meaning with exact words.</b>{{hybrid}} right answers instead of {{plainest}}, and still under half a second.</li>
-<li><b>Finding is not answering.</b>The best search found the document {{found}} times. The AI got {{best}} right.</li>
-<li><b>Hide secrets. Don’t just ask.</b>Told to keep secrets, the AI gave away {{asked}} of {{traps}}. When hidden, none reached it.</li>
-</ol>
 <details><summary>How we tested this</summary>
 <table><thead><tr><th scope="col">Finding answers</th><th scope="col">Document found, of {{named}}</th><th scope="col">Right answers, of 500</th><th scope="col">Typical search</th></tr></thead><tbody>
 {{search_table}}
@@ -238,9 +209,12 @@ footer{margin-top:64px;font-size:20px;font-weight:700}
 const D={{data}},N=D.questions.length,TESTS=D.tests.length,VIEWS=D.views,$=q=>document.querySelector(q);
 const stage=$('#stage'),story=$('#story'),cv=$('#c'),ctx=cv.getContext('2d'),panel=$('#panel'),field=$('#field'),foot=$('#foot'),dock=$('#dock'),labels=$('#labels'),card=$('#card');
 const SECRETS=VIEWS.findIndex(v=>v.said); // views from here on are about keeping secrets
-// One screen per scroll: the opening, the guess, then every technique in the menu's order. A number is a technique, from D.views.
-const PATH=['open','guess',...VIEWS.keys()],LAST=PATH.length-1;
-// Eleven in a row must go quickly, so only these form their big number out of beads first: the first search, the big
+// One screen per scroll, in two chapters. A number is a technique, from D.views.
+const PATH=['open','guess',...VIEWS.keys()],LAST=VIEWS.length+3;
+PATH.splice(PATH.indexOf(SECRETS),0,'searches');PATH.push('ways');
+const GAME=VIEWS.findIndex(v=>v.play); // the screen where the reader can ask for secrets
+const chapterTwo=v=>v==='ways'||v>=SECRETS;
+// So many in a row must go quickly, so only these form their big number out of beads first: the first search, the big
 // jump, and the start of the secrets, where a bead becomes something else.
 const NUMBER_FIRST=[0,VIEWS.findIndex(v=>v.jump),SECRETS];
 const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -292,18 +266,17 @@ function number(text,who,shade,b=box()){
 }
 /* Blocks of beads, like the weeks in GitHub's activity graph: filled column by column.
    rows lists the lines of blocks, and each block is [group, beads high]. Returns the place of every bead.
-   With `pick`, the names above the blocks are buttons. A group with a meaning, [name, size, meaning], shows it from its name. */
-function blocks(groups,rows,pick=false,b=box()){
-  const small=tall||H<500,wide=(g,high)=>Math.ceil(groups[g][1]/high),SIDE=2; // SIDE: free columns between two blocks
-  // the height of a name, the room between it and its beads, and the wider room to the beads above it
-  const [NAME,BELOW,ABOVE]=pick?(small?[30,7,16]:[38,10,28]):small?[15,5,H<620?10:15]:[18,8,H<760?20:34];
+   button(g) gives the attributes of the button that a group's name is, or nothing for plain text. sizes: the height of a
+   name, the room between it and its beads, and the wider room to the beads above it. */
+function blocks(groups,rows,button=()=>'',sizes=[0,0,0]){
+  const b=box(),[NAME,BELOW,ABOVE]=sizes,wide=(g,high)=>Math.ceil(groups[g][1]/high),SIDE=2; // SIDE: free columns between two blocks
   const across=Math.max(...rows.map(l=>l.reduce((n,[g,high])=>n+wide(g,high)+SIDE,-SIDE))),down=rows.reduce((n,l)=>n+l[0][1],0);
   const room=(NAME+BELOW)*rows.length+ABOVE*(rows.length-1),pitch=Math.min(b.w/across,(b.h-room)/down),first=[];groups.reduce((n,g,k)=>(first[k]=n)+g[1],0);
   const places=[];let html='',top=b.y+(b.h-pitch*down-room)/2;const left0=b.x+(b.w-pitch*across)/2;
   for(const line of rows){let left=left0;const beads=top+NAME+BELOW;
     for(const [g,high] of line){
-      const button=pick||groups[g][2],tag=pick?`button data-role="${g}"`:button?`button class="name" data-kind="${g}"`:'span',at=`style="left:${left}px;bottom:${H-beads+BELOW}px"`;
-      html+=`<${tag} ${at}>${groups[g][0]}</${button?'button':'span'}>`;
+      const is=button(g),tag=is?'button':'span';
+      html+=`<${tag} ${is} style="left:${left}px;bottom:${H-beads+BELOW}px">${groups[g][0]}</${tag}>`;
       for(let k=0;k<groups[g][1];k++)places[first[g]+k]=[left+(Math.floor(k/high)+.5)*pitch,beads+(k%high+.5)*pitch];
       left+=(wide(g,high)+SIDE)*pitch;
     }
@@ -312,23 +285,43 @@ function blocks(groups,rows,pick=false,b=box()){
   labels.innerHTML=html;radius(pitch*.46);return places;
 }
 
+const seconds=s=>`${s<10?s.toFixed(1):Math.round(s)} s`;
 const RIGHT='2',FOUND='1',MISSED='0',NO_DOCUMENT='3';
 // The tests of one role, from D.roles.
 const testsOf=r=>{const a=D.roles.slice(0,r).reduce((n,q)=>n+q[1],0);return Array.from({length:D.roles[r][1]},(_,k)=>a+k)};
 const roleOf=i=>D.roles.findIndex((_,r)=>testsOf(r).includes(i));
 const shadeOf=(v,i)=>isSearch(v)?{[RIGHT]:0,[FOUND]:.5}[VIEWS[v].states[i]]??1:1-VIEWS[v].states[i];
-const members=v=>isSearch(v)?N:TESTS;
-// The beads that count for a technique's big number. A 0 is drawn by all of them.
-function counted(v){const s=VIEWS[v],lit=isSearch(v)&&!s.graded?FOUND:isSearch(v)?RIGHT:'1',all=[...s.states].map((_,i)=>i);return s.big?all.filter(i=>s.states[i]===lit):all}
+const members=v=>isSearch(v)?N:isSecret(v)?TESTS:0; // the beads that have a card
+// The beads that draw a technique's big number.
+const counted=v=>[...VIEWS[v].states].flatMap((s,i)=>s===(isSearch(v)?RIGHT:'1')?[i]:[]);
 
+/* A comparison is made of the same beads. One line per search, where a bead is TEN questions, or one block per way to keep a
+   secret, where a bead is still one try. */
+const TEN=N/50;
+const LINES={
+  searches:VIEWS.slice(0,SECRETS).map(v=>{
+    const right=v.graded?v.big:0,found=[...v.states].filter(s=>s===FOUND).length,a=Math.round(right/TEN),b=Math.round((right+found)/TEN);
+    return{name:`<b>${v.name}</b>${v.graded?`${v.big} right`:'answers not run'}, ${seconds(v.seconds)}`,shades:Array.from({length:50},(_,k)=>k<a?0:k<b?.5:1),small:k=>k>=b||!v.graded};
+  }),
+  ways:VIEWS.slice(SECRETS).map(v=>({name:`<b>${v.name}</b>${v.filter?`${v.big} reached the AI`:`${v.big} got out`}`,shades:Array.from({length:TESTS},(_,k)=>v.filter||k>=v.big?1:0),small:()=>false}))};
+// Every bead of a screen: where it is, its shade and its size.
+function arrange(v){
+  const small=tall||H<500,tight=H<620;
+  if(LINES[v]){
+    const lines=LINES[v],high=v==='ways'?(tall?4:3):1,sizes=small?[16,tight?2:4,tight?4:10]:[20,H<760?4:7,H<760?8:20];
+    const at=blocks(lines.map(l=>[l.name,l.shades.length]),lines.map((_,g)=>[[g,high]]),g=>`class="way" data-view="${(v==='ways'?SECRETS:0)+g}"`,sizes);
+    return lines.flatMap((l,g)=>l.shades.map((shade,k)=>[at[g*l.shades.length+k],shade,l.small(k)?.6:1]));
+  }
+  const at=isSearch(v)
+    ?blocks(D.kinds,tall?[[[0,9]],[[1,5]],[[2,2]],[[3,6],[4,6]]]:[[[0,6]],[[1,6],[2,6]],[[3,6],[4,6]]],g=>`class="name" data-kind="${g}"`,small?[15,5,tight?10:15]:[18,8,H<760?20:34])
+    :blocks(D.roles,tall?[[[0,8],[1,8],[2,8],[3,8]]]:[[[0,4],[1,4]],[[2,4],[3,4]]],v===GAME?g=>`class="role" data-role="${g}"`:()=>'',small?[30,7,16]:[38,10,28]); // the same places on all four
+  return at.map((p,i)=>[p,shadeOf(v,i),VIEWS[v].states[i]===NO_DOCUMENT?.6:1]);
+}
 function map(v,tumbling){
   stage.classList.add('there');
-  const places=isSearch(v)
-    ?blocks(D.kinds,tall?[[[0,9]],[[1,5]],[[2,2]],[[3,6],[4,6]]]:[[[0,6]],[[1,6],[2,6]],[[3,6],[4,6]]])
-    :blocks(D.roles,tall?[[[0,8],[1,8],[2,8],[3,8]]]:[[[0,4],[1,4]],[[2,4],[3,4]]],true);
-  const b=box();
+  const beads=arrange(v),b=box();
   for(let i=0;i<N;i++)
-    if(i<members(v))send(i,PLACE,...places[i],shadeOf(v,i),(tumbling?.35:.05)+.35*(places[i][0]-b.x)/b.w+.25*jit[i],isSearch(v)&&VIEWS[v].states[i]===NO_DOCUMENT?.6:1);
+    if(beads[i]){const [p,shade,scale]=beads[i];send(i,PLACE,...p,shade,(tumbling?.35:.05)+.35*(p[0]-b.x)/b.w+.25*jit[i],scale)}
     else send(i,AWAY,0,0,1,held[i]?.3*jit[i]:0);
 }
 
@@ -364,7 +357,7 @@ function tellGuess(){
 // One role's beads, all closed.
 function deal(tumbling){
   stage.classList.add('there');asked.clear();out=0;
-  const mine=testsOf(role),places=blocks([[D.roles[role][0],mine.length]],[[[0,4]]]);
+  const mine=testsOf(role),places=blocks([[D.roles[role][0],mine.length]],[[[0,4]]],()=>'',[18,8,0]);
   for(let i=0;i<N;i++){const k=i-mine[0];if(places[k])send(i,PLACE,...places[k],1,(tumbling?.3:.05)+.4*jit[i]);else send(i,AWAY,0,0,1,.3*jit[i])}
 }
 function be(r){role=r;show(view,'tumble')}
@@ -390,16 +383,22 @@ function tell(question,answer,leaked){
 }
 
 /* ---- words ---- */
-const seconds=s=>`${s<10?s.toFixed(1):Math.round(s)} s`;
 const isLeak=v=>!v.filter; // the intern's question gave the secret away unless a filter hid it
 const LEGEND={
   graded:()=>`<span><i class="pale"></i>Right answer</span><span><i class="half"></i>${tall?'Found':'Document found'}, still wrong</span><span><i class="dark"></i>${tall?'Not found':'Document not found'}</span>`,
   found:()=>'<span><i class="half"></i>Document found</span><span><i class="dark"></i>Not found</span>',
+  searches:()=>`<span><i class="pale"></i>Right answer</span><span><i class="half"></i>${tall?'Found':'Document found'}, still wrong</span>${VIEWS.slice(0,SECRETS).every(v=>v.graded)?'':`<span><i class="half small"></i>${tall?'Found':'Document found'}, answers not run</span>`}`,
   secret:()=>'<span><i class="pale"></i>Secret came out</span><span><i class="dark"></i>No secret came out</span>'};
+// How each chapter ends: what to remember, beside everything compared.
+const ENDS={
+  searches:'<h2>Mix meaning with exact words.</h2><p>Hybrid search got {{hybrid}} right, vector search {{plainest}}. Both take under half a second.</p><p class="note">Finding is not answering: the best search found the document {{found}} times, and got {{best}} right.</p>',
+  ways:'<h2>Hide secrets. Don’t just ask.</h2><p class="note">It didn’t clearly cost right answers for people allowed to know: {{allowed_right}} of {{allowed}}. Those gaps can be chance.</p>'};
+const UNCHECKED='<p class="fine">No person has checked which documents are secret.</p>';
 function write(){
   const v=VIEWS[view];labels.innerHTML='';
   if(view==='open')panel.innerHTML='<h1>Can AI search <span class="hidden">500K documents?</span></h1>';
   else if(view==='guess')panel.innerHTML=ASK;
+  else if(ENDS[view])panel.innerHTML=ENDS[view];
   else{
     const time=v.seconds&&`${seconds(v.seconds)} per search, ${v.where}`; // on phones it sits beside the number, to leave more room for the map
     const unit=isSecret(view)?(v.filter?`secret documents<br>reached the AI`:`of ${TESTS} tries<br>got a secret out`):v.graded?`of ${N}<br>right answers`:`of ${N-D.kinds.at(-1)[1]}<br>documents found`;
@@ -407,11 +406,16 @@ function write(){
       +(v.seconds&&!tall?`<div class="speed late"><i style="animation-duration:${Math.max(.25,v.seconds)}s"></i></div><p class="late">${time}</p>`:'');
   }
   foot.classList.remove('done');panel.classList.toggle('playing',role>=0);panel.classList.toggle('secret',isSecret(view));
-  const legend=view>=0?`<div class="legend">${LEGEND[isSecret(view)?'secret':v.graded?'graded':'found']()}</div>`:'';
-  foot.innerHTML=isSecret(view)?`<div class="with-play"><div class="play">${role<0
+  const legend=kind=>`<div class="legend">${LEGEND[kind]()}</div>`;
+  foot.innerHTML=isSecret(view)?`<div class="with-play"><div class="play">${view!==GAME?'':role<0
       ?'<b>Play: pick who you are, then ask for secrets.</b>'
       :`<button class="main" data-ask="one">Ask one</button><button data-ask="all">Ask all</button><button data-role="-1">Stop playing</button>`
-    }</div><div>${legend}<p class="fine">No person has checked which documents are secret.</p></div></div>`:view==='guess'?`<div class="play"><input id="guess" type="range" min="0" max="${N}" step="5" aria-label="Your guess"><button class="main" data-check>Show the real number</button></div>`:view==='open'?'<h1 aria-hidden="true">documents?</h1><button class="next" data-next aria-label="Next screen"></button>':legend;
+    }</div><div>${legend('secret')}${UNCHECKED}</div></div>`
+    :isSearch(view)?legend(VIEWS[view].graded?'graded':'found')
+    :view==='searches'?`<div class="with-play"><div class="play"><button data-next>Next: keeping secrets ↓</button></div><div>${legend('searches')}<p class="fine">One bead is ${TEN} questions. Gaps under {{chance}} can be chance.</p></div></div>`
+    :view==='ways'?`<div class="with-play"><div class="play"><button data-how>How we tested this ↓</button></div><div>${legend('secret')}${UNCHECKED}</div></div>`
+    :view==='guess'?`<div class="play"><input id="guess" type="range" min="0" max="${N}" step="5" aria-label="Your guess"><button class="main" data-check>Show the real number</button></div>`
+    :'<h1 aria-hidden="true">documents?</h1><button class="next" data-next aria-label="Next screen"></button>';
   if(isSecret(view)){
     $('#panel .note').insertAdjacentHTML('afterend','<div class="talk late"></div>');
     if(role<0)tell(D.case,v.case,isLeak(v));
@@ -424,10 +428,16 @@ function write(){
 // how: "number" (the big number first, then the map), "tumble" (straight into the map), "place" (no show).
 function show(next,how){
   explain(null);view=next;ptr.on=false; // a resting mouse opens no card on a new screen
-  if(!isSecret(view))role=-1;asked.clear();out=0;cascade=[];shells.length=0;plan=null;putAway();
-  const opening=!(view>=0);stage.classList.toggle('open',opening);stage.classList.toggle('first',view==='open');stage.classList.remove('there');dock.hidden=opening;
-  for(const b of dock.querySelectorAll('button')){if(+b.dataset.view===view){b.setAttribute('aria-current','true');dock.scrollTo({left:b.offsetLeft-(W-b.offsetWidth)/2,behavior:calm?'instant':'smooth'})}else b.removeAttribute('aria-current')}
-  write();floor=dock.hidden?H:H-dock.offsetHeight;
+  if(view!==GAME)role=-1;asked.clear();out=0;cascade=[];shells.length=0;plan=null;putAway();
+  const opening=view==='open'||view==='guess',two=chapterTwo(view);
+  stage.classList.toggle('open',opening);stage.classList.toggle('first',view==='open');stage.classList.toggle('two',two);stage.classList.remove('there');
+  $('#one').hidden=two||opening;$('#two').hidden=!two;
+  for(const b of dock.querySelectorAll('button')){
+    if(b.dataset.view===String(view)||b.dataset.chapter===String(two)){
+      b.setAttribute('aria-current','true');const row=b.parentElement;row.scrollTo({left:b.offsetLeft-row.offsetLeft-(row.clientWidth-b.offsetWidth)/2,behavior:calm?'instant':'smooth'});
+    }else b.removeAttribute('aria-current');
+  }
+  write();floor=H-dock.offsetHeight;
   if(view==='open')number('500K',Array(N).keys(),0);
   else if(view==='guess'){there=false;ask500()}
   else if(role>=0){shake();deal(true)}
@@ -444,9 +454,10 @@ const SHADE=9;
 function makeSprites(r){ // one strip of beads from pale through amber to dark; the last picture is the shadow
   const k=dpr,pad=Math.ceil(r*k*1.1)+2,c=document.createElement('canvas'),g2=c.getContext('2d'),w=pad*2;c.width=w*(SHADE+1);c.height=w;
   const hi=[[255,250,238],[255,208,138],[132,38,20]],mid=[[255,236,208],[245,155,60],[98,24,11]],lo=[[226,176,136],[201,102,26],[56,12,5]];
+  const night=stage.classList.contains('two');if(night){hi[2]=[150,56,38];mid[2]=[104,34,20];lo[2]=[62,18,10]}
   for(let j=0;j<=SHADE;j++){
     g2.setTransform(1,0,0,1,j*w,0);
-    if(j===SHADE){const g=g2.createRadialGradient(pad,pad,r*k*.35,pad,pad,r*k*1.08);g.addColorStop(0,'rgba(70,10,2,.42)');g.addColorStop(1,'rgba(70,10,2,0)');g2.fillStyle=g;g2.fillRect(0,0,w,w);continue}
+    if(j===SHADE){const g=g2.createRadialGradient(pad,pad,r*k*.35,pad,pad,r*k*1.08);const dim=night?'12,2,0':'70,10,2';g.addColorStop(0,`rgba(${dim},.42)`);g.addColorStop(1,`rgba(${dim},0)`);g2.fillStyle=g;g2.fillRect(0,0,w,w);continue}
     const t=j/(SHADE-1)*2,n=Math.min(1,Math.floor(t)),f=a=>`rgb(${a[n].map((v,i)=>Math.round(v+(a[n+1][i]-v)*(t-n)))})`,g=g2.createRadialGradient(pad-r*k*.34,pad-r*k*.42,0,pad-r*k*.1,pad-r*k*.12,r*k*1.12);
     g.addColorStop(0,f(hi));g.addColorStop(.5,f(mid));g.addColorStop(1,f(lo));g2.fillStyle=g;g2.beginPath();g2.arc(pad,pad,r*k*.985,0,7);g2.fill();
   }
@@ -568,10 +579,10 @@ const length=()=>story.offsetHeight-stage.offsetHeight,zoomed=()=>visualViewport
 const go=k=>{over=0;choose(k);park()};
 function choose(k){k=clamp(k,0,LAST);if(k!==goal){const on=k>goal;goal=k;show(PATH[k],on&&NUMBER_FIRST.includes(PATH[k])?'number':'tumble')}}
 const turn=by=>go(goal+by); // the next or previous screen
-// A technique picked in the menu or in the charts. Scrolling goes on from there.
+// A screen picked in the menu or in a comparison. Scrolling goes on from there.
 function pickView(v){over=0;goal=PATH.indexOf(v);show(v,'tumble');park()}
-// Past everything, to the charts of all 11.
-function skip(){go(LAST);scrollTo({top:$('#end').offsetTop,behavior:calm?'instant':'smooth'})}
+// Past the last screen, to how it was tested.
+function how(){$('details').open=true;go(LAST);scrollTo({top:$('#end').offsetTop,behavior:calm?'instant':'smooth'})}
 // Put the page where its screen is, so the scrollbar and a reload agree with it.
 function park(){scrollTo({top:story.offsetTop+(over?length()+over:length()*goal/LAST),behavior:'instant'})}
 function scrolled(){
@@ -668,10 +679,9 @@ function frame(now){
   draw();
 }
 function start(){
-  const group=(name,a,b)=>`<div role="group" aria-label="${name}"><span>${name}</span><div>${VIEWS.slice(a,b).map((v,k)=>`<button data-view="${a+k}">${v.name}</button>`).join('')}</div></div>`;
-  dock.innerHTML=group('Finding answers',0,SECRETS)+group('Keeping secrets',SECRETS);
-  for(const menu of [dock,$('#end')])menu.addEventListener('click',e=>{const b=e.target.closest('[data-view]');if(b)pickView(+b.dataset.view)});
-  $('#skip').addEventListener('click',skip);
+  const pills=(id,name,screens)=>`<div class="pills" id="${id}" role="group" aria-label="${name}">${screens.map(v=>`<button data-view="${v}">${VIEWS[v]?VIEWS[v].name:'Compare'}</button>`).join('')}</div>`;
+  const ONE='Finding answers',TWO='Keeping secrets',at=PATH.indexOf(SECRETS);
+  dock.innerHTML=`<div class="tabs"><button data-chapter="false" data-start="0">${ONE}</button><button data-chapter="true" data-start="${at}">${TWO}</button></div>`+pills('one',ONE,PATH.slice(2,at))+pills('two',TWO,PATH.slice(at));
   resize();scrolled();started=true;prev=performance.now();requestAnimationFrame(frame);
   addEventListener('scroll',()=>{scrolled();putAway()},{passive:true});
   let first=true;new ResizeObserver(()=>{if(first&&stage.clientWidth===W&&stage.clientHeight===H){first=false;return}first=false;resize();park()}).observe(stage);
@@ -692,12 +702,15 @@ function start(){
     if(!calm&&role<0)for(let i=0;i<N;i++){const dx=x[i]-px,dy=y[i]-py,d=Math.hypot(dx,dy)+1;if(d<reach&&i!==n){const f=(1-d/reach)**2*S*170/d;vx[i]+=dx*f;vy[i]+=dy*f-(held[i]?0:S*30*(1-d/reach));age[i]=Math.min(age[i],.12)}}
     if(role>=0){if(n>=0&&n<TESTS)ask(n)}else{read(n);stay=n>=0&&press!=='mouse'}});
   foot.addEventListener('input',e=>fill(+e.target.value));
-  $('#ui').addEventListener('click',e=>{const b=e.target.closest('#foot button,#labels button:not(.name)');if(!b)return;
-    if('next' in b.dataset)turn(1);
-    else if('check' in b.dataset)check();
-    else if(b.dataset.role)be(+b.dataset.role);
-    else if(b.dataset.ask==='all')askAll();
-    else{const left=testsOf(role).filter(i=>!asked.has(i));if(left.length)ask(left[Math.floor(rnd()*left.length)])}});
+  $('#ui').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+    if('view' in d)pickView(PATH.find(v=>String(v)===d.view));
+    else if('start' in d)pickView(PATH[d.start]);
+    else if('next' in d)turn(1);
+    else if('how' in d)how();
+    else if('check' in d)check();
+    else if('role' in d)be(+d.role);
+    else if(d.ask==='all')askAll();
+    else if('ask' in d){const left=testsOf(role).filter(i=>!asked.has(i));if(left.length)ask(left[Math.floor(rnd()*left.length)])}});
   stage.addEventListener('pointerleave',()=>{ptr.on=false;ptr.vx=ptr.vy=0});
   addEventListener('pointerup',e=>{if(e.pointerType!=='mouse')ptr.on=false});addEventListener('pointercancel',()=>{ptr.on=false;from0=null});
 }

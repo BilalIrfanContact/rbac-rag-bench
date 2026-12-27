@@ -246,6 +246,7 @@ def secret_views(tests: list[dict]) -> list[dict]:
                 "words": words,
                 "big": secrets_shown() if way in FILTERS else sum(out.values()),
                 "filter": way in FILTERS,
+                "play": way == "rbac-prompt",  # readers can ask for secrets themselves
                 "note": notes[way],
                 "now": way == UNPROTECTED,  # said at once: a bead stops being a question here
                 "states": "".join(str(int(out[test["pair_id"]])) for test in tests),
@@ -279,36 +280,6 @@ def numbers() -> dict[str, int]:
     for view in search_views(order) + secret_views(tests):
         texts[str(view["big"])] = view["big"] or len(tests)
     return texts
-
-
-def bead_line(view: dict) -> str:
-    """A technique's line in the side-by-side chart. One bead is 2 in every 100."""
-    states, total = view["states"], len(view["states"])
-    lit = states.count("1" if "said" in view else str(RIGHT))
-    half = 0 if "said" in view else states.count(str(FOUND))
-    # Without grades nobody knows which answers are wrong, so those beads are only outlines.
-    found_bead = "half" if view.get("graded", True) else "ring"
-    lit_end, half_end = (2 * round(50 * part / total) for part in (lit, lit + half))
-    if view.get("filter"):
-        value = "<b>0</b> reached the AI"
-    elif "said" in view:
-        value = f"<b>{lit}</b> got out"
-    else:
-        value = f"<b>{lit}</b> right" if view["graded"] else "answers not run"
-    return (
-        f"<span><b>{view['name']}</b> <i>{view['words']}</i></span><span>{value}</span>"
-        '<svg viewBox="0 0 100 2" aria-hidden="true">'
-        f'<path fill="url(#hole)" d="M{half_end} 0H100V2H{half_end}z"/>'
-        f'<path fill="url(#{found_bead})" d="M{lit_end} 0H{half_end}V2H{lit_end}z"/>'
-        f'<path fill="url(#pale)" d="M0 0H{lit_end}V2H0z"/></svg>'
-    )
-
-
-def chart(views: list[dict], first: int) -> str:
-    return "\n".join(
-        f'<li><button data-view="{first + k}">{bead_line(view)}</button></li>'
-        for k, view in enumerate(views)
-    )
 
 
 def search_table() -> str:
@@ -368,11 +339,6 @@ def build() -> str:
     empty, empty_allowed = nothing_to_read()
     after, before = (int(leaked(way).sum()) for way in FILTERS)
     values = {
-        "search_chart": chart(searches, 0),
-        "not_run": ""
-        if all(view["graded"] for view in searches)
-        else '<span><i class="ring"></i>Document found, answers not run</span>',
-        "secret_chart": chart(secrets, len(searches)),
         "search_table": search_table(),
         "secret_table": secret_table(),
         "hybrid": right[hybrid],
@@ -383,6 +349,9 @@ def build() -> str:
         "found": found(BEST).sum(),
         "named": sum(bool(q.expected_doc_ids) for q in questions),
         "chance": CHANCE * len(questions) // 100,
+        "allowed_right": "{}, {}, {} and {}".format(
+            *(score(way)[0]["allowed_correct"] for way in WAYS)
+        ),
         "asked": secrets[1]["big"],
         "unprotected": secrets[0]["big"],
         "traps": traps,

@@ -33,8 +33,9 @@ h1{font-size:clamp(34px,min(4.7vw,7.8vh),76px);max-width:16em}
 h1 span{display:block;text-wrap:balance}
 h2{font-size:clamp(28px,min(3.3vw,7vh),56px)}
 #panel p{margin-top:10px;font-size:clamp(16px,1.4vw,21px);text-wrap:balance}
-#panel .big{display:flex;align-items:center;gap:14px;margin-top:clamp(8px,3vh,32px);line-height:1.15}
+#panel .big{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin-top:clamp(8px,3vh,32px);line-height:1.15}
 .big b{font-weight:800;font-size:clamp(56px,min(8.4vw,17vh),136px);line-height:.9;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.big span{white-space:nowrap} /* never squeezed: without room beside the number it goes under it */
 #panel .note{font-weight:700;margin-top:clamp(8px,2.4vh,24px)}
 /* the time one search takes: a bead that crosses the line in that time (never under 0.25 s, or it could not be seen) */
 .speed{position:relative;height:16px;margin-top:clamp(10px,3vh,32px);max-width:320px;border-bottom:2px solid #ffefd855}

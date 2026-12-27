@@ -232,6 +232,17 @@ that finger: not its moves, and not that it lifted.
 - **Fix:** the button itself keeps listening until the finger lifts, even after it left the page.
 - **Lesson:** test swipes that start on every kind of thing on the screen, not only on the empty parts.
 
+### The page was checked at five window sizes, and broke between them
+
+Bilal chose CEO in a window that was none of our test sizes. "100%" took nearly all the room, and the words
+beside it fell apart into one word per line. Going through every screen at 130 window sizes then found 149
+kinds of problem, most of them on low or very narrow windows.
+
+- **Fix:** words go under a number when there is no room beside it, a group of beads is never narrower than
+  its name, and the beads are laid out again when the words above them grow. A test now goes through every
+  screen at 16 window sizes and fails if words are squeezed, cut off or on top of each other.
+- **Lesson:** checking a few known sizes only shows that those sizes work. Let a script try the ones between.
+
 ## Practical limits
 
 - **The re-ranker was too slow for the laptop:** 34 seconds a question, against about 0.6 on a Colab

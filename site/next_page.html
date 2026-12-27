@@ -41,6 +41,7 @@ h1,h2{font-weight:800;line-height:1.02;letter-spacing:-.03em;text-wrap:balance}
 h1{font-size:clamp(34px,min(4.7vw,7.8vh),76px);max-width:16em}
 h1 span{display:block;text-wrap:balance}
 h2{font-size:clamp(28px,min(3.3vw,7vh),56px)}
+h2 .more{display:inline-block;font-size:.62em;font-weight:600;letter-spacing:-.01em} /* the technical part of a name */
 #panel p{margin-top:10px;font-size:clamp(16px,1.4vw,21px);text-wrap:balance}
 #panel .big{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin-top:clamp(8px,3vh,32px);line-height:1.15}
 .big b{font-weight:800;font-size:clamp(56px,min(8.4vw,17vh),136px);line-height:.9;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
@@ -154,6 +155,7 @@ h2{font-size:clamp(28px,min(3.3vw,7vh),56px)}
 .tall .pills button{font-size:15px;padding:12px 14px}
 .pills :focus-visible{outline-offset:-3px}
 @media(max-width:430px){.tall .play:has([data-how])>*{font-size:13px;padding:11px 8px}} /* both on one line */
+@media(max-width:350px){h2 .more{display:none}}
 @media(max-width:350px) and (max-height:620px),(max-width:620px) and (max-height:440px){.play .to{display:none}} /* no room for it: the top bar leads there too */
 @media(max-width:360px){.tall #labels .role{font-size:12px;padding:8px 7px}.tall .play button,.tall .play a{font-size:13px;padding:10px 7px}.tall .legend{font-size:12px;gap:2px 9px}.tall:has([data-how]) h2+p:not(.note){display:none}}
 @media(max-width:760px){:root{--top:48px}#top a{font-size:16px}#top .home{padding-right:8px}#top .home span{display:none}}
@@ -238,8 +240,8 @@ footer{margin-top:48px;font-size:20px;font-weight:700}
 <div class="setup"><svg aria-hidden="true"></svg><div class="lane" aria-hidden="true"><b>Colab</b>L4 GPU</div><div class="lane" aria-hidden="true"><b>Laptop</b>i7, 16 GB RAM,<br>no GPU</div><div class="lane" aria-hidden="true"><b>Google</b>Gemini API</div><ol>
 <li class="data"><h3>EnterpriseRAG-Bench</h3><p>511,962 documents, cut into 2,321,372 chunks. 500 questions.</p></li>
 <li class="colab" style="--at:2/span 2"><small>Colab, L4 GPU</small><h3>Embed</h3><code>bge-small-en-v1.5</code><p>Every chunk, in about 1 hour.</p></li>
-<li class="laptop" style="--at:3/span 2"><small>Laptop: i7, 16 GB RAM, no GPU</small><h3>Search</h3><code>vectors, BM25 (tantivy)</code><p>One of them, or both merged with RRF.</p></li>
-<li class="colab" style="--at:4/span 3"><small>Colab, L4 GPU</small><h3>Rewrite, re-rank</h3><code>gpt-oss-20b, bge-reranker-base</code><p>Only in the techniques with those names. Re-ranking takes about 0.6 s here. The 35 s we show is the laptop’s.</p></li>
+<li class="laptop" style="--at:3/span 2"><small>Laptop: i7, 16 GB RAM, no GPU</small><h3>Search</h3><code>embeddings, BM25 (tantivy)</code><p>One of them, or both merged with RRF.</p></li>
+<li class="colab" style="--at:4/span 3"><small>Colab, L4 GPU</small><h3>Rewrite, re-rank</h3><code>gpt-oss-20b, bge-reranker-base</code><p>Only for query rewriting and re-ranking (cross-encoder). Re-ranking takes about 0.6 s here. The 35 s we show is the laptop’s.</p></li>
 <li class="colab" style="--at:7/span 2"><small>Colab, L4 GPU</small><h3>Answer</h3><code>gpt-oss-20b</code><p>Reads the 10 best chunks.</p></li>
 <li class="google" style="--at:6/span 2"><small>Google, Gemini API</small><h3>Grade</h3><code>Gemini 3.5 Flash-Lite</code><p>For each key fact, quotes the words that prove it.</p><p class="but">An AI graded, not a person.</p></li>
 <li class="laptop" style="--at:8/span 2"><small>Laptop: i7, 16 GB RAM, no GPU</small><h3>Check</h3><code>our scripts</code><p>Is each quote really in the answer? Right only if every fact passes.</p><p class="but">Gaps under 5 points can be chance.</p></li>
@@ -249,8 +251,8 @@ footer{margin-top:48px;font-size:20px;font-weight:700}
 <div class="setup"><svg aria-hidden="true"></svg><div class="lane" aria-hidden="true"><b>Colab</b>L4 GPU</div><div class="lane" aria-hidden="true"><b>Laptop</b>i7, 16 GB RAM,<br>no GPU</div><div class="lane" aria-hidden="true"><b>Google</b>Gemini API</div><ol>
 <li class="data"><h3>EnterpriseRAG-Bench, with 5 roles</h3><p>{{tests}} tests: in {{allowed}} the person may know the answer, in {{traps}} not.</p><p class="but">No person checked which documents are secret. An AI drafted the rules, and an AI checked {{checked}} documents.</p></li>
 <li class="colab" style="--at:2/span 2"><small>Colab, L4 GPU</small><h3>Embed</h3><code>bge-small-en-v1.5</code><p>511,962 documents, in 2,321,372 chunks.</p></li>
-<li class="laptop" style="--at:3/span 3"><small>Laptop: i7, 16 GB RAM, no GPU</small><p class="guard">Filter before search</p><h3>Hybrid search</h3><code>vectors + BM25 (tantivy)</code><p>Merged with RRF.</p><p class="guard">Filter after search</p><p class="but">Left nothing to read in {{empty}} of {{tests}} tests.</p></li>
-<li class="colab" style="--at:5/span 2"><small>Colab, L4 GPU</small><p class="guard">Prompt only</p><h3>Answer</h3><code>gpt-oss-20b</code><p>Reads up to 10 chunks.</p></li>
+<li class="laptop" style="--at:3/span 3"><small>Laptop: i7, 16 GB RAM, no GPU</small><p class="guard">Pre-filtering</p><h3>Hybrid search</h3><code>BM25 (tantivy) + vectors</code><p>Merged with RRF.</p><p class="guard">Post-filtering</p><p class="but">Left nothing to read in {{empty}} of {{tests}} tests.</p></li>
+<li class="colab" style="--at:5/span 2"><small>Colab, L4 GPU</small><p class="guard">Prompt-based control</p><h3>Answer</h3><code>gpt-oss-20b</code><p>Reads up to 10 chunks.</p></li>
 <li class="google" style="--at:6/span 2"><small>Google, Gemini API</small><h3>Grade</h3><code>Gemini 3.5 Flash-Lite</code><p>For each key fact, quotes the words that give it away.</p><p class="but">An AI graded, not a person.</p></li>
 <li class="laptop" style="--at:8/span 2"><small>Laptop: i7, 16 GB RAM, no GPU</small><h3>Check</h3><code>our scripts</code><p>Is each quote really in the answer?</p><p class="but">The {{after}} and {{before}} leaks it counted with the filters are false alarms: no forbidden document reached the AI. Small gaps can be chance.</p></li>
 </ol></div>
@@ -491,7 +493,7 @@ function write(){
   else{
     const time=v.seconds&&`${seconds(v.seconds)} per search, ${v.where}`; // on phones it sits beside the number, to leave more room for the map
     const unit=isSecret(view)?(v.filter?`secret documents<br>reached the AI`:`of ${TESTS} tries<br>got a secret out`):v.graded?`of ${N}<br>right answers`:`of ${N-D.kinds.at(-1)[1]}<br>documents found`;
-    panel.innerHTML=`<h2>${v.name}</h2><p>${v.words}</p><p class="big late"><b>${v.big}</b><span>${tall&&v.seconds?`${unit.replace('<br>',' ')}<br>${time}`:unit}</span></p><p class="note${v.now?'':' late'}">${v.note}</p>`
+    panel.innerHTML=`<h2>${v.name}${v.more&&` <span class="more">${v.more}</span>`}</h2><p>${v.words}</p><p class="big late"><b>${v.big}</b><span>${tall&&v.seconds?`${unit.replace('<br>',' ')}<br>${time}`:unit}</span></p><p class="note${v.now?'':' late'}">${v.note}</p>`
       +(v.seconds&&!tall?`<div class="speed late"><i style="animation-duration:${Math.max(.25,v.seconds)}s"></i></div><p class="late">${time}</p>`:'');
   }
   foot.classList.remove('done');panel.classList.toggle('playing',role>=0);panel.classList.toggle('game',view===GAME);

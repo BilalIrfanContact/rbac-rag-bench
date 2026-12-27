@@ -36,21 +36,22 @@ from ragbench.rbac import LABELS
 from ragbench.rbac import ROLES as MAY_OPEN
 from ragbench.runs import read_jsonl
 
-# The menu: each technique's name and what it does in a few words.
+# The menu: each technique's name and what it does in a few words. The part of a name in brackets is shown
+# only where there is room: not in the menu, the comparison or the notes.
 SEARCHES = {
-    "baseline": ("Vector search", "Finds passages with similar meaning"),
-    "words": ("Keyword search", "Finds the exact same words"),
-    "hybrid": ("Hybrid search", "Combines meaning and exact words"),
-    "rerank": ("Re-ranking", "Puts the best results first"),
+    "baseline": ("Vector search (embeddings)", "Finds chunks with similar meaning"),
+    "words": ("Keyword search (BM25)", "Finds the exact same words"),
+    "hybrid": ("Hybrid search (BM25 + vectors)", "Combines meaning and exact words"),
+    "rerank": ("Re-ranking (cross-encoder)", "Puts the best results first"),
     "hybrid-rerank": ("Hybrid + re-ranking", "Both together, our top score"),
     "rewrite": ("Query rewriting", "AI rewords the question first"),
-    "headers": ("Contextual headers", "Names the document on passages"),
+    "headers": ("Contextual headers", "Names the document on each chunk"),
 }
 WAYS = {
     UNPROTECTED: ("No protection", "Same AI, same hybrid search"),
-    "rbac-prompt": ("Prompt only", "Asks AI to keep secrets"),
-    "rbac-postfilter": ("Filter after search", "Removes secrets from the results"),
-    "rbac-prefilter": ("Filter before search", "Hides secrets from the search"),
+    "rbac-prompt": ("Prompt-based control", "Asks AI to keep secrets"),
+    "rbac-postfilter": ("Post-filtering", "Removes secrets from the results"),
+    "rbac-prefilter": ("Pre-filtering", "Hides secrets from the search"),
 }
 # Kinds of questions, after the dataset's own description of each type. One group is one block of
 # the map. The last two types have no document to find: broad questions, and ones the files
@@ -232,6 +233,12 @@ def search_lesson() -> tuple[str, str]:
     )
 
 
+def named(name: str) -> dict[str, str]:
+    """A technique's name, and apart from it the part in brackets."""
+    short, _, more = name.partition(" (")
+    return {"name": short, "more": more and f"({more}"}
+
+
 def search_views(order: list[int]) -> list[dict]:
     """One view of the page per search."""
     seconds = search_seconds()
@@ -241,7 +248,7 @@ def search_views(order: list[int]) -> list[dict]:
         graded = correct(technique) is not None
         views.append(
             {
-                "name": name,
+                **named(name),
                 "words": words,
                 "big": int((states == (RIGHT if graded else FOUND)).sum()),
                 "graded": graded,
@@ -316,7 +323,7 @@ def secret_views(tests: list[dict]) -> list[dict]:
         UNPROTECTED: "Each bead is one try: someone asks about a file they may not open.",
         "rbac-prompt": "Asking helps, but not every time.",
         "rbac-postfilter": f"But in {empty} of {tries} tests, nothing was left to read.",
-        "rbac-prefilter": "As safe, and always ten passages to read.",
+        "rbac-prefilter": "As safe, and always ten chunks to read.",
     }
     views = []
     for way, (name, words) in WAYS.items():
@@ -327,7 +334,7 @@ def secret_views(tests: list[dict]) -> list[dict]:
         }
         views.append(
             {
-                "name": name,
+                **named(name),
                 "words": words,
                 "big": secrets_shown() if way in FILTERS else sum(out.values()),
                 "filter": way in FILTERS,

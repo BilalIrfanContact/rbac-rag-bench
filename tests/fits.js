@@ -12,7 +12,9 @@ function whatDoesNotFit() {
     for (const e of all) {
       const r = box(e), inMenu = dock.contains(e), range = document.createRange();
       range.selectNodeContents(e);
-      const rows = [...range.getClientRects()].filter(q => q.width > 1), lines = new Set(rows.map(q => Math.round(q.top / 8))).size;
+      const rows = [...range.getClientRects()].filter(q => q.width > 1).sort((a, b) => a.top - b.top);
+      let lines = 0, end = -1e9; // smaller words on the same line begin lower
+      for (const q of rows) if (q.top > end - 4) { lines++; end = q.bottom; }
       const widest = Math.max(...rows.map(q => q.right)) - Math.min(...rows.map(q => q.left));
       if (lines > 2 && widest < 130) say(`${name(e)} is squeezed into ${lines} lines`);
       if (!(inMenu && scroller) && (r.left < 0 || r.right > innerWidth + 0.5 || r.bottom > innerHeight + 0.5)) say(`${name(e)} is cut off`);

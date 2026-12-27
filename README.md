@@ -75,32 +75,9 @@ tests, 125 allowed and 125 not, were fixed before the protected answers were wri
   froze the new one so that every technique is marked the same way. It matches a second LLM on 82% of 154
   facts. It is strict on long lists, so read accuracy as a comparison between techniques, not an exact share.
 - **Synthetic access labels.** The dataset has no permissions, so I added them with fixed rules, frozen before
-  any search. A document that fits no rule is confidential. 
+  any search. A document that fits no rule is confidential.
 - **Keyword search's accuracy is the next run.** Its retrieval is already measured.
 - **One dataset, one company.** The order of the techniques may differ on other documents.
-
-
-Embedding, re-ranking, query rewriting and answering run on a GPU, with the notebooks in
-[notebooks/](notebooks/). The searches need the vectors from `embed_corpus.ipynb` in `data/vectors`.
-
-```sh
-uv run python -m ragbench.baseline        # vector search
-uv run python -m ragbench.hybrid          # both, merged; also builds the keyword index
-uv run python -m ragbench.words           # keyword search, with that index
-uv run python -m ragbench.rerank          # prints the steps for re-ranking
-uv run python -m ragbench.rewrite prompts # then the notebook, then "rewrite search"
-uv run python -m ragbench.headers         # needs its own vectors in data/vectors-headers
-
-uv run python -m ragbench.rbac_search     # hybrid search with post-filtering and pre-filtering
-uv run python -m ragbench.rbac_prompts    # the 250 access-control tests
-
-# answer data/runs/<run>/prompts.jsonl with generate_answers.ipynb, then:
-uv run --env-file .env python -m ragbench.grade <run>
-uv run python -m ragbench.results <run>   # a retrieval technique's row in results/results.csv
-uv run python -m ragbench.rbac_results    # leaks and accuracy, in results/rbac-answers.csv
-
-PYTHONPATH=. uv run python site/build.py  # rebuild the results page from results/
-```
 
 ## Read more
 

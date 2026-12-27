@@ -64,7 +64,7 @@ setTimeout(() => document.title = `step ${goal}, page at ${scrollY / length() * 
 
 
 @pytest.mark.skipif(not shutil.which("google-chrome"), reason="needs Google Chrome")
-# In next.html the first flick goes from the opening to the first step of Finding answers.
+# In next.html the first flick goes from the opening to the first step of Retrieval.
 @pytest.mark.parametrize(("built", "steps"), [("index.html", 2), ("next.html", 1)])
 def test_each_flick_goes_one_whole_step(built, steps, tmp_path):
     page = tmp_path / "page.html"

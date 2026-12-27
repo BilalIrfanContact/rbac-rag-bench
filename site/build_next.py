@@ -425,8 +425,8 @@ def build() -> str:
     empty, empty_allowed = nothing_to_read()
     after, before = (int(leaked(way).sum()) for way in FILTERS)
     values = {
-        "searches": COUNTS[len(SEARCHES)].capitalize(),
-        "ways": COUNTS[len(WAYS)].capitalize(),
+        "searches": len(SEARCHES),
+        "ways": len(WAYS),
         "search_table": search_table(),
         "secret_table": secret_table(),
         "lesson": lesson,

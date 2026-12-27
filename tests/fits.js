@@ -16,6 +16,11 @@ function whatDoesNotFit() {
       let lines = 0, end = -1e9; // smaller words on the same line begin lower
       for (const q of rows) if (q.top > end - 4) { lines++; end = q.bottom; }
       const widest = Math.max(...rows.map(q => q.right)) - Math.min(...rows.map(q => q.left));
+      const texts = document.createTreeWalker(e, NodeFilter.SHOW_TEXT);
+      for (let t; t = texts.nextNode();) for (const {0: word, index} of t.data.matchAll(/\w+-\w+/g)) {
+        range.setStart(t, index); range.setEnd(t, index + word.length);
+        if (new Set([...range.getClientRects()].map(q => Math.round(q.top))).size > 1) say(`${word} is broken in two`);
+      }
       if (lines > 2 && widest < 130) say(`${name(e)} is squeezed into ${lines} lines`);
       if (!(inMenu && scroller) && (r.left < 0 || r.right > innerWidth + 0.5 || r.bottom > innerHeight + 0.5)) say(`${name(e)} is cut off`);
       if (!e.closest("#top") && r.top < topBar) say(`${name(e)} is under the bar at the top`);

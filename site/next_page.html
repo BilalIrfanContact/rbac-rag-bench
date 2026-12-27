@@ -45,6 +45,7 @@ h2 .more{display:inline-block;font-size:.62em;font-weight:600;letter-spacing:-.0
 #panel p{margin-top:10px;font-size:clamp(16px,1.4vw,21px);text-wrap:balance}
 #panel .big{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin-top:clamp(8px,3vh,32px);line-height:1.15}
 .big b{font-weight:800;font-size:clamp(56px,min(8.4vw,17vh),136px);line-height:.9;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.whole{white-space:nowrap} /* Prompt-based never breaks at its hyphen */
 .big span{white-space:nowrap} /* never squeezed: without room beside the number it goes under it */
 #panel .note{font-weight:700;margin-top:clamp(8px,2.4vh,24px)}
 /* the time one search takes: a bead that crosses the line in that time (never under 0.25 s, or it could not be seen) */
@@ -506,7 +507,7 @@ function write(){
   else{
     const time=v.seconds&&`${seconds(v.seconds)} per search, ${v.where}`; // on phones it sits beside the number, to leave more room for the map
     const unit=isSecret(view)?(v.filter?`secret documents<br>reached the AI`:`of ${TESTS} tries<br>${share(v.big,TESTS)} leak rate`):v.graded?`of ${N} right<br>${share(v.big,N)} accuracy`:`of ${NAMED} questions<br>retrieval hit (top 10)`;
-    panel.innerHTML=`<h2>${v.name}${v.more&&` <span class="more">${v.more}</span>`}</h2><p>${v.words}</p><p class="big late"><b>${v.big}</b><span>${tall&&v.seconds?`${unit.replace(' questions','').replace('<br>',', ')}<br>${time}`:unit}</span></p><p class="note${v.now?'':' late'}">${v.note}</p>`
+    panel.innerHTML=`<h2>${v.name.replace(/\S+-\S+/g,'<span class="whole">$&</span>')}${v.more&&` <span class="more">${v.more}</span>`}</h2><p>${v.words}</p><p class="big late"><b>${v.big}</b><span>${tall&&v.seconds?`${unit.replace(' questions','').replace('<br>',', ')}<br>${time}`:unit}</span></p><p class="note${v.now?'':' late'}">${v.note}</p>`
       +(v.seconds&&!tall?`<div class="speed late"><i style="animation-duration:${Math.max(.25,v.seconds)}s"></i></div><p class="late">${time}</p>`:'');
   }
   foot.classList.remove('done');panel.classList.toggle('playing',role>=0);panel.classList.toggle('game',view===GAME);

@@ -470,3 +470,10 @@ It found as many right documents as hybrid search but was only ever checked as o
 to write its 500 answers on Colab and grade them, so all 11 techniques have a score.
 
 - **Same as before:** the answering model, its settings, the prompt, 10 passages and the frozen judge.
+
+## 2026-12-27: Keeping secrets is its own chapter, not a search technique
+
+Access control is a different part of the project, so it isn't counted among the RAG techniques. The page
+says seven searches were tested, and tells the secrets story separately, from start to end.
+
+- **Replaces:** "11 techniques" in one menu and one comparison.

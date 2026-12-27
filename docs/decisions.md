@@ -501,3 +501,8 @@ pre-filtering, retrieval hit (top 10), accuracy, data leak with a leak rate, and
 
 - **Kept plain:** the short description beside each name, and the opening question, the guess and the game.
 - **Replaces:** everyday names such as "Filter before search" and "Secret came out".
+
+## 2026-12-27: Keyword search's answers wait, because Colab has no GPU free
+
+Colab kept answering that no L4 was available, so I stopped the tries for now. The page says keyword
+search's answers weren't run. The questions and their chunks are saved, so the run can start later.

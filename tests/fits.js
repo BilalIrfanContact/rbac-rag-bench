@@ -1,0 +1,40 @@
+// Runs inside site/next.html. Goes through every screen in the window as it is now, and returns what does not fit.
+function whatDoesNotFit() {
+  const problems = [];
+  const box = e => e.getBoundingClientRect();
+  const name = e => `"${e.textContent.trim().slice(0, 24)}"`;
+  const hit = (a, b, slack) => Math.min(a.right, b.right) - Math.max(a.left, b.left) > slack && Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top) > slack;
+  const look = screen => {
+    const say = what => problems.push(`${innerWidth}x${innerHeight} ${screen}: ${what}`);
+    const all = [...document.querySelectorAll("#top a, #panel h1, #panel h2, #panel p:not(.big), .big b, .big span, .talk div, .speed, #labels > :not(.grip), .grip span, #foot h1, #foot p, #foot button, #foot a, #foot b, .legend span, #dock button")]
+      .filter(e => !e.classList.contains("hidden") && !(e.tagName === "B" && e.closest("a")) && box(e).width > 1 && getComputedStyle(e).visibility !== "hidden");
+    const scroller = getComputedStyle(document.querySelector(`#dock [data-of=${page}]`) || dock).overflowX === "auto";
+    for (const e of all) {
+      const r = box(e), inMenu = dock.contains(e), range = document.createRange();
+      range.selectNodeContents(e);
+      const rows = [...range.getClientRects()].filter(q => q.width > 1), lines = new Set(rows.map(q => Math.round(q.top / 8))).size;
+      const widest = Math.max(...rows.map(q => q.right)) - Math.min(...rows.map(q => q.left));
+      if (lines > 2 && widest < 130) say(`${name(e)} is squeezed into ${lines} lines`);
+      if (!(inMenu && scroller) && (r.left < 0 || r.right > innerWidth + 0.5 || r.bottom > innerHeight + 0.5)) say(`${name(e)} is cut off`);
+      if (!e.closest("#top") && r.top < topBar) say(`${name(e)} is under the bar at the top`);
+    }
+    const boxes = all.map(box);
+    all.forEach((a, i) => all.forEach((b, j) => {
+      if (j > i && hit(boxes[i], boxes[j], 2) && !a.contains(b) && !b.contains(a)) say(`${name(a)} is on top of ${name(b)}`);
+    }));
+    const placed = [...Array(N).keys()].filter(i => (wait[i] >= 0 || held[i]) && to[i] === PLACE).map(i => ({left: nx[i] - ST, right: nx[i] + ST, top: ny[i] - ST, bottom: ny[i] + ST}));
+    all.forEach((e, i) => { if (!e.closest(".grip") && placed.some(p => hit(p, boxes[i], 1.5))) say(`beads are on top of ${name(e)}`); });
+    if (placed.some(p => p.left < 0 || p.right > innerWidth || p.bottom > floor)) say("beads are cut off");
+    if (ST < 1.8) say(`beads are only ${ST.toFixed(1)} px`);
+  };
+  resize();
+  for (const [name, screens] of Object.entries(PAGES)) screens.forEach((screen, at) => {
+    turnTo(name, at);
+    show(view, "place");
+    look(screen);
+    if (screen === "guess") for (const n of [0, 90, 140, 145, 500]) { fill(n); check(); look(`guess of ${n}`); }
+    if (screen === "setup") D.people.forEach((person, k) => { meet(k); look(`setup as ${person.name}`); });
+    if (screen === GAME) for (const k of D.roles.keys()) { be(k); askAll(); look(`game as ${D.roles[k][0]}`); }
+  });
+  return [...new Set(problems)];
+}

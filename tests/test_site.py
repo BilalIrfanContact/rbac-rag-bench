@@ -77,6 +77,38 @@ def test_each_flick_goes_one_whole_step(built, steps, tmp_path):
     assert (int(chosen[1]), round(float(chosen[2]), 2)) == (steps, steps)
 
 
+# Window widths and heights: phones, a phone on its side, and sizes between the usual ones.
+WINDOWS = [(320, 553), (320, 700), (390, 700), (430, 860), (560, 390), (844, 390), (600, 700)]
+WINDOWS += [(760, 553), (880, 700), (920, 620), (960, 800), (1040, 700), (1180, 553), (1280, 680)]
+WINDOWS += [(1360, 900), (1600, 700)]
+FITS = """<iframe id="f" src="page.html"></iframe><script>
+f.onload = () => {
+  const problems = [];
+  for (const [width, height] of WINDOWS) {
+    f.width = width; f.height = height;
+    problems.push(...f.contentWindow.whatDoesNotFit());
+  }
+  document.title = `problems: ${problems.join("; ") || "none"}`;
+};
+</script>"""
+
+
+@pytest.mark.skipif(not shutil.which("google-chrome"), reason="needs Google Chrome")
+def test_everything_fits_on_every_screen_at_many_window_sizes(tmp_path):
+    script = Path(__file__).with_name("fits.js").read_text()
+    page = (SITE / "next.html").read_text() + f"<script>{script}</script>"
+    (tmp_path / "page.html").write_text(page)
+    frame = tmp_path / "frame.html"
+    frame.write_text(FITS.replace("WINDOWS", json.dumps(WINDOWS)))
+    command = ["google-chrome", "--headless=new", f"--user-data-dir={tmp_path}/profile"]
+    command += ["--allow-file-access-from-files", "--force-prefers-reduced-motion"]
+    command += ["--hide-scrollbars", "--virtual-time-budget=3000", "--dump-dom", frame.as_uri()]
+    shown = subprocess.run(command, capture_output=True, text=True, check=True, timeout=90).stdout
+    problems = re.search(r"<title>problems: (.+?)</title>", shown, re.DOTALL)
+    assert problems is not None
+    assert problems[1] == "none"
+
+
 def test_the_files_each_person_may_open_match_the_label_counts():
     data = re.search(r"const D=(\{.*\}),N=", (SITE / "next.html").read_text())
     assert data is not None

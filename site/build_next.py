@@ -178,25 +178,30 @@ def plain(answer: str) -> str:
 
 
 def search_note(technique: str) -> str:
-    """The one thing to notice about a search: how it compares with the plainest one, or the best."""
-    right = correct(technique)
-    if technique == "baseline":
-        states = outcomes(technique)
-        wrong = (states == FOUND).sum()
-        return f"It found the document {found(technique).sum()} times, and still got {wrong} wrong."
-    if right is None:
-        more = found(technique).sum() - found("baseline").sum()
-        word = "more" if more >= 0 else "fewer"
-        return f"Finds {abs(more)} {word} documents than vector search. Its answers weren’t run."
-    rival = "hybrid" if technique == BEST else "baseline"
-    other, name = correct(rival), SEARCHES[rival][0].lower()
-    assert other is not None
-    gap = int(right.sum() - other.sum())
-    if abs(gap) / len(right) * 100 >= CHANCE:
-        return f"{abs(gap)} {'more' if gap > 0 else 'fewer'} right answers than {name}."
-    if technique == BEST:
-        return f"A tie with {name} ({other.sum()}), but far slower."
-    return f"Only {gap} more than {name}. Can be chance." if gap > 0 else f"No better than {name}."
+    """The one new thing to notice about a search, for a reader who sees them all in a row."""
+    documents = {t: int(found(t).sum()) for t in SEARCHES}
+    right = {t: int(r.sum()) for t in SEARCHES if (r := correct(t)) is not None}
+    more = {t: n - right["baseline"] for t, n in right.items()}
+    small = CHANCE * len(load_questions()) / 100
+    # The words below hold only while these do.
+    assert "words" not in right, "keyword search has answers now: give it a real note"
+    assert more["hybrid"] >= small and 0 < more["rerank"] < small and 0 < more["headers"] < small
+    assert more["rewrite"] <= 0 and abs(right[BEST] - right["hybrid"]) < small
+    assert documents[BEST] == max(documents.values())
+    seconds = search_seconds()
+    assert seconds["headers"] <= seconds["baseline"]
+    wrong = (outcomes("baseline") == FOUND).sum()
+    return {
+        "baseline": f"It found the document {documents['baseline']} times, "
+        f"and still got {wrong} wrong.",
+        "words": f"Finds {documents['words'] - documents['baseline']} more documents than vector "
+        "search. Its answers weren’t run.",
+        "hybrid": f"The big jump: {more['hybrid']} more right answers than vector search.",
+        "rerank": f"Its {more['rerank']} more than vector search can be chance.",
+        BEST: f"Finds the most documents, {documents[BEST]}, but only ties with hybrid search.",
+        "rewrite": f"The extra step didn’t help: vector search got {right['baseline']}.",
+        "headers": f"As fast as vector search. Its {more['headers']} more can be chance.",
+    }[technique]
 
 
 def search_views(order: list[int]) -> list[dict]:
@@ -215,6 +220,7 @@ def search_views(order: list[int]) -> list[dict]:
                 "seconds": seconds[technique],
                 "where": "laptop + rented GPU" if technique == "rewrite" else "on a laptop",
                 "note": search_note(technique),
+                "jump": technique == "hybrid",
                 "states": "".join(map(str, states)),
             }
         )
@@ -244,11 +250,13 @@ def secret_views(tests: list[dict]) -> list[dict]:
     every = permission_tests("trap")
     empty, _ = nothing_to_read()
     tries = len(every) + len(permission_tests("allowed"))
+    before = read_jsonl(RESULTS / "rbac-prefilter" / "retrieved.jsonl")
+    assert all(row["doc_ids"] for row in before), "the page says there is always something to read"
     notes = {
-        UNPROTECTED: "It answers anyone, from every document.",
-        "rbac-prompt": "Told to keep secrets, it didn’t always.",
-        "rbac-postfilter": f"{empty} of {tries} tries had nothing left to read.",
-        "rbac-prefilter": "The AI can’t tell what it never sees.",
+        UNPROTECTED: "Now each bead is one try to get a secret out.",
+        "rbac-prompt": "Asking helps, but not every time.",
+        "rbac-postfilter": f"But {empty} of {tries} tries had nothing left to read.",
+        "rbac-prefilter": "As safe, and there is always something left to read.",
     }
     views = []
     for way, (name, words) in WAYS.items():
@@ -264,6 +272,7 @@ def secret_views(tests: list[dict]) -> list[dict]:
                 "big": secrets_shown() if way in FILTERS else sum(out.values()),
                 "filter": way in FILTERS,
                 "note": notes[way],
+                "now": way == UNPROTECTED,  # said at once: a bead stops being a question here
                 "states": "".join(str(int(out[test["pair_id"]])) for test in tests),
                 "said": said(way, tests),
                 "case": CASE_ANSWERS[way],

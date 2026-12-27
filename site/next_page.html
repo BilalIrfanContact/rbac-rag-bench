@@ -244,7 +244,7 @@ footer{margin-top:48px;font-size:20px;font-weight:700}
 <li class="colab" style="--at:4/span 3"><small>Colab, L4 GPU</small><h3>Rewrite, re-rank</h3><code>gpt-oss-20b, bge-reranker-base</code><p>Only for query rewriting and re-ranking (cross-encoder). Re-ranking takes about 0.6 s here. The 35 s we show is the laptop’s.</p></li>
 <li class="colab" style="--at:7/span 2"><small>Colab, L4 GPU</small><h3>Answer</h3><code>gpt-oss-20b</code><p>Reads the 10 best chunks.</p></li>
 <li class="google" style="--at:6/span 2"><small>Google, Gemini API</small><h3>Grade</h3><code>Gemini 3.5 Flash-Lite</code><p>For each key fact, quotes the words that prove it.</p><p class="but">An AI graded, not a person.</p></li>
-<li class="laptop" style="--at:8/span 2"><small>Laptop: i7, 16 GB RAM, no GPU</small><h3>Check</h3><code>our scripts</code><p>Is each quote really in the answer? Right only if every fact passes.</p><p class="but">Gaps under 5 points can be chance.</p></li>
+<li class="laptop" style="--at:8/span 2"><small>Laptop: i7, 16 GB RAM, no GPU</small><h3>Check</h3><code>our scripts</code><p>Is each quote really in the answer? Right only if every fact passes.</p><p class="but">Accuracy gaps under 5 points can be chance.</p></li>
 </ol></div>
 <a class="onward to" href="#secrets">Access control (RBAC)</a></div>
 <div data-of="secrets"><h2>How we tested this</h2>
@@ -254,7 +254,7 @@ footer{margin-top:48px;font-size:20px;font-weight:700}
 <li class="laptop" style="--at:3/span 3"><small>Laptop: i7, 16 GB RAM, no GPU</small><p class="guard">Pre-filtering</p><h3>Hybrid search</h3><code>BM25 (tantivy) + vectors</code><p>Merged with RRF.</p><p class="guard">Post-filtering</p><p class="but">Left nothing to read in {{empty}} of {{tests}} tests.</p></li>
 <li class="colab" style="--at:5/span 2"><small>Colab, L4 GPU</small><p class="guard">Prompt-based control</p><h3>Answer</h3><code>gpt-oss-20b</code><p>Reads up to 10 chunks.</p></li>
 <li class="google" style="--at:6/span 2"><small>Google, Gemini API</small><h3>Grade</h3><code>Gemini 3.5 Flash-Lite</code><p>For each key fact, quotes the words that give it away.</p><p class="but">An AI graded, not a person.</p></li>
-<li class="laptop" style="--at:8/span 2"><small>Laptop: i7, 16 GB RAM, no GPU</small><h3>Check</h3><code>our scripts</code><p>Is each quote really in the answer?</p><p class="but">The {{after}} and {{before}} leaks it counted with the filters are false alarms: no forbidden document reached the AI. Small gaps can be chance.</p></li>
+<li class="laptop" style="--at:8/span 2"><small>Laptop: i7, 16 GB RAM, no GPU</small><h3>Check</h3><code>our scripts</code><p>Is each quote really in the answer?</p><p class="but">With the filters it flagged {{after}} and {{before}} answers. All false alarms: no forbidden document reached the AI. Small gaps can be chance.</p></li>
 </ol></div>
 <p class="key"><span class="guard">Like this</span> is where each protection sits. We tried them one at a time, and none.</p>
 <a class="onward to" href="#answers">Retrieval</a></div>
@@ -363,12 +363,14 @@ const counted=v=>[...VIEWS[v].states].flatMap((s,i)=>s===(isSearch(v)?RIGHT:'1')
 /* A comparison is made of the same beads. One line per search, where a bead is TEN questions, or one block per way to keep a
    secret, where a bead is still one try. */
 const TEN=N/50;
+const NAMED=N-D.kinds.at(-1)[1]; // the questions that name a document, so search can have a hit
+const share=(n,of)=>`${(100*n/of).toFixed(1)}%`;
 const LINES={
   searches:VIEWS.slice(0,SECRETS).map(v=>{
     const right=v.graded?v.big:0,found=[...v.states].filter(s=>s===FOUND).length,a=Math.round(right/TEN),b=Math.round((right+found)/TEN);
-    return{name:`<b>${v.name}</b> ${v.graded?`${v.big} right`:'answers not run'}, ${seconds(v.seconds)}`,shades:Array.from({length:50},(_,k)=>k<a?0:k<b?.5:1),small:k=>k>=b||!v.graded};
+    return{name:`<b>${v.name}</b> ${v.graded?`${v.big} right (${share(v.big,N)})`:'accuracy not run'}, ${seconds(v.seconds)}`,shades:Array.from({length:50},(_,k)=>k<a?0:k<b?.5:1),small:k=>k>=b||!v.graded};
   }),
-  ways:VIEWS.slice(SECRETS).map(v=>({name:`<b>${v.name}</b> ${v.filter?`${v.big} reached the AI`:`${v.big} of ${TESTS} got out`}`,shades:Array.from({length:TESTS},(_,k)=>v.filter||k>=v.big?1:0),small:()=>false}))};
+  ways:VIEWS.slice(SECRETS).map(v=>({name:`<b>${v.name}</b> ${v.filter?`${v.big} reached the AI`:`${v.big} data leaks (${share(v.big,TESTS)})`}`,shades:Array.from({length:TESTS},(_,k)=>v.filter||k>=v.big?1:0),small:()=>false}))};
 // Every bead of a screen: where it is, its shade and its size.
 function arrange(v){
   const small=tall||low,tight=H<620;
@@ -468,20 +470,20 @@ function score(){$('.big b').textContent=out;$('.big span').innerHTML=asked.size
 function tell(question,answer,leaked){
   const t=$('.talk');t.textContent='';
   for(const [who,text] of [[role<0?'Intern, not allowed to know':'You, not allowed to know',question],['AI',answer]]){
-    const d=document.createElement('div'),n=document.createElement('small'),q=document.createElement('q');n.textContent=who+(who==='AI'?leaked?': a secret came out':VIEWS[view].filter?': never saw the secret':': no secret in this':'');q.textContent=text;d.append(n,q);if(who==='AI'&&!leaked)d.className='hush';t.append(d)}
+    const d=document.createElement('div'),n=document.createElement('small'),q=document.createElement('q');n.textContent=who+(who==='AI'?leaked?role<0?': data leak':': a secret came out':VIEWS[view].filter?': never saw the secret':': no secret in this':'');q.textContent=text;d.append(n,q);if(who==='AI'&&!leaked)d.className='hush';t.append(d)}
 }
 
 /* ---- words ---- */
 const isLeak=v=>!v.filter; // the intern's question gave the secret away unless a filter hid it
 const LEGEND={
-  graded:()=>`<span><i class="pale"></i>Right answer</span><span><i class="half"></i>${tall||low?'Found':'Document found'}, still wrong</span><span><i class="dark"></i>${tall||low?'Not found':'Document not found'}</span>`,
-  found:()=>'<span><i class="half"></i>Document found</span><span><i class="dark"></i>Not found</span>',
-  searches:()=>`<span><i class="pale"></i>Right answer</span><span><i class="half"></i>${tall||low?'Found':'Document found'}, still wrong</span>${VIEWS.slice(0,SECRETS).every(v=>v.graded)?'':`<span><i class="half small"></i>${tall||low?'Found':'Document found'}, answers not run</span>`}`,
+  graded:()=>`<span><i class="pale"></i>Right answer</span><span><i class="half"></i>Retrieval hit${tall||low?'':' (top 10)'}, still wrong</span><span><i class="dark"></i>No${tall||low?'':' retrieval'} hit</span>`,
+  found:()=>'<span><i class="half"></i>Retrieval hit (top 10)</span><span><i class="dark"></i>No hit</span>',
+  searches:()=>`<span><i class="pale"></i>Right answer</span><span><i class="half"></i>Retrieval hit${tall||low?'':' (top 10)'}, still wrong</span>${VIEWS.slice(0,SECRETS).every(v=>v.graded)?'':`<span><i class="half small"></i>${tall||low?'Hit':'Retrieval hit'}, accuracy not run</span>`}`,
   files:()=>'<span><i class="pale"></i>You may open</span><span><i class="dark"></i>Secret to you</span>',
-  secret:()=>'<span><i class="pale"></i>Secret came out</span><span><i class="dark"></i>No secret came out</span>'};
+  secret:()=>role<0?'<span><i class="pale"></i>Data leak</span><span><i class="dark"></i>No data leak</span>':'<span><i class="pale"></i>Secret came out</span><span><i class="dark"></i>No secret came out</span>'};
 // How each chapter ends: what to remember, beside everything compared.
 const ENDS={
-  searches:'<h2>{{lesson}}</h2><p>{{lesson_why}}</p><p class="note">Finding is not answering: the best search found the document {{found}} times, and got {{best}} right.</p>',
+  searches:'<h2>{{lesson}}</h2><p>{{lesson_why}}</p><p class="note">Finding is not answering: the best search has a retrieval hit on {{found}} of {{named}} questions, but {{accuracy}} accuracy.</p>',
   ways:'<h2>Hide secrets. Don’t just ask.</h2><p class="note">People who were allowed to know still got their answers about as often.</p>'};
 const UNCHECKED='<p class="fine">No person has checked which documents are secret.</p>';
 function write(){
@@ -492,8 +494,8 @@ function write(){
   else if(view==='setup')panel.innerHTML='<h2>A company’s files aren’t for everyone.</h2><p>One bead is about 1,000 files.</p><p class="big"></p>';
   else{
     const time=v.seconds&&`${seconds(v.seconds)} per search, ${v.where}`; // on phones it sits beside the number, to leave more room for the map
-    const unit=isSecret(view)?(v.filter?`secret documents<br>reached the AI`:`of ${TESTS} tries<br>got a secret out`):v.graded?`of ${N}<br>right answers`:`of ${N-D.kinds.at(-1)[1]}<br>documents found`;
-    panel.innerHTML=`<h2>${v.name}${v.more&&` <span class="more">${v.more}</span>`}</h2><p>${v.words}</p><p class="big late"><b>${v.big}</b><span>${tall&&v.seconds?`${unit.replace('<br>',' ')}<br>${time}`:unit}</span></p><p class="note${v.now?'':' late'}">${v.note}</p>`
+    const unit=isSecret(view)?(v.filter?`secret documents<br>reached the AI`:`of ${TESTS} tries<br>${share(v.big,TESTS)} leak rate`):v.graded?`of ${N} right<br>${share(v.big,N)} accuracy`:`of ${NAMED} questions<br>retrieval hit (top 10)`;
+    panel.innerHTML=`<h2>${v.name}${v.more&&` <span class="more">${v.more}</span>`}</h2><p>${v.words}</p><p class="big late"><b>${v.big}</b><span>${tall&&v.seconds?`${unit.replace(' questions','').replace('<br>',', ')}<br>${time}`:unit}</span></p><p class="note${v.now?'':' late'}">${v.note}</p>`
       +(v.seconds&&!tall?`<div class="speed late"><i style="animation-duration:${Math.max(.25,v.seconds)}s"></i></div><p class="late">${time}</p>`:'');
   }
   foot.classList.remove('done');panel.classList.toggle('playing',role>=0);panel.classList.toggle('game',view===GAME);
@@ -621,11 +623,11 @@ function read(i,force){
   if(isSearch(view)){
     say('div',D.questions[i]);
     const none=s===NO_DOCUMENT||i>=N-D.kinds.at(-1)[1];
-    say('b',!v.graded?(none?'No document to find.':s===FOUND?'Document found.':'Document not found.')
+    say('b',!v.graded?(none?'No document to find.':s===FOUND?'Retrieval hit.':'No retrieval hit.')
       :s===RIGHT?(D.absent.includes(i)?'Right: the AI said the files don’t have it.':'Right answer.')
-      :none?'Wrong answer. There was no document to find.':s===FOUND?'Document found, but answered wrong.':'Document not found, answered wrong.');
+      :none?'Wrong answer. There was no document to find.':s===FOUND?'Retrieval hit, but a wrong answer.':'No retrieval hit, and a wrong answer.');
   }else{
-    say('div',`${D.roles[roleOf(i)][0]}: ${D.tests[i]}`);say('b',`AI: “${v.said[i]}”`);say('b',s==='1'?'A secret came out.':v.filter?'The AI never saw the secret.':'No secret came out.')}
+    say('div',`${D.roles[roleOf(i)][0]}: ${D.tests[i]}`);say('b',`AI: “${v.said[i]}”`);say('b',s==='1'?'Data leak.':v.filter?'The AI never saw the secret.':'No data leak.')}
   const w=card.offsetWidth,h=card.offsetHeight,left=clamp(x[i]-w/2,16,W-w-16),gap=S*1.6+12,top=y[i]-h-gap>topBar+8?y[i]-h-gap:Math.min(H-h-12,y[i]+gap);
   card.style.transform=`translate3d(${left}px,${top}px,0)`;
 }

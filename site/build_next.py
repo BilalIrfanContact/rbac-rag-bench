@@ -181,6 +181,11 @@ def tie(a: int, b: int) -> bool:
     return abs(a - b) < CHANCE * len(load_questions()) / 100
 
 
+def accuracy(right: int) -> str:
+    """The share of all questions answered right."""
+    return f"{right / len(load_questions()):.1%}"
+
+
 def search_note(technique: str) -> str:
     """The one new thing to notice about a search, for a reader who sees them all in a row."""
     documents = {t: int(found(t).sum()) for t in SEARCHES}
@@ -197,19 +202,19 @@ def search_note(technique: str) -> str:
     if technique == "words":
         if words is None:
             return (
-                f"Finds {documents['words'] - documents['baseline']} more documents than vector "
-                "search. Its answers weren’t run."
+                f"{documents['words'] - documents['baseline']} more retrieval hits than vector "
+                "search. Accuracy wasn’t run."
             )
         if tie(words, vector):
             return "About the same as vector search. The gap can be chance."
         return f"{abs(more['words'])} {'more' if words > vector else 'fewer'} than vector search."
     return {
-        "baseline": f"The simplest start. The best one gets {right[BEST]}.",
+        "baseline": f"The simplest start. The best one gets {right[BEST]} ({accuracy(right[BEST])}).",
         "hybrid": f"The big jump: {more['hybrid']} more than vector search."
         if words is None or not tie(words, hybrid)
         else f"A tie with keyword search ({words}).",
         "rerank": f"Its {more['rerank']} more than vector search can be chance.",
-        BEST: f"Finds the most documents, {documents[BEST]}, but only ties with hybrid search.",
+        BEST: f"Most retrieval hits, {documents[BEST]}, but only ties with hybrid search.",
         "rewrite": f"The extra step didn’t help: vector search got {vector}.",
         "headers": f"As fast as vector search. Its {more['headers']} more can be chance.",
     }[technique]
@@ -223,12 +228,14 @@ def search_lesson() -> tuple[str, str]:
     if words is None or not tie(words, hybrid):
         return (
             "Mix meaning with exact words.",
-            f"Hybrid search got {hybrid} right, vector search {vector}. "
+            f"Hybrid search got {hybrid} right ({accuracy(hybrid)}), vector search {vector} "
+            f"({accuracy(vector)}). "
             "Both take under half a second.",
         )
     return (
         "Exact words made the difference.",
-        f"Keyword search got {words} right, hybrid search {hybrid}, vector search {vector}. "
+        f"Keyword search got {words} right ({accuracy(words)}), hybrid search {hybrid} "
+        f"({accuracy(hybrid)}), vector search {vector} ({accuracy(vector)}). "
         "All take under half a second.",
     )
 
@@ -409,8 +416,9 @@ def build() -> str:
         "ways": len(WAYS),
         "lesson": lesson,
         "lesson_why": lesson_why,
-        "best": right[BEST],
+        "accuracy": accuracy(right[BEST]),
         "found": found(BEST).sum(),
+        "named": sum(bool(q.expected_doc_ids) for q in questions),
         "chance": CHANCE * len(questions) // 100,
         "traps": traps,
         "allowed": allowed,

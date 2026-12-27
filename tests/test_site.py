@@ -133,4 +133,4 @@ def test_the_next_page_builds_with_answers_for_keyword_search(right, lesson, mon
     monkeypatch.setattr(build_next, "correct", lambda t: flags if t == "words" else real(t))
     page = build_next.build()
     assert lesson in page
-    assert "answers weren’t run" not in page
+    assert "Accuracy wasn’t run" not in page

@@ -456,3 +456,10 @@ over files (40), tricky ones (90) and no file to find (30).
 
 - **Definitions:** pointing at a section's name shows what it means.
 - **Room:** more space between the sections.
+
+## 2026-12-27: Scrolling goes through every technique in the menu's order
+
+Scrolling jumped from vector search to hybrid search and skipped the ones between, which felt wrong. It now
+follows the menu, through all 11.
+
+- **Replaces:** only five techniques on the scroll path, which was the assistant's suggestion.

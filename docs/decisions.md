@@ -539,3 +539,10 @@ It is a portfolio, signed with only my name, so "we" would leave readers wonderi
 on grading now says "Graded by an AI judge" instead of adding that it wasn't a person.
 
 - **Kept:** the note that no person checked the secret labels.
+
+## 2026-12-28: The new page is the main one, and the README tells the results
+
+I approved the new bead page, so it replaces the old one as `site/index.html`. The README, last changed before
+most results came in, now gives the findings, the setup, the limits and the commands.
+
+- **Still open:** hosting the page, and whether the code becomes public.

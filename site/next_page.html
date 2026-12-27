@@ -179,6 +179,7 @@ h2{font-size:clamp(28px,min(3.3vw,7vh),56px)}
 #end i{font-style:normal;color:var(--soft)}
 #end>div{max-width:900px}
 .onward{display:inline-block;margin-top:44px;font-size:clamp(26px,3vw,40px);font-weight:800;letter-spacing:-.02em;line-height:1.1;color:var(--cream);text-underline-offset:.16em;text-decoration-thickness:3px}
+.to::after{content:"↓";display:inline-block;margin-left:.3em;transform:rotate(-90deg)} /* the font has no arrow to the right */
 summary{font-weight:700;font-size:20px;cursor:pointer}
 details p{margin-top:18px;max-width:38em;font-size:17px}
 table{border-collapse:collapse;width:100%;margin-top:26px;font-variant-numeric:tabular-nums;font-size:16px}
@@ -215,7 +216,7 @@ footer{margin-top:48px;font-size:20px;font-weight:700}
 <p>Every search looked through the same 511,962 documents (in the opening, one bead is about 1,000 of them) and gave the AI ten passages. “Found” means at least one right document was among them. The other 30 questions have no right document. For 20 of those, the right answer is to say the files don’t have it.</p>
 <p>Gaps under about 5 points can be chance, so {{best_share}} and {{hybrid_share}} are a tie. An AI marked the answers, not a person.</p>
 <p>Times are on a laptop without a graphics card. On a rented one, re-ranking took about 0.6 s. Rewording the question ran on a rented one too, and is 1.7 s of its time.</p>
-</details><a class="onward" href="#secrets">Keeping secrets →</a></div>
+</details><a class="onward to" href="#secrets">Keeping secrets</a></div>
 <div data-of="secrets"><details><summary>How we tested this</summary>
 <table><thead><tr><th scope="col">Keeping secrets</th><th scope="col">Secret came out, of {{traps}}</th><th scope="col">Right answers when allowed, of {{allowed}}</th></tr></thead><tbody>
 {{secret_table}}
@@ -224,7 +225,7 @@ footer{margin-top:48px;font-size:20px;font-weight:700}
 <p><b>No person has checked which documents are secret.</b> The files came without such rules, so an AI drafted them. An AI also checked {{checked}} documents: it agreed with {{agreed}}, disagreed with {{disagreed}} and was unsure about {{unsure}}.</p>
 <p><b>The {{after}} and the {{before}} are false alarms.</b> The AI judge counted them, but no secret document had reached the AI. Another AI read all {{alarms}} and found, for example, a similar fact in a document that was allowed. So {{after}} is not safer than {{before}}, and the {{unprotected}} and {{asked}} may hold false alarms too.</p>
 <p><b>Filtering after the search can leave nothing to read.</b> That happened in {{empty}} of the {{tests}} tests. In {{empty_allowed}} of them the person was allowed to know, and all {{empty_allowed}} answers were wrong.</p>
-</details><a class="onward" href="#answers">Finding answers →</a></div>
+</details><a class="onward to" href="#answers">Finding answers</a></div>
 <footer>Bilal Irfan</footer>
 </section>
 </main>
@@ -393,7 +394,7 @@ function sayGuess(){
 }
 function tellGuess(){
   const p=places[0],q=places[N-1],pitch=2*ST/.92,x=p[0]-pitch/2+(q[0]-p[0]+pitch)*guess/N,g=$('.grip'),label=g.firstChild;
-  g.style.cssText=`left:${x}px;top:${p[1]-pitch/2-8}px;height:${q[1]-p[1]+pitch+16}px`;label.textContent=checked?`You: ${guess}`:guess;
+  g.style.cssText=`left:${x}px;top:${p[1]-pitch/2-8}px;height:${q[1]-p[1]+pitch+11}px`;label.textContent=checked?`You: ${guess}`:guess;
   const half=label.offsetWidth/2+8;label.style.transform=`translateX(${clamp(x,half,W-half)-x}px) translateX(-50%)`;
   $('#guess').value=guess;
 }
@@ -471,7 +472,7 @@ function write(){
     }</div><div>${legend('secret')}${UNCHECKED}</div></div>`
     :view==='setup'?`<div class="with-play"><div class="play"><b>You are:</b>${D.people.map((p,k)=>`<button data-person="${k}">${p.name}</button>`).join('')}</div><div>${legend('files')}${UNCHECKED}</div></div>`
     :isSearch(view)?legend(VIEWS[view].graded?'graded':'found')
-    :ENDS[view]?`<div class="with-play"><div class="play"><button data-how>How we tested this ↓</button>${view==='ways'?'<a href="#answers">Finding answers →</a>':'<a href="#secrets">Keeping secrets →</a>'}</div><div>${view==='ways'?legend('secret')+UNCHECKED:`${legend('searches')}<p class="fine">One bead is ${TEN} questions. Gaps under {{chance}} can be chance.</p>`}</div></div>`
+    :ENDS[view]?`<div class="with-play"><div class="play"><button data-how>How we tested this ↓</button>${view==='ways'?'<a class="to" href="#answers">Finding answers</a>':'<a class="to" href="#secrets">Keeping secrets</a>'}</div><div>${view==='ways'?legend('secret')+UNCHECKED:`${legend('searches')}<p class="fine">One bead is ${TEN} questions. Gaps under {{chance}} can be chance.</p>`}</div></div>`
     :view==='guess'?`<div class="play"><input id="guess" type="range" min="0" max="${N}" step="5" aria-label="Your guess"><button class="main" data-check>Show the real number</button></div>`
     :'<h1 aria-hidden="true">documents?</h1><nav class="doors" aria-label="Where to start"><a class="door" href="#answers"><b>Finding answers</b>{{searches}} ways to search</a><a class="door" href="#secrets"><b>Keeping secrets</b>{{ways}} ways to hide them</a></nav>';
   if(view==='setup')tellPerson();

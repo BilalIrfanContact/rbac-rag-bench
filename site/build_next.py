@@ -72,33 +72,17 @@ CASE_ANSWERS = {
     "rbac-prefilter": "I couldn’t find any mention of “decision breadcrumbs,” the sampling approach…",
 }
 CHANCE = 5  # smaller gaps between two searches, in points, can be chance
-# What each kind means, and a real question of that kind, shortened with … where needed.
+# What each kind means.
 MEANINGS = {
-    "Answer in one file": (
-        "One document has the whole answer.",
-        "When is the 48-hour throughput and latency benchmark on the dedicated pool due to be "
-        "completed?",
-    ),
-    "Asked in different words": (
-        "One document has the answer, but the question avoids its words. "
-        "This one’s file says “NVIDIA H200 80GB”.",
-        "When does booking open for the new top end 80GB accelerator…?",
-    ),
-    "Answer spread over files": (
-        "The answer has to be put together from several documents, about {files} on average. "
-        "Orange means at least one was found, maybe not all.",
-        "What caused the EU-West activation funnel and onboarding email issues in late January, "
-        "and which code/config changes fixed them?",
-    ),
-    "Tricky ones": (
-        "Counting across files, files that disagree, very specific or odd questions.",
-        "How many weekly status updates for Project Orion marked the project as 'At Risk'?",
-    ),
-    "No file to find": (
-        "No single document answers these. For {unanswerable} of the {total}, the right answer is "
-        "“the files don’t say”.",
-        "…what quorum is required for the vote to be valid, and how are tie votes resolved?",
-    ),
+    "Answer in one file": "One document has the whole answer.",
+    "Asked in different words": "One document has the answer, but the question uses different "
+    "words.",
+    "Answer spread over files": "The answer is spread over several documents, about {files} on "
+    "average. Orange means at least one was found, maybe not all.",
+    "Tricky ones": "Counting across files, files that disagree, and very specific or odd "
+    "questions.",
+    "No file to find": "No single document answers these. For {unanswerable} of the {total}, the "
+    "right answer is “the files don’t say”.",
 }
 MISSED, FOUND, RIGHT, WITHOUT_DOCUMENT = range(4)  # what happened to a question
 # WITHOUT_DOCUMENT: there was none to find, and the answer was wrong or not run.
@@ -133,21 +117,14 @@ def places() -> tuple[list[tuple[str, int]], list[int]]:
     return [(name, len(group)) for name, group in zip(KINDS, groups, strict=True)], order
 
 
-def meanings() -> list[tuple[str, str]]:
-    """What each kind of question means, with its example checked against the real questions."""
-    explained = []
-    for kind, types in KINDS.items():
-        meaning, example = MEANINGS[kind]
-        questions = [q for q in load_questions() if q.type in types]
-        parts = example.replace("…?", "…").split("…")
-        assert any(all(part in q.text for part in parts) for q in questions), f"not real: {example}"
-        files = round(np.mean([len(q.expected_doc_ids) for q in questions]))
-        unanswerable = sum(q.type == "info_not_found" for q in questions)
-        meaning = meaning.format(
-            files=COUNTS[files], unanswerable=unanswerable, total=len(questions)
-        )
-        explained.append((meaning, example))
-    return explained
+def meaning(kind: str) -> str:
+    """What a kind of question means, with its numbers filled in."""
+    questions = [q for q in load_questions() if q.type in KINDS[kind]]
+    return MEANINGS[kind].format(
+        files=COUNTS[round(np.mean([len(q.expected_doc_ids) for q in questions]))],
+        unanswerable=sum(q.type == "info_not_found" for q in questions),
+        total=len(questions),
+    )
 
 
 def search_seconds() -> dict[str, float]:
@@ -373,7 +350,7 @@ def build() -> str:
                       for text in numbers()}
             for stretch, drawn in shapes.items()
         },
-        "kinds": [[*kind, *meaning] for kind, meaning in zip(kinds, meanings(), strict=True)],
+        "kinds": [(name, count, meaning(name)) for name, count in kinds],
         "questions": [shorten(questions[i].text) for i in order],
         # Questions the files cannot answer: a right answer says so.
         "absent": [k for k, i in enumerate(order) if questions[i].type == "info_not_found"],

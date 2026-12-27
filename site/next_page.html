@@ -92,7 +92,7 @@ h2{font-size:clamp(28px,min(3.3vw,7vh),56px)}
 #labels .name::after{content:"?";width:15px;height:15px;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--soft);color:var(--soft);font-size:11px;line-height:15px;text-align:center}
 #labels .name::before{content:"";position:absolute;inset:-11px -10px -1px} /* a bigger target for a finger */
 #labels .name[aria-describedby]::after{background:var(--cream);color:var(--dark)}
-#tip b{margin:0 0 4px}#tip q{display:block;margin-top:8px;font-style:italic;quotes:"“" "”"}
+#tip{width:max-content;max-width:min(310px,calc(100vw - 32px));padding:11px 15px;text-wrap:pretty}#tip b{margin:0 0 2px}
 #card b,#tip b{display:block;margin-top:8px;font-weight:700}
 .tall #ui{grid-template:"panel" auto "field" minmax(0,1fr) "foot" auto "dock" auto/minmax(0,1fr)}
 .tall #panel{padding:clamp(14px,3vh,28px) var(--side) 0}
@@ -131,7 +131,7 @@ h2{font-size:clamp(28px,min(3.3vw,7vh),56px)}
 .tall #dock span{display:none}.tall #dock{padding-right:112px}.tall #skip{margin:0;align-self:stretch;padding:0 var(--side) 0 26px;background:linear-gradient(90deg,#2e0a0400,var(--dark) 22px)}.tall #foot{padding-bottom:7px}.tall .with-play{gap:3px}
 .tall .secret .note.late,.low .secret .note.late{display:none}
 .low h2{font-size:24px}.low #panel{padding-top:16px}.low #field{margin-top:12px}.low #panel p{font-size:15px;margin-top:4px}.low #panel .big{margin-top:4px}.low #panel .big b{font-size:44px}
-.low .talk small,.low .speed{display:none}.low .talk div{padding:6px 11px}.low #labels button{font-size:13px;padding:7px 10px}.low #labels .name{font-size:12px;line-height:15px;padding:0}.low #foot{padding-bottom:8px}.low #tip{width:460px;font-size:14px;padding:10px 14px}.low #tip b{margin:0 0 2px}.low #tip q{margin-top:4px}.low .play b{font-size:14px}
+.low .talk small,.low .speed{display:none}.low .talk div{padding:6px 11px}.low #labels button{font-size:13px;padding:7px 10px}.low #labels .name{font-size:12px;line-height:15px;padding:0}.low #foot{padding-bottom:8px}.low .play b{font-size:14px}
 }
 #end{background:var(--dark);padding:clamp(56px,9vw,120px) var(--side) 48px;position:relative}
 #end h2{font-size:clamp(30px,3.4vw,50px)}
@@ -279,7 +279,7 @@ function number(text,who,shade,b=box()){
 }
 /* Blocks of beads, like the weeks in GitHub's activity graph: filled column by column.
    rows lists the lines of blocks, and each block is [group, beads high]. Returns the place of every bead.
-   With `pick`, the names above the blocks are buttons. A group with a meaning, [name, size, meaning, example], shows it from its name. */
+   With `pick`, the names above the blocks are buttons. A group with a meaning, [name, size, meaning], shows it from its name. */
 function blocks(groups,rows,pick=false,b=box()){
   const small=tall||H<500,wide=(g,high)=>Math.ceil(groups[g][1]/high),SIDE=2; // SIDE: free columns between two blocks
   // the height of a name, the room between it and its beads, and the wider room to the beads above it
@@ -525,8 +525,7 @@ function explain(name){
   if(named)named.removeAttribute('aria-describedby');
   named=name;tip.classList.toggle('on',!!name);if(!name)return;
   putAway();ptr.on=false;name.setAttribute('aria-describedby','tip');
-  const [title,,meaning,example]=D.kinds[name.dataset.kind];tip.textContent='';
-  for(const [tag,text] of [['b',title],['span',meaning],['q',example]]){const e=document.createElement(tag);e.textContent=text;tip.append(e)}
+  const [title,,meaning]=D.kinds[name.dataset.kind];tip.innerHTML=`<b>${title}</b>${meaning}`;
   // above the name, so its own beads stay in sight. Without room there, below its beads.
   const s=stage.getBoundingClientRect(),n=name.getBoundingClientRect(),h=tip.offsetHeight,left=clamp(n.left-s.left-8,12,W-tip.offsetWidth-12),g=+name.dataset.kind,first=D.kinds.slice(0,g).reduce((a,k)=>a+k[1],0);
   let top=n.top-s.top-h-10;if(top<8){let end=0;for(let i=first;i<first+D.kinds[g][1];i++)end=Math.max(end,ty[i]);top=Math.min(end+S+10,H-h-8)}

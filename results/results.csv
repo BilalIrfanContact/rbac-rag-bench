@@ -1,7 +1,8 @@
-technique,date,questions,hit_rate,recall,accuracy,facts_found,leaks,search_s_median,answer_s_median,prompt_tokens_mean,output_tokens_mean,units_per_1000_answers
-baseline,2026-12-23,500,0.4702,0.403,0.16,0.2542,not measured yet,0.297,3.6,3254,225,3.82
-hybrid,2026-12-23,500,0.7021,0.6389,0.274,0.3712,not measured yet,0.417,3.67,3268,237,3.98
-rerank,2026-12-24,500,0.5617,0.5056,0.194,0.3086,not measured yet,34.649,3.74,3388,224,3.86
-hybrid-rerank,2026-12-24,500,0.7638,0.7049,0.28,0.3931,not measured yet,34.809,3.76,3384,236,4.01
-rewrite,2026-12-25,500,0.4638,0.4064,0.154,0.26,not measured yet,2.804,3.58,3205,221,3.75
-headers,2026-12-25,500,0.4894,0.4229,0.188,0.2934,not measured yet,0.275,3.55,3247,223,3.78
+technique,date,questions,hit_rate,recall,accuracy,facts_found,leaks,search_s_median,answer_s_median,prompt_tokens_mean,output_tokens_mean,units_per_1000_answers,gpu
+baseline,2026-12-23,500,0.4702,0.403,0.16,0.2542,not measured yet,0.297,3.6,3254,225,3.82,L4
+hybrid,2026-12-23,500,0.7021,0.6389,0.274,0.3712,not measured yet,0.417,3.67,3268,237,3.98,L4
+rerank,2026-12-24,500,0.5617,0.5056,0.194,0.3086,not measured yet,34.649,3.74,3388,224,3.86,L4
+hybrid-rerank,2026-12-24,500,0.7638,0.7049,0.28,0.3931,not measured yet,34.809,3.76,3384,236,4.01,L4
+rewrite,2026-12-25,500,0.4638,0.4064,0.154,0.26,not measured yet,2.804,3.58,3205,221,3.75,L4
+headers,2026-12-25,500,0.4894,0.4229,0.188,0.2934,not measured yet,0.275,3.55,3247,223,3.78,L4
+words,2026-12-28,500,0.7277,0.6663,0.254,0.3506,not measured yet,0.099,7.74,3297,230,3.74,T4

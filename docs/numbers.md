@@ -149,7 +149,7 @@ the questions had been drawn again (95%), so it could be chance. On the 57 quest
 Slack, headers found 26 against 24. On the 391 with no Slack document, 185 against 178.
 
 Word search alone gained 29 and lost 17 against hybrid. The gap is 2.6 points (95% range -0.3 to 5.4),
-so it could be chance. Its answers have not been run.
+so it could be chance.
 
 The dataset's paper ([arXiv 2605.05253](https://arxiv.org/abs/2605.05253)) reports the same pattern: 68.4%
 recall for word search and 46.0% for search by meaning. Counted the paper's way, on 10 different documents, our
@@ -172,6 +172,18 @@ the title 178, the passage 170. At least one of them finds a right document for 
 | Hybrid + re-ranking | **28.0% (140)** | **39.3% (954 of 2,427)** | 3.8 s | 2.0, plus setup |
 | Query rewriting | 15.4% (77) | 26.0% (631 of 2,427) | 3.6 s | 1.9, plus setup |
 | Contextual chunk headers | 18.8% (94) | 29.3% (712 of 2,427) | 3.6 s | 1.9, plus setup |
+| Word search alone | 25.4% (127) | 35.1% (851 of 2,427) | 7.7 s on a T4 | 2.0 on a T4, with setup |
+
+Word search's answers ran on a Colab T4, because no L4 was free. The model, its version and the settings
+were the same, and it fitted fully on the GPU. A T4 is slower, so its answer time does not compare with the
+others, which ran on an L4. The T4 costs 1.32 units an hour, against 2.73.
+
+Word search got 72 questions right that the baseline got wrong, and lost 25. The gap is 9.4 points (95%
+range 5.6 to 13.2). For key facts it is 9.6 points (6.5 to 12.9).
+
+Against hybrid, word search gained 30 and lost 40. The gap is -2.0 points (-5.4 to 1.2), so it is noise. For
+key facts it is -2.1 points (-4.8 to 0.5). Against hybrid + re-ranking it gained 27 and lost 40. The gap is
+-2.6 points (-5.8 to 0.6), also noise. For key facts it is -4.2 points (-7.2 to -1.4).
 
 Query rewriting got 22 questions right that the baseline got wrong, and lost 25. The gap is -0.6 points (95%
 range -3.4 to 2.2), so it is noise. For key facts it is 0.6 points (-1.9 to 3.1).
@@ -188,7 +200,8 @@ the baseline (8.2 to 15.8).
 
 When a right document was found, the answer was correct for 22% of the questions with the baseline (49
 of 221), 23% with query rewriting (50 of 218), 25% with re-ranking (67 of 264), 30% with
-headers (68 of 230), 32% with hybrid (107 of 330) and 33% with hybrid + re-ranking (117 of 359).
+headers (68 of 230), 31% with word search (105 of 342), 32% with hybrid (107 of 330) and 33% with hybrid +
+re-ranking (117 of 359).
 
 Gemini's free tier allows 500 gradings a day, 15 a minute. Grading headers' 500 answers took 36 minutes.
 I checked 30 of the first judge's baseline

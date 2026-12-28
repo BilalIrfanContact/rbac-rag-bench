@@ -145,6 +145,8 @@ half of hybrid alone found a right document for 72.8% of the questions, against 
   vectors match the ones from Colab.
 - **Lesson:** measure each half of a combined search alone before crediting the combination. The gain we
   put down to hybrid comes from the exact words.
+- **The answers agree:** word search alone got 25.4% right against hybrid's 27.4%, which is noise, and 9.4
+  points more than the search by meaning.
 
 ### Before-search filtering barely beat after-search filtering on allowed hit rate
 
@@ -270,3 +272,5 @@ kinds of problem, most of them on low or very narrow windows.
   `~/.config/colab-cli/colab.log` — likely idle-runtime reclamation because the kernel sat idle for
   ~22 minutes. Running inside an active notebook cell via `generate_answers.ipynb` finished the
   remaining 391 answers cleanly for 1.05 units.
+- **No L4 was free in more than 20 asks over two days**, so word search was answered on a T4. The model and
+  settings stayed the same, but answers took about twice as long, so that time does not compare with the other techniques.

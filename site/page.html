@@ -337,12 +337,11 @@ function shake(){if(calm)return;for(let i=0;i<N;i++)if(!gone[i]){held[i]=0;vx[i]
 /* Where beads go. The free part of the screen is #field. */
 const box=()=>{const f=field.getBoundingClientRect(),s=stage.getBoundingClientRect();return{x:f.left-s.left,y:f.top-s.top,w:f.width,h:f.height}};
 function radius(r){ST=r=Math.max(r,1);if(!started||calm)S=r;sprites=makeSprites(r)}
-// A number drawn by the beads in `who`, `high` pixels tall or as large as fits. With few beads, as in 22, it is lower,
-// because beads much larger than in the other numbers look heavy. Beads keep their order from left to right.
+// A number drawn by the beads in `who`, `high` pixels tall or as large as fits. Beads keep their order from left to right.
 function number(text,who,shade,b=box(),high=0){
   const p=D.shapes[tall?'1.55':'1'][text],spots=[];let ex=0,ey=0;
   for(let k=0;k<p.length;k+=2){spots.push([p[k]/50,p[k+1]/50]);ex=Math.max(ex,Math.abs(p[k]/50));ey=Math.max(ey,Math.abs(p[k+1]/50))}
-  const r=high?Math.min(high/2/(ey+1),.07*high):Math.min(b.w/2/(ex+1),b.h/2/(ey+1),tall?17:30);radius(r);
+  const r=high?high/2/(ey+1):Math.min(b.w/2/(ex+1),b.h/2/(ey+1),tall?17:30);radius(r);
   spots.sort((a,c)=>a[0]-c[0]);const order=[...who].sort((a,c)=>(gone[a]?nx[a]:x[a])-(gone[c]?nx[c]:x[c]));
   order.forEach((i,k)=>send(i,PLACE,b.x+b.w/2+spots[k][0]*r,b.y+b.h/2+spots[k][1]*r,shade,.05+.3*k/order.length+.2*jit[i]));
 }
@@ -411,11 +410,11 @@ function arrange(v){
     :blocks(D.roles,tall?[[[0,8],[1,8],[2,8],[3,8]]]:[[[0,4],[1,4]],[[2,4],[3,4]]],v===GAME?g=>`class="role" data-role="${g}"`:()=>'',small?[30,7,16]:[38,10,28]); // the same places on all four
   return at.map((p,i)=>[p,shadeOf(v,i),VIEWS[v].states[i]===NO_DOCUMENT?.6:1]);
 }
-function map(v,tumbling){
+function map(v){
   stage.classList.add('there');
   const beads=arrange(v),b=box();
   for(let i=0;i<N;i++)
-    if(beads[i]){const [p,shade,scale]=beads[i];send(i,PLACE,...p,shade,(tumbling?.35:.05)+.35*(p[0]-b.x)/b.w+.25*jit[i],scale)}
+    if(beads[i]){const [p,shade,scale]=beads[i];send(i,PLACE,...p,shade,.05+.35*(p[0]-b.x)/b.w+.25*jit[i],scale)}
     else send(i,AWAY,0,0,1,held[i]?.3*jit[i]:0);
 }
 
@@ -474,7 +473,7 @@ function deal(tumbling){
   const mine=testsOf(role),places=blocks([[D.roles[role][0],mine.length]],[[[0,4]]],()=>'',[18,8,0]);
   for(let i=0;i<N;i++){const k=i-mine[0];if(places[k])send(i,PLACE,...places[k],1,(tumbling?.3:.05)+.4*jit[i]);else send(i,AWAY,0,0,1,.3*jit[i])}
 }
-function be(r){role=r;show(view,'tumble')}
+function be(r){role=r;show(view,'place')}
 // Ask for the secret behind bead i. If it came out, the bead cracks open; if not, it only shrinks.
 function ask(i){
   const leaked=VIEWS[view].states[i]==='1',fresh=!asked.has(i);
@@ -542,7 +541,7 @@ function write(){
 }
 
 /* ---- going to a screen ---- */
-// how: "number" (the big number first, then the map), "tumble" (straight into the map), "place" (no show).
+// how: "number" (the big number first, then the map) or "place" (straight to the map).
 function show(next,how){
   explain(null);view=next;ptr.on=false; // a resting mouse opens no card on a new screen
   if(view!==GAME)role=-1;asked.clear();out=0;cascade=[];shells.length=0;plan=null;putAway();
@@ -555,13 +554,13 @@ function show(next,how){
   else if(view==='guess'){there=false;ask500()}
   else if(role>=0){shake();deal(true)}
   else if(how==='number'&&!calm){
-    // The same size for every technique, so 0, 80 and 342 are one set. In the middle of the room that the words leave.
+    // In the middle of the room that the words leave.
     const who=new Set(counted(view)),b=box(),said=[...panel.children].filter(e=>!e.classList.contains('late')).at(-1).getBoundingClientRect().bottom-stage.getBoundingClientRect().top;
     if(tall){b.h+=b.y-said;b.y=said}
     number(String(VIEWS[view].big),who,shadeOf(view,who.values().next().value),b,tall?Math.min(.3*H,.6*b.w):Math.min(.465*H,.37*b.w));
     for(let i=0;i<N;i++)if(!who.has(i))send(i,AWAY,0,0,1,held[i]?.35*jit[i]:0);
     later(1.4,()=>map(view));
-  }else{if(how==='tumble')shake();map(view,how==='tumble')}
+  }else map(view);
   if(calm)rest();
 }
 
@@ -598,12 +597,13 @@ function resize(){
 let pick=-1,started=false,ripple=null,nextRipple=3.2;
 let head=new Int32Array(1);const next=new Int32Array(N),touch=new Uint8Array(N),ox=F(),oy=F();
 function step(dt,time){
+  const alive=view==='open'?S:0; // only the opening moves by itself: where there is something to read, a still bead is easier
   const g=Math.max(S*230,H*2.2),PR=Math.max(S*6.5,44),kick=Math.min(Math.hypot(ptr.vx,ptr.vy),2600);
   for(let i=0;i<N;i++){
     if(wait[i]>=0&&(wait[i]-=dt)<0)listen(i);
     if(held[i]){
       age[i]+=dt;const s=clamp(age[i]/.55),K=26+124*s*s,C=2*Math.sqrt(K)*.72;
-      let gx=tx[i]+Math.sin(time*.9+ty[i]*.013)*S*.1,gy=ty[i]+Math.sin(time*1.1+tx[i]*.011)*S*.12;
+      let gx=tx[i]+Math.sin(time*.9+ty[i]*.013)*alive*.1,gy=ty[i]+Math.sin(time*1.1+tx[i]*.011)*alive*.12;
       if(ripple){const dx=tx[i]-ripple.x,dy=ty[i]-ripple.y,d=Math.hypot(dx,dy)+1,w=1-Math.abs(d-ripple.r)/(S*7);if(w>0){const f=ripple.a*w*w*S/d;gx+=dx*f;gy+=dy*f}}
       vx[i]+=(K*(gx-x[i])-C*vx[i])*dt;vy[i]+=(K*(gy-y[i])-C*vy[i])*dt;
     }else{vy[i]+=g*dt;vx[i]*=1-.5*dt}
@@ -693,9 +693,10 @@ let goal=0,over=0,from=0,settling=0;
 let hand=-1e9,touching=false,byHand=false;
 const length=()=>story.offsetHeight-stage.offsetHeight,zoomed=()=>visualViewport&&visualViewport.scale>1.01;
 const go=k=>{over=0;choose(k);park()};
-function choose(k){k=clamp(k,0,LAST);if(k!==goal){const on=k>goal;goal=k;show(PATH[k],on?entrance(PATH[k]):'tumble')}}
-// A technique starts with its big number in beads. On the way back up the reader has seen it, so it is skipped.
-const entrance=v=>v in VIEWS?'number':'tumble';
+function choose(k){k=clamp(k,0,LAST);if(k!==goal){goal=k;show(PATH[k],entrance(PATH[k]))}}
+// The first technique starts with its big number in beads, once: it shows what the beads stand for. From then on they keep
+// their places from one technique to the next, and only the ones with another result change colour.
+let played=false;const entrance=v=>v||played?'place':(played=true,'number');
 // The next or previous screen. The opening is above both pages, and scrolling down from it leads to retrieval.
 function turn(by){if(page==='open'){if(by>0)visit('answers')}else if(goal+by<0)visit('open');else go(goal+by)}
 // Whether the page itself scrolls that way: past the top of the opening, and from a last screen to the end.
@@ -729,13 +730,13 @@ function turnTo(name,at=0){
 function visit(name){
   if(name===page){go(0);return}
   remember();history.pushState(null,'',name==='open'?location.pathname+location.search:'#'+name);
-  turnTo(name);show(view,'tumble');park();
+  turnTo(name);show(view,entrance(view));park();
 }
 // The page and the screen that the address and the history say.
 function recall(){const name=location.hash.slice(1),was=history.state||{};turnTo(PAGES[name]?name:'open',was.goal);over=was.over||0}
 function pages(){
   addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a||e.ctrlKey||e.metaKey||e.shiftKey||e.button)return;e.preventDefault();visit(a.hash.slice(1)||'open')});
-  addEventListener('popstate',()=>{recall();show(view,'tumble');park()});
+  addEventListener('popstate',()=>{recall();show(view,'place');park()});
 }
 
 function scrolled(){
@@ -818,7 +819,7 @@ function frame(now){
   if(plan&&(plan.t-=dt)<=0){const f=plan.f;plan=null;f()}
   ptr.vx*=Math.exp(-dt/.05);ptr.vy*=Math.exp(-dt/.05);
   if(stay);else if(ptr.on&&Math.hypot(ptr.vx,ptr.vy)<40){ptr.rest+=dt;if(ptr.rest>.09)read(nearest(ptr.x,ptr.y,S*1.5))}else{ptr.rest=0;read(-1)}
-  if(ripple){ripple.r+=dt*Math.max(700,S*70);if(ripple.r>W*1.5)ripple=null}else if((nextRipple-=dt)<0){nextRipple=4.5;ripple={x:W*rnd(),y:H*.5,r:0,a:.75}}
+  if(ripple){ripple.r+=dt*Math.max(700,S*70);if(ripple.r>W*1.5)ripple=null}else if(view==='open'&&(nextRipple-=dt)<0){nextRipple=4.5;ripple={x:W*rnd(),y:H*.5,r:0,a:.75}}
   if(calm)return;
   S+=(ST-S)*(1-Math.exp(-dt*6));
   for(const c of cascade)if((c.t-=dt)<0)ask(c.i);cascade=cascade.filter(c=>c.t>=0);

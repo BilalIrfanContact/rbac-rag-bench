@@ -5,10 +5,9 @@
 I tested seven retrieval techniques and four ways to enforce role-based access control (RBAC) on the same
 511,962 documents, and measured what each one gets right, what it leaks and how long it takes.
 
-![The opening of the results page: "Can AI search 500K documents?"](docs/images/opening.png)
+[![The opening of the results page: "Can AI search 500K documents?"](docs/images/opening.png)](https://bilalirfancontact.github.io/rbac-rag-bench/)
 
-The results are an interactive page in one file, [site/index.html](site/index.html). Download it and open it
-in a browser: it loads nothing else.
+**[Play with the results](https://bilalirfancontact.github.io/rbac-rag-bench/)**: an interactive page where every bead is one question.
 
 ## What I found
 

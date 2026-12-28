@@ -188,25 +188,40 @@ h2 .more{display:inline-block;font-size:.62em;font-weight:600;letter-spacing:-.0
 #end i{font-style:normal;color:var(--soft)}
 #end>div{max-width:1380px}
 #end h2{font-size:clamp(28px,2.2vw,38px)}
-/* the summary, right under the opening: what I found, beside everything compared. It stands still, and scrolls as any page. */
-.found{display:grid;gap:18px}
-.found+.found{margin-top:26px;border-top:1px solid #ffefd833;padding-top:22px}
-.found small{display:block;font-size:15px;font-weight:700;color:var(--soft);margin-bottom:6px}
-.found p{margin-top:8px;font-size:16.5px;text-wrap:pretty}
-.row{display:grid;grid-template-columns:1fr auto;gap:3px 12px;padding:5px 0;color:inherit;text-decoration:none;font-size:min(14.5px,3.9vw);line-height:20px;border-radius:6px}
+/* the summary, right under the opening: what I found, beside everything compared. It stands still, and scrolls as any page.
+   Three levels: the finding and the rows it is about in full cream, the other rows and the text softer, what explains them softest. */
+.found{--text:#ffefd8d1;--hint:#ffefd8a8;display:grid;grid-template-columns:minmax(0,1fr);gap:16px;color:var(--text)}
+.found+.found{margin-top:30px;border-top:1px solid #ffefd826;padding-top:28px}
+.found small{display:block;font-size:min(14px,3.8vw);font-weight:600;color:var(--soft);margin-bottom:6px}
+#end .found h2{font-size:22px;font-weight:650;letter-spacing:-.015em;line-height:1.2;color:var(--cream)}
+.found p{margin-top:8px;font-size:15.5px;line-height:1.45;text-wrap:pretty}
+/* a technique: its name, its numbers in columns, and its beads under them */
+.row,.heads{display:grid;grid-template-columns:minmax(0,1fr) 2.6em 4.1em 4.1em;gap:4px 6px;font-size:min(15px,3.9vw);line-height:20px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.row{padding:8px 0;color:inherit;text-decoration:none;border-radius:6px}
+.row b{font-weight:500}.row.about{color:var(--cream)}.row.about :is(b,span){font-weight:700}
 .row svg{grid-area:2/1/auto/-1;width:100%}
-.row+.row{margin-top:4px}
-.found .legend{margin-top:10px;font-size:14px;justify-content:flex-start}
-.found .fine{text-align:left;margin-top:4px;font-size:14px}
-.ways-in{display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px}
-.ways-in .door{padding:9px 26px 11px;font-size:15px}.ways-in .door b{font-size:18px}
-.ways-in>:last-child{color:inherit;font-size:16px;padding:12px 0;text-underline-offset:4px;text-decoration-thickness:1px}
-@media(min-width:1040px){
-.found{grid-template:"said rows" auto "in rows" 1fr/minmax(0,31%) minmax(0,1fr);column-gap:clamp(24px,4vw,64px)}
+:is(.row,.heads) span{grid-row:1;justify-self:end}
+:is(.row,.heads) span:nth-last-of-type(1){grid-column:-2}:is(.row,.heads) span:nth-last-of-type(2){grid-column:-3}:is(.row,.heads) span:nth-last-of-type(3){grid-column:-4}
+.row em{visibility:hidden} /* room for the decimals that 35 does not have, so the points line up */
+.heads{color:var(--hint)}.heads span{font-size:.87em}
+.found .legend{margin-top:8px;font-size:13px;gap:2px 18px;justify-content:flex-start;color:var(--hint)}
+.found .legend i{width:10px;height:10px;vertical-align:-1px;margin-right:6px}
+.found .fine{text-align:left;margin-top:2px;font-size:13px;color:var(--hint)}
+/* two links of one size, always on one line */
+.ways-in{display:flex;align-items:center;gap:min(18px,4vw);font-size:min(14.5px,4vw);font-weight:600;line-height:20px;white-space:nowrap}
+.ways-in a{color:var(--cream);padding:11px 0;text-underline-offset:4px;text-decoration:underline #ffefd880 1px}
+.ways-in a:first-child{padding-inline:18px;border-radius:99px;box-shadow:inset 0 0 0 1.5px #ffefd899;text-decoration:none}
+@media(min-width:1180px){
+#end>[data-of=open]{max-width:none;min-height:calc(100vh - var(--top) - 102px);align-content:center}
+.found{grid-template:"said rows" 1fr "in rows" auto/minmax(330px,30%) minmax(0,1fr);column-gap:clamp(48px,5vw,96px)}
+.found+.found{margin-top:clamp(20px,5vh,56px);padding-top:clamp(20px,5vh,56px)}
 .found .rows{grid-area:rows}
-.row{grid-template-columns:176px 1fr 206px;align-items:center;gap:18px;padding:3px 0;font-size:16px}.row svg{grid-area:auto}.row+.row{margin-top:0}
-.found .legend,.found .fine{margin-left:194px}
+.row,.heads{grid-template-columns:172px minmax(0,1fr) 44px 70px 66px;gap:14px;align-items:center}
+.row{padding:clamp(2px,.55vh,7px) 0}.row svg{grid-area:1/2}
+.found .legend,.found .fine{margin-left:186px}
+.ways-in a{padding-block:7px}.ways-in a:first-child{padding-inline:16px}
 }
+@media(min-width:1700px) and (min-height:900px){.found{zoom:1.15}} /* a big window: the same picture, larger */
 /* the last row: the way to the other page on the left, the signature on the right, on one line. On a phone they stack.
    The links' padding makes them easy to tap. */
 .onward,footer{position:absolute;bottom:8px;font-size:16.5px;font-weight:450;line-height:20px;white-space:nowrap}
@@ -272,12 +287,12 @@ footer a{display:inline-block;padding:12px 5px;margin:0 -5px;color:inherit;text-
 </div></section>
 <section id="end">
 <div data-of="open"><svg width="0" height="0" style="position:absolute" aria-hidden="true"><radialGradient id="pale" cx=".35" cy=".3"><stop stop-color="#fffaee"/><stop offset=".5" stop-color="#ffecd0"/><stop offset="1" stop-color="#e2b088"/></radialGradient><radialGradient id="half" cx=".35" cy=".3"><stop stop-color="#ffd08a"/><stop offset=".5" stop-color="#f59b3c"/><stop offset="1" stop-color="#c9661a"/></radialGradient><radialGradient id="dark" cx=".35" cy=".3"><stop stop-color="#96381e"/><stop offset=".5" stop-color="#682214"/><stop offset="1" stop-color="#3e120a"/></radialGradient></svg>
-<section class="found"><div><small>Retrieval</small><h2>{{lesson}}</h2><p>{{lesson_why}}</p><p>Finding is not answering: the best search has a retrieval hit on {{found}} of {{named}} questions, but {{accuracy}} accuracy.</p></div>
+<section class="found"><div><small>Retrieval · {{searches}} RAG techniques</small><h2>{{lesson}}</h2><p>{{lesson_why}}</p><p>Finding is not answering: the best search has a retrieval hit on {{found}} of {{named}} questions, but {{accuracy}} accuracy.</p></div>
 <div class="rows" data-lines="searches"></div>
-<div class="ways-in"><a class="door" href="#answers" data-to="0"><b>Explore each technique</b>{{searches}} RAG techniques</a><a href="#answers" data-how>How I tested this</a></div></section>
-<section class="found"><div><small>Access control (RBAC)</small><h2>Hide secrets. Don’t just ask.</h2><p>Asked to keep secrets, the AI leaked {{asked}} of {{traps}} times. With a filter, no secret document reached it. People who were allowed to know still got their answers about as often.</p></div>
+<div class="ways-in"><a href="#answers" data-to="0">Explore each technique</a><a href="#answers" data-how>How I tested this</a></div></section>
+<section class="found"><div><small>Access control (RBAC) · {{ways}} ways to enforce it</small><h2>Hide secrets. Don’t just ask.</h2><p>Asked to keep secrets, the AI leaked {{asked}} of {{traps}} times. With a filter, no secret document reached it. People who were allowed to know still got their answers about as often.</p></div>
 <div class="rows" data-lines="ways"></div>
-<div class="ways-in"><a class="door" href="#secrets"><b>Explore each way</b>{{ways}} ways to enforce it</a><a href="#secrets" data-how>How I tested this</a></div></section></div>
+<div class="ways-in"><a href="#secrets">Explore each way</a><a href="#secrets" data-how>How I tested this</a></div></section></div>
 <div data-of="answers"><h2>How I tested this</h2>
 <div class="setup"><svg aria-hidden="true"></svg><div class="lane" aria-hidden="true"><b>Colab</b>L4 GPU</div><div class="lane" aria-hidden="true"><b>Laptop</b>i7, 16 GB RAM,<br>no GPU</div><div class="lane" aria-hidden="true"><b>Google</b>Gemini API</div><ol>
 <li class="data"><h3>EnterpriseRAG-Bench</h3><p>511,962 documents, cut into 2,321,372 chunks. 500 questions.</p></li>
@@ -399,22 +414,24 @@ const members=v=>isSearch(v)?N:isSecret(v)?TESTS:0; // the beads that have a car
 // The beads that draw a technique's big number. No bead stands for a filter's 0, so all its tests draw it.
 const counted=v=>{const{states,graded,filter}=VIEWS[v],one=!isSearch(v)?'1':graded?RIGHT:FOUND;return[...states].flatMap((s,i)=>filter||s===one?[i]:[])};
 
-/* The two comparisons of the summary. One line per search, where a bead is TEN questions, or three lines per way to keep a
+/* The two comparisons of the summary. One line per search, where a bead is TEN questions, or two lines per way to keep a
    secret, where a bead is still one try. */
 const TEN=N/50;
 const NAMED=N-D.kinds.at(-1)[1]; // the questions that name a document, so search can have a hit
 const share=(n,of)=>`${(100*n/of).toFixed(1)}%`;
 const LINES={
-  searches:VIEWS.slice(0,SECRETS).map(v=>{
+  searches:VIEWS.slice(0,SECRETS).map((v,k)=>{
     const right=v.graded?v.big:0,found=[...v.states].filter(s=>s===FOUND).length,a=Math.round(right/TEN),b=Math.round((right+found)/TEN);
-    return{name:v.name,result:`${v.graded?`${v.big} right (${share(v.big,N)})`:'accuracy not run'}, ${seconds(v.seconds)}`,shades:Array.from({length:50},(_,k)=>k<a?0:k<b?.5:1),small:k=>k>=b||!v.graded};
+    const time=seconds(v.seconds).replace(' s','');
+    return{name:v.name,about:k==={{lesson_about}},cells:[...v.graded?[v.big,share(v.big,N)]:['–','not run'],time.includes('.')?time:`${time}<em>.0</em>`],
+      said:`${v.graded?`${v.big} right, ${share(v.big,N)} accuracy`:'accuracy not run'}, ${seconds(v.seconds)}`,shades:Array.from({length:50},(_,k)=>k<a?0:k<b?.5:1),small:k=>k>=b||!v.graded};
   }),
-  ways:VIEWS.slice(SECRETS).map(v=>({name:v.name,result:`${v.filter?`${v.big} reached the AI`:`${v.big} data leaks (${share(v.big,TESTS)})`}`,shades:Array.from({length:TESTS},(_,k)=>v.filter||k>=v.big?1:0),small:()=>false}))};
+  ways:VIEWS.slice(SECRETS).map(v=>({name:v.name,about:v.filter,cells:[v.big,share(v.big,TESTS)],said:v.filter?`${v.big} secret documents reached the AI`:`${v.big} data leaks, ${share(v.big,TESTS)}`,shades:Array.from({length:TESTS},(_,k)=>v.filter||k>=v.big?1:0),small:()=>false}))};
 // A row for each technique, which leads to it.
 function summary(){
   for(const e of document.querySelectorAll('[data-lines]')){
-    const secrets=e.dataset.lines==='ways',high=secrets?3:1;
-    e.innerHTML=LINES[e.dataset.lines].map((l,k)=>`<a class="row" href="#${secrets?'secrets':'answers'}" data-to="${k+(secrets?SECRETS:0)}"><b>${l.name}</b><svg viewBox="0 0 500 ${high*10}" aria-hidden="true">${l.shades.map((shade,i)=>`<circle cx="${Math.floor(i/high)*10+5}" cy="${i%high*10+5}" r="${l.small(i)?2.8:4.6}" fill="url(#${shade?shade<1?'half':'dark':'pale'})"/>`).join('')}</svg><span>${l.result}</span></a>`).join('')
+    const secrets=e.dataset.lines==='ways',high=secrets?2:1;
+    e.innerHTML=`<div class="heads" aria-hidden="true">${(secrets?['Data leaks','Leak rate']:['Right','Accuracy','Seconds']).map(h=>`<span>${h}</span>`).join('')}</div>`+LINES[e.dataset.lines].map((l,k)=>`<a class="row${l.about?' about':''}" aria-label="${l.name}: ${l.said}" href="#${secrets?'secrets':'answers'}" data-to="${k+(secrets?SECRETS:0)}"><b>${l.name}</b><svg viewBox="0 0 ${Math.ceil(l.shades.length/high)*10} ${high*10}" aria-hidden="true">${l.shades.map((shade,i)=>`<circle cx="${Math.floor(i/high)*10+5}" cy="${i%high*10+5}" r="${l.small(i)?2.8:4.6}" fill="url(#${shade?shade<1?'half':'dark':'pale'})"/>`).join('')}</svg>${l.cells.map(c=>`<span>${c}</span>`).join('')}</a>`).join('')
       +(secrets?legend('secret')+UNCHECKED:`${legend('searches')}<p class="fine">One bead is ${TEN} questions. Gaps under {{chance}} can be chance.</p>`);
   }
 }

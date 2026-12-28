@@ -51,13 +51,15 @@ function whatDoesNotFit() {
   // The summary: every row in one piece, and nothing on top of anything else.
   const lookAtSummary = () => {
     const say = what => problems.push(`${innerWidth}x${innerHeight} summary: ${what}`);
-    const parts = [...document.querySelectorAll("#end .row > *, #end .found h2, #end .found p, #end .found small, #end .ways-in > *, footer")];
+    const parts = [...document.querySelectorAll("#end :is(.row, .heads) > *, #end .found h2, #end .found p, #end .found small, #end .ways-in > *, footer")];
     const boxes = parts.map(box);
     parts.forEach((a, i) => {
       if (boxes[i].left < 0 || boxes[i].right > innerWidth + 0.5) say(`${name(a)} is cut off`);
-      if (a.matches(".row > :not(svg)") && boxes[i].height > 24) say(`${name(a)} is broken in two`);
+      if (a.matches(":is(.row, .heads) > :not(svg), .ways-in > *, .found small") && a.getClientRects().length && boxes[i].height > (a.matches(".ways-in > *") ? 52 : 28)) say(`${name(a)} is broken in two`);
       parts.forEach((b, j) => { if (j > i && hit(boxes[i], boxes[j], 0.5)) say(`${name(a)} is on top of ${name(b)}`); });
     });
+    for (const links of document.querySelectorAll("#end .ways-in"))
+      if (new Set([...links.children].map(a => Math.round(box(a).top))).size > 1) say("its links are not on one line");
     if (document.documentElement.scrollWidth > innerWidth) say("the page scrolls sideways");
   };
   resize();

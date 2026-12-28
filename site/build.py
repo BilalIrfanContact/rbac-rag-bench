@@ -219,8 +219,8 @@ def search_note(technique: str) -> str:
     }[technique]
 
 
-def search_lesson() -> tuple[str, str]:
-    """What the first chapter ends with. Mixing is the lesson only while it beats both its halves."""
+def search_lesson() -> tuple[str, str, str]:
+    """What the summary says first, why, and the search it is about. Mixing is the lesson only while it beats both its halves."""
     right, seconds = right_answers(), search_seconds()
     vector, hybrid, words = right["baseline"], right["hybrid"], right.get("words")
     assert max(seconds[t] for t in ("baseline", "words", "hybrid")) < 0.5, "not under half a second"
@@ -230,12 +230,14 @@ def search_lesson() -> tuple[str, str]:
             f"Hybrid search got {hybrid} right ({accuracy(hybrid)}), vector search {vector} "
             f"({accuracy(vector)}). "
             "Both take under half a second.",
+            "hybrid",
         )
     return (
         "Exact words made the difference.",
         f"Keyword search got {words} right ({accuracy(words)}), hybrid search {hybrid} "
         f"({accuracy(hybrid)}), vector search {vector} ({accuracy(vector)}). "
         "All take under half a second.",
+        "words",
     )
 
 
@@ -410,7 +412,7 @@ def build() -> str:
         "views": search_views(order) + secret_views(tests),
     }
     right = right_answers()
-    lesson, lesson_why = search_lesson()
+    lesson, lesson_why, lesson_about = search_lesson()
     traps, allowed = len(tests), len(permission_tests("allowed"))
     empty, _ = nothing_to_read()
     after, before = (int(leaked(way).sum()) for way in FILTERS)
@@ -420,6 +422,7 @@ def build() -> str:
         "ways": len(WAYS),
         "lesson": lesson,
         "lesson_why": lesson_why,
+        "lesson_about": list(SEARCHES).index(lesson_about),
         "accuracy": accuracy(right[BEST]),
         "found": found(BEST).sum(),
         "named": sum(bool(q.expected_doc_ids) for q in questions),

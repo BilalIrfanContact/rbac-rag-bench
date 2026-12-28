@@ -35,40 +35,30 @@ def test_the_beads_match_the_published_counts():
         assert views[name]["states"] == "0" * int(published["hybrid"]["trap_tests"])
 
 
-# Two trackpad flicks, on the opening and then on Retrieval. Each rolls on for about a second after
-# the fingers let go.
-TWO_FLICKS = """<script>
+# Three trackpad flicks from the opening. Each rolls on for about a second after the fingers let go.
+FLICKS = """<script>
 const flick = push => {
   dispatchEvent(new WheelEvent("wheel", {deltaY: push, cancelable: true}));
   if (push > 1) setTimeout(flick, 16, push * 0.93);
 };
-setTimeout(flick, 500, 60);
-let short;
-setTimeout(() => {
-  short = Math.round($("#end").getBoundingClientRect().top - topBar);
-  visit("answers");
-}, 2900);
-setTimeout(flick, 3300, 60);
-setTimeout(() => {
-  const at = scrollY / length() * LAST;
-  document.title = `${short} short of the summary, step ${goal}, page at ${at}`;
-}, 6000);
+const stops = [];
+const look = () => stops.push(over < 0 ? `${page} summary at ${scrollY}` : `${page} ${view}`);
+[500, 2700, 4900].forEach(start => { setTimeout(flick, start, 60); setTimeout(look, start + 2000); });
+setTimeout(() => document.title = stops.join(", "), 7000);
 </script>"""
 
 
 @pytest.mark.skipif(not shutil.which("google-chrome"), reason="needs Google Chrome")
 def test_each_flick_goes_one_whole_step(tmp_path):
     page = tmp_path / "page.html"
-    page.write_text((SITE / "index.html").read_text() + TWO_FLICKS)
+    page.write_text((SITE / "index.html").read_text() + FLICKS)
     command = ["google-chrome", "--headless=new", f"--user-data-dir={tmp_path}/profile"]
-    # With reduced motion the page jumps, because this clock runs ahead of a smooth scroll.
-    command += ["--force-prefers-reduced-motion", "--virtual-time-budget=7000"]
+    command += ["--window-size=1536,730", "--virtual-time-budget=8000"]
     command += ["--dump-dom", page.as_uri()]
     shown = subprocess.run(command, capture_output=True, text=True, check=True, timeout=60).stdout
-    chosen = re.search(r"<title>(-?\d+) short of the summary, step (\d+), page at (.+?)</title>", shown)
-    assert chosen is not None
-    # The first flick goes from the opening to the summary, the second from Retrieval's step 0 to 1.
-    assert (int(chosen[1]), int(chosen[2]), round(float(chosen[3]), 2)) == (0, 1, 1)
+    title = re.search(r"<title>(.+?)</title>", shown)
+    assert title is not None
+    assert title[1] == "answers summary at 0, answers 0, answers 1"
 
 
 # Window widths and heights: phones, a phone on its side, and sizes between the usual ones.

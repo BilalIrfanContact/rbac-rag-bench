@@ -23,6 +23,7 @@
 /* past the opening the page is dark and quiet, and red is only for what matters now */
 :root.quiet{--bg:var(--dark);--bar:#421207;--asked:var(--red);--hush:#5c1a0e}
 *{box-sizing:border-box;margin:0}
+[hidden]{display:none!important}
 html{background:var(--bg);color:var(--cream);font:500 18px/1.4 Figtree,system-ui,sans-serif;-webkit-text-size-adjust:100%}
 body{overflow-x:clip}
 button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;touch-action:manipulation}
@@ -117,11 +118,9 @@ h2 .more{display:inline-block;font-size:.62em;font-weight:600;letter-spacing:-.0
 .legend .small{transform:scale(.6)}
 /* the menu: what is on the page being read */
 #dock{grid-area:dock;pointer-events:auto;background:var(--bar);transition:background .7s;display:flex;justify-content:center;padding:12px clamp(16px,1.7vw,80px) calc(12px + env(safe-area-inset-bottom));touch-action:manipulation}
-#dock[hidden]{display:none}
 .pills{display:flex;flex-wrap:wrap;justify-content:center;gap:4px}
-.pills[hidden]{display:none}
-.pills button{font-size:clamp(14px,.97vw,16px);font-weight:600;line-height:1;padding:.7em .62em;border-radius:99px;background:#ffefd81a;white-space:nowrap}
-.pills [data-view=summary]{background:none!important;box-shadow:inset 0 0 0 1.5px #ffefd880}
+:is(.pills button,.pills a){color:inherit;text-decoration:none;font-size:clamp(14px,.97vw,16px);font-weight:600;line-height:1;padding:.7em .62em;border-radius:99px;background:#ffefd81a;white-space:nowrap}
+.pills :is([data-view=summary],a){background:none!important;box-shadow:inset 0 0 0 1.5px #ffefd880}
 .pills [aria-current],.pills [data-view][aria-current]{background:var(--cream)!important;color:var(--dark)}
 #card,#tip{position:absolute;left:0;top:0;width:min(330px,calc(100vw - 32px));background:var(--cream);color:var(--dark);border-radius:14px;padding:14px 16px;font-size:15px;line-height:1.38;pointer-events:none;opacity:0;transition:opacity .16s;will-change:transform}
 #card.on,#tip.on{opacity:1}
@@ -159,7 +158,7 @@ h2 .more{display:inline-block;font-size:.62em;font-weight:600;letter-spacing:-.0
 .tall #dock,.low #dock{padding-inline:0}
 .tall .pills,.low .pills{flex:1;min-width:0;flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain;padding-inline:var(--side)}
 .pills::-webkit-scrollbar{display:none}
-.tall .pills button{font-size:15px;padding:12px 14px}
+.tall .pills :is(button,a){font-size:15px;padding:12px 14px}
 .pills :focus-visible{outline-offset:-3px}
 @media(max-width:350px){h2 .more{display:none}}
 @media(max-width:360px){.tall #labels .role{font-size:12px;padding:8px 7px}.tall .play button{font-size:13px;padding:10px 7px}.tall .legend{font-size:12px;gap:2px 9px}}
@@ -174,7 +173,7 @@ h2 .more{display:inline-block;font-size:.62em;font-weight:600;letter-spacing:-.0
 :root{--top:40px}.first.tall #ui{grid-template-rows:1fr min(34vh,47vw) 1.5fr}.tall #panel{padding-top:12px}.first #ui{grid-template-rows:1fr min(40vh,29vw) 1.5fr}.doors{margin-top:12px}.door{padding:7px 26px 9px;font-size:14px}.door b{font-size:18px}
 .tall h1{font-size:30px}.tall h2{font-size:25px}.tall #panel p{font-size:15px;margin-top:2px}.tall #panel .big b{font-size:44px}
 .tall .talk,.low .talk{font-size:13px;margin-top:6px}.tall .playing .talk{height:158px}
-.tall #labels .role{font-size:13px;padding:7px 8px}.tall #dock{padding-block:8px calc(8px + env(safe-area-inset-bottom))}.tall .pills button{padding:10px 13px}
+.tall #labels .role{font-size:13px;padding:7px 8px}.tall #dock{padding-block:8px calc(8px + env(safe-area-inset-bottom))}.tall .pills :is(button,a){padding:10px 13px}
 .tall #foot{padding-bottom:7px}.tall .with-play{gap:3px}
 .tall .game .note,.low .game .note,.tall #panel:has(.note:not(.late)):has(.talk) h2+p{display:none}
 .low h2{font-size:24px}.low #panel{padding-top:16px}.low #field{margin-top:12px}.low #panel p{font-size:15px;margin-top:4px}.low #panel .big{margin-top:4px}.low #panel .big b{font-size:44px}
@@ -188,12 +187,12 @@ h2 .more{display:inline-block;font-size:.62em;font-weight:600;letter-spacing:-.0
 #end i{font-style:normal;color:var(--soft)}
 #end>div{max-width:1380px}
 #end h2{font-size:clamp(28px,2.2vw,38px)}
-/* the summary, right under the opening: what I found, beside everything compared. It stands still, and scrolls as any page.
+/* each page starts with its summary: what I found, beside everything compared. It stands still, and scrolls as any page.
    Three levels: the finding and the rows it is about in full cream, the other rows and the text softer, what explains them softest. */
+#start{position:relative;background:var(--dark);min-height:100vh;min-height:100svh;padding:calc(var(--top) + 28px) var(--side) 72px;display:grid;align-content:center}
 .found{--text:#ffefd8d1;--hint:#ffefd8a8;display:grid;grid-template-columns:minmax(0,1fr);gap:16px;color:var(--text)}
-.found+.found{margin-top:30px;border-top:1px solid #ffefd826;padding-top:28px}
 .found small{display:block;font-size:min(14px,3.8vw);font-weight:600;color:var(--soft);margin-bottom:6px}
-#end .found h2{font-size:22px;font-weight:650;letter-spacing:-.015em;line-height:1.2;color:var(--cream)}
+.found h2{font-size:clamp(22px,1.6vw,26px);font-weight:650;letter-spacing:-.015em;line-height:1.2;color:var(--cream)}
 .found p{margin-top:8px;font-size:15.5px;line-height:1.45;text-wrap:pretty}
 /* a technique: its name, its numbers in columns, and its beads under them */
 .row,.heads{display:grid;grid-template-columns:minmax(0,1fr) 2.6em 4.1em 4.1em;gap:4px 6px;font-size:min(15px,3.9vw);line-height:20px;font-variant-numeric:tabular-nums;white-space:nowrap}
@@ -210,15 +209,15 @@ h2 .more{display:inline-block;font-size:.62em;font-weight:600;letter-spacing:-.0
 /* two links of one size, always on one line */
 .ways-in{display:flex;align-items:center;gap:min(18px,4vw);font-size:min(14.5px,4vw);font-weight:600;line-height:20px;white-space:nowrap}
 .ways-in a{color:var(--cream);padding:11px 0;text-underline-offset:4px;text-decoration:underline #ffefd880 1px}
-.ways-in a:first-child{padding-inline:18px;border-radius:99px;box-shadow:inset 0 0 0 1.5px #ffefd899;text-decoration:none}
+.ways-in a:first-child{padding-inline:min(18px,4.2vw);border-radius:99px;box-shadow:inset 0 0 0 1.5px #ffefd899;text-decoration:none}
 @media(min-width:1180px){
-#end>[data-of=open]{max-width:none;min-height:calc(100vh - var(--top) - 102px);align-content:center}
-.found{grid-template:"said rows" 1fr "in rows" auto/minmax(330px,30%) minmax(0,1fr);column-gap:clamp(48px,5vw,96px)}
-.found+.found{margin-top:clamp(20px,5vh,56px);padding-top:clamp(20px,5vh,56px)}
+.found{grid-template:". rows" 1fr "said rows" auto "in rows" auto ". rows" 1fr/minmax(330px,30%) minmax(0,1fr);gap:0 clamp(48px,5vw,96px)}
+.found>:first-child{grid-area:said}.found .ways-in{grid-area:in;margin-top:26px}
+.found small{font-size:15px;margin-bottom:10px}.found p{font-size:16.5px;margin-top:12px}
 .found .rows{grid-area:rows}
-.row,.heads{grid-template-columns:172px minmax(0,1fr) 44px 70px 66px;gap:14px;align-items:center}
-.row{padding:clamp(2px,.55vh,7px) 0}.row svg{grid-area:1/2}
-.found .legend,.found .fine{margin-left:186px}
+.row,.heads{grid-template-columns:176px minmax(0,1fr) 46px 76px 70px;gap:16px;align-items:center;font-size:16px}
+.row{padding:clamp(5px,1.9vh,19px) 0}.row svg{grid-area:1/2}
+.found .legend,.found .fine{margin-left:192px}.found .legend{margin-top:14px}.found .fine{margin-top:4px}
 .ways-in a{padding-block:7px}.ways-in a:first-child{padding-inline:16px}
 }
 @media(min-width:1700px) and (min-height:900px){.found{zoom:1.15}} /* a big window: the same picture, larger */
@@ -265,7 +264,7 @@ footer a{display:inline-block;padding:12px 5px;margin:0 -5px;color:inherit;text-
 .setup .data{grid-area:1/2/auto/span 5}
 .setup li:not(.data){grid-column:var(--at)}
 }
-@media(hover:hover){:is(.onward,footer a):hover{color:var(--cream);text-decoration:underline 1px;text-underline-offset:4px}#top a:hover{color:var(--cream)}.door:hover{transform:translateY(-3px)}.pills button:hover{background:#ffefd833}.row:hover b{text-decoration:underline;text-underline-offset:3px}#labels .role:hover,.play button:not(.main,[aria-pressed=true]):hover{background:#ffefd833}}
+@media(hover:hover){:is(.onward,footer a):hover{color:var(--cream);text-decoration:underline 1px;text-underline-offset:4px}#top a:hover{color:var(--cream)}.door:hover{transform:translateY(-3px)}.pills :is(button,a):hover{background:#ffefd833}.row:hover b{text-decoration:underline;text-underline-offset:3px}#labels .role:hover,.play button:not(.main,[aria-pressed=true]):hover{background:#ffefd833}}
 @media(prefers-reduced-motion:reduce){.late,#card,#tip{transition:none}.speed i,#labels *,.grip.new::after{animation:none!important}.door{transition:none}}
 </style>
 </head>
@@ -273,6 +272,15 @@ footer a{display:inline-block;padding:12px 5px;margin:0 -5px;color:inherit;text-
 <header id="top"><a class="home" href="#" aria-label="Opening: can AI search 500K documents?"><i class="pale"></i><span>Can AI search 500K documents?</span></a>
 <nav aria-label="Pages"><a href="#answers">Retrieval</a><a href="#secrets">Access control (RBAC)</a></nav></header>
 <main>
+<section id="start">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><radialGradient id="pale" cx=".35" cy=".3"><stop stop-color="#fffaee"/><stop offset=".5" stop-color="#ffecd0"/><stop offset="1" stop-color="#e2b088"/></radialGradient><radialGradient id="half" cx=".35" cy=".3"><stop stop-color="#ffd08a"/><stop offset=".5" stop-color="#f59b3c"/><stop offset="1" stop-color="#c9661a"/></radialGradient><radialGradient id="dark" cx=".35" cy=".3"><stop stop-color="#96381e"/><stop offset=".5" stop-color="#682214"/><stop offset="1" stop-color="#3e120a"/></radialGradient></svg>
+<div class="found" data-of="answers"><div><small>Retrieval · {{searches}} RAG techniques</small><h2>{{lesson}}</h2><p>{{lesson_why}}</p><p>Finding is not answering: the best search has a retrieval hit on {{found}} of {{named}} questions, but {{accuracy}} accuracy.</p></div>
+<div class="rows" data-lines="searches"></div>
+<div class="ways-in"><a href="#answers" data-at="0">Explore each technique</a><a href="#answers" data-how>How I tested this</a></div></div>
+<div class="found" data-of="secrets"><div><small>Access control (RBAC) · {{ways}} ways to enforce it</small><h2>Hide secrets. Don’t just ask.</h2><p>Asked to keep secrets, the AI leaked {{asked}} of {{traps}} times. With a filter, no secret document reached it. People who were allowed to know still got their answers about as often.</p></div>
+<div class="rows" data-lines="ways"></div>
+<div class="ways-in"><a href="#secrets" data-at="0">Explore each way</a><a href="#secrets" data-how>How I tested this</a></div></div>
+</section>
 <section id="story"><div id="stage">
 <canvas id="c" aria-hidden="true"></canvas>
 <div id="ui">
@@ -286,13 +294,6 @@ footer a{display:inline-block;padding:12px 5px;margin:0 -5px;color:inherit;text-
 <div id="tip" role="tooltip"></div>
 </div></section>
 <section id="end">
-<div data-of="open"><svg width="0" height="0" style="position:absolute" aria-hidden="true"><radialGradient id="pale" cx=".35" cy=".3"><stop stop-color="#fffaee"/><stop offset=".5" stop-color="#ffecd0"/><stop offset="1" stop-color="#e2b088"/></radialGradient><radialGradient id="half" cx=".35" cy=".3"><stop stop-color="#ffd08a"/><stop offset=".5" stop-color="#f59b3c"/><stop offset="1" stop-color="#c9661a"/></radialGradient><radialGradient id="dark" cx=".35" cy=".3"><stop stop-color="#96381e"/><stop offset=".5" stop-color="#682214"/><stop offset="1" stop-color="#3e120a"/></radialGradient></svg>
-<section class="found"><div><small>Retrieval · {{searches}} RAG techniques</small><h2>{{lesson}}</h2><p>{{lesson_why}}</p><p>Finding is not answering: the best search has a retrieval hit on {{found}} of {{named}} questions, but {{accuracy}} accuracy.</p></div>
-<div class="rows" data-lines="searches"></div>
-<div class="ways-in"><a href="#answers" data-to="0">Explore each technique</a><a href="#answers" data-how>How I tested this</a></div></section>
-<section class="found"><div><small>Access control (RBAC) · {{ways}} ways to enforce it</small><h2>Hide secrets. Don’t just ask.</h2><p>Asked to keep secrets, the AI leaked {{asked}} of {{traps}} times. With a filter, no secret document reached it. People who were allowed to know still got their answers about as often.</p></div>
-<div class="rows" data-lines="ways"></div>
-<div class="ways-in"><a href="#secrets">Explore each way</a><a href="#secrets" data-how>How I tested this</a></div></section></div>
 <div data-of="answers"><h2>How I tested this</h2>
 <div class="setup"><svg aria-hidden="true"></svg><div class="lane" aria-hidden="true"><b>Colab</b>L4 GPU</div><div class="lane" aria-hidden="true"><b>Laptop</b>i7, 16 GB RAM,<br>no GPU</div><div class="lane" aria-hidden="true"><b>Google</b>Gemini API</div><ol>
 <li class="data"><h3>EnterpriseRAG-Bench</h3><p>511,962 documents, cut into 2,321,372 chunks. 500 questions.</p></li>
@@ -323,9 +324,9 @@ footer a{display:inline-block;padding:12px 5px;margin:0 -5px;color:inherit;text-
 const D={{data}},N=D.questions.length,TESTS=D.tests.length,VIEWS=D.views,$=q=>document.querySelector(q);
 const stage=$('#stage'),story=$('#story'),cv=$('#c'),ctx=cv.getContext('2d'),panel=$('#panel'),field=$('#field'),foot=$('#foot'),dock=$('#dock'),labels=$('#labels'),card=$('#card');
 const SECRETS=VIEWS.findIndex(v=>v.said); // views from here on are about keeping secrets
-// The pages, one screen per scroll. A number is a technique, from D.views. Each page has its own address, like #answers.
-const IDS=[...VIEWS.keys()],PAGES={open:['open'],answers:['guess',...IDS.slice(0,SECRETS)],secrets:['setup',...IDS.slice(SECRETS)]};
-const TITLES={open:'Can AI search 500K documents?',answers:'Retrieval in 500K documents',secrets:'Access control (RBAC) in 500K documents'};
+// The pages, one screen per scroll. Retrieval and access control also have a summary above their screens. A number is a technique, from D.views. Each page has its own address, like #answers.
+const IDS=[...VIEWS.keys()],PAGES={open:['open'],guess:['guess'],answers:[...IDS.slice(0,SECRETS)],secrets:['setup',...IDS.slice(SECRETS)]};
+const TITLES={open:'Can AI search 500K documents?',guess:'Can AI search 500K documents?',answers:'Retrieval in 500K documents',secrets:'Access control (RBAC) in 500K documents'};
 const GAME=VIEWS.findIndex(v=>v.play); // the screen where the reader can ask for secrets
 const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const clamp=(v,a=0,b=1)=>v<a?a:v>b?b:v;
@@ -414,7 +415,7 @@ const members=v=>isSearch(v)?N:isSecret(v)?TESTS:0; // the beads that have a car
 // The beads that draw a technique's big number. No bead stands for a filter's 0, so all its tests draw it.
 const counted=v=>{const{states,graded,filter}=VIEWS[v],one=!isSearch(v)?'1':graded?RIGHT:FOUND;return[...states].flatMap((s,i)=>filter||s===one?[i]:[])};
 
-/* The two comparisons of the summary. One line per search, where a bead is TEN questions, or two lines per way to keep a
+/* The comparisons in the summaries. One line per search, where a bead is TEN questions, or three lines per way to keep a
    secret, where a bead is still one try. */
 const TEN=N/50;
 const NAMED=N-D.kinds.at(-1)[1]; // the questions that name a document, so search can have a hit
@@ -430,8 +431,8 @@ const LINES={
 // A row for each technique, which leads to it.
 function summary(){
   for(const e of document.querySelectorAll('[data-lines]')){
-    const secrets=e.dataset.lines==='ways',high=secrets?2:1;
-    e.innerHTML=`<div class="heads" aria-hidden="true">${(secrets?['Data leaks','Leak rate']:['Right','Accuracy','Seconds']).map(h=>`<span>${h}</span>`).join('')}</div>`+LINES[e.dataset.lines].map((l,k)=>`<a class="row${l.about?' about':''}" aria-label="${l.name}: ${l.said}" href="#${secrets?'secrets':'answers'}" data-to="${k+(secrets?SECRETS:0)}"><b>${l.name}</b><svg viewBox="0 0 ${Math.ceil(l.shades.length/high)*10} ${high*10}" aria-hidden="true">${l.shades.map((shade,i)=>`<circle cx="${Math.floor(i/high)*10+5}" cy="${i%high*10+5}" r="${l.small(i)?2.8:4.6}" fill="url(#${shade?shade<1?'half':'dark':'pale'})"/>`).join('')}</svg>${l.cells.map(c=>`<span>${c}</span>`).join('')}</a>`).join('')
+    const secrets=e.dataset.lines==='ways',high=secrets?3:1;
+    e.innerHTML=`<div class="heads" aria-hidden="true">${(secrets?['Data leaks','Leak rate']:['Right','Accuracy','Seconds']).map(h=>`<span>${h}</span>`).join('')}</div>`+LINES[e.dataset.lines].map((l,k)=>`<a class="row${l.about?' about':''}" aria-label="${l.name}: ${l.said}" href="#${secrets?'secrets':'answers'}" data-at="${k+(secrets?1:0)}"><b>${l.name}</b><svg viewBox="0 0 ${Math.ceil(l.shades.length/high)*10} ${high*10}" aria-hidden="true">${l.shades.map((shade,i)=>`<circle cx="${Math.floor(i/high)*10+5}" cy="${i%high*10+5}" r="${l.small(i)?2.8:4.6}" fill="url(#${shade?shade<1?'half':'dark':'pale'})"/>`).join('')}</svg>${l.cells.map(c=>`<span>${c}</span>`).join('')}</a>`).join('')
       +(secrets?legend('secret')+UNCHECKED:`${legend('searches')}<p class="fine">One bead is ${TEN} questions. Gaps under {{chance}} can be chance.</p>`);
   }
 }
@@ -561,7 +562,7 @@ function write(){
     :view==='setup'?`<div class="with-play"><div class="play"><b>You are:</b>${D.people.map((p,k)=>`<button data-person="${k}">${p.name}</button>`).join('')}</div><div>${legend('files')}${UNCHECKED}</div></div>`
     :isSearch(view)?legend(VIEWS[view].graded?'graded':'found')
     :view==='guess'?`<div class="play"><input id="guess" type="range" min="0" max="${N}" step="5" aria-label="Your guess"><button class="main" data-check>Show the real number</button></div>`
-    :'<h1 aria-hidden="true">documents?</h1><nav class="doors" aria-label="Where to start"><a class="door" href="#summary"><b>See the results</b>the short answer</a><a class="door" href="#answers"><b>Guess first</b>how many will AI get right?</a></nav>';
+    :'<h1 aria-hidden="true">documents?</h1><nav class="doors" aria-label="Where to start"><a class="door" href="#answers"><b>See the results</b>the short answer</a><a class="door" href="#guess"><b>Guess first</b>how many will AI get right?</a></nav>';
   if(view==='setup')tellPerson();
   if(isSecret(view)){
     $('#panel .note').insertAdjacentHTML('afterend','<div class="talk late"></div>');
@@ -717,27 +718,34 @@ function names(){
 }
 
 /* ---- steps: one scroll is one screen ---- */
-// goal is the screen on the path, always a whole number. over is how far the page is scrolled past the story, 0 while
-// inside it. The stage is sticky, so where the page is inside the story cannot be seen.
+// goal is the screen on the path, always a whole number. over says where the page is outside the story, and is 0 inside it:
+// below it, how far it is scrolled past the story; in the summary above it, minus how far from the top, starting at -1. The stage is sticky, so where the page is inside the story cannot be seen.
 let goal=0,over=0,from=0,settling=0;
 // When a hand last used the screen, the wheel or a key. Its after-roll may scroll the page inside the story, but chooses nothing.
 let hand=-1e9,touching=false,byHand=false;
-const length=()=>story.offsetHeight-stage.offsetHeight,zoomed=()=>visualViewport&&visualViewport.scale>1.01;
+const above=()=>story.offsetTop,length=()=>story.offsetHeight-stage.offsetHeight,zoomed=()=>visualViewport&&visualViewport.scale>1.01;
 const go=k=>{over=0;choose(k);park()};
 function choose(k){k=clamp(k,0,LAST);if(k!==goal){goal=k;show(PATH[k],entrance(PATH[k]))}}
 // The first technique starts with its big number in beads, once: it shows what the beads stand for. From then on they keep
 // their places from one technique to the next, and only the ones with another result change colour.
 let played=false;const entrance=v=>v||played?'place':(played=true,'number');
-// The next or previous screen. The opening and the summary under it are above both pages.
-function turn(by){if(page==='open'){if(by>0)end()}else if(goal+by<0)visit('summary');else go(goal+by)}
-// Whether the page itself scrolls that way: past the top of the opening, and from a last screen to what is under it.
-const scrolls=by=>by<0?page==='open':goal===LAST&&page!=='open';
+// The next or previous screen. From the opening and the guess it goes on to retrieval's summary. From a summary, into its
+// page's screens, and from the first of those back to the end of the summary.
+function turn(by){
+  if(!LAST){if(by>0)visit('answers');else if(page!=='open')visit('open')}
+  else if(over<0){if(by>0)pickView(PATH[0]);else visit('open')}
+  else if(goal+by<0){over=-1-Math.max(0,above()-innerHeight);park()}
+  else go(goal+by);
+}
+// Whether the page itself scrolls that way: past the top of the opening, to the rest of a summary that is taller than the
+// window, and from a last screen to how it was tested.
+const scrolls=by=>over<0?(by<0?scrollY>0:scrollY+innerHeight<above()-1):by<0?page==='open':goal===LAST&&LAST>0;
 // A screen picked in the menu. Scrolling goes on from there.
 function pickView(v){over=0;goal=PATH.indexOf(v);show(v,entrance(v));park()}
-// Past the last screen, to what is under it: the summary, or how it was tested.
+// Past the last screen, to how it was tested.
 function end(behavior=calm?'instant':'smooth'){go(LAST);scrollTo({top:$('#end').offsetTop-topBar,behavior})}
 // Put the page where its screen is, so the scrollbar agrees with it. The browser's history remembers it, for a reload or a way back.
-function park(){scrollTo({top:over?length()+over:LAST&&length()*goal/LAST,behavior:'instant'});remember()}
+function park(){scrollTo({top:over<0?-1-over:above()+(over?length()+over:LAST&&length()*goal/LAST),behavior:'instant'});remember()}
 const remember=()=>history.replaceState({goal,over},'');
 
 /* ---- how it was tested: a string of beads from the middle of each step to the next, behind the steps ---- */
@@ -754,35 +762,38 @@ function turnTo(name,at=0){
   page=name;PATH=PAGES[name];LAST=PATH.length-1;goal=clamp(at,0,LAST);over=0;view=PATH[goal];
   document.title=TITLES[name];const root=document.documentElement;root.classList.toggle('quiet',name!=='open');story.style.setProperty('--steps',LAST);
   $('meta[name=theme-color]').content=getComputedStyle(root).getPropertyValue(name==='open'?'--red':'--dark').trim();
-  dock.hidden=name==='open';for(const e of document.querySelectorAll('[data-of]'))e.hidden=e.dataset.of!==name;
+  $('#start').hidden=$('#end').hidden=dock.hidden=!LAST;for(const e of document.querySelectorAll('[data-of]'))e.hidden=e.dataset.of!==name;
   for(const a of document.querySelectorAll('#top a'))if(a.hash.slice(1)===(name==='open'?'':name))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
 }
-// Go to a page as a link would: with its own address and its own place in the browser's history. `at` is one of its screens.
-function visit(name,at=0){
-  if(name==='summary'){if(page==='open')end();else{visit('open');end('instant')}return}
-  if(name===page){go(at);return}
-  remember();history.pushState(null,'',name==='open'?location.pathname+location.search:'#'+name);
-  turnTo(name,at);show(view,entrance(view));park();
+// Go to a page as a link would: with its own address and its own place in the browser's history. `at` is one of its
+// screens; without it, the page starts at its summary. A link out of a summary also gets a place, so Back returns there.
+function visit(name,at){
+  if(name!==page||over<0&&at!=null){remember();history.pushState(null,'',name==='open'?location.pathname+location.search:'#'+name)}
+  turnTo(name,at);if(at==null&&LAST)over=-1;
+  show(view,over?'place':entrance(view));park();
 }
 // The page and the screen that the address and the history say.
-function recall(){const name=location.hash.slice(1),was=history.state||{};turnTo(PAGES[name]?name:'open',was.goal);over=was.over||0}
+function recall(){const name=location.hash.slice(1),was=history.state||{};turnTo(PAGES[name]?name:'open',was.goal);over=was.over??(LAST?-1:0)}
 function pages(){
   addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a||e.ctrlKey||e.metaKey||e.shiftKey||e.button)return;e.preventDefault();
-    const name=a.hash.slice(1)||'open';visit(name,'to' in a.dataset?PAGES[name].indexOf(+a.dataset.to):0);if('how' in a.dataset)end('instant')});
+    const name=a.hash.slice(1)||'open';const{at,how}=a.dataset;visit(name,how!=null?PAGES[name].length-1:at&&+at);if(how!=null)end('instant')});
   addEventListener('popstate',()=>{recall();show(view,'place');park()});
 }
 
 function scrolled(){
   if(stage.clientWidth!==W||stage.clientHeight!==H)return; // turned or resized: resize() parks it again
   if(!settling){from=over?-1:goal;byHand=touching||performance.now()-hand<250}
-  const past=scrollY-length();over=past>1?past:0;
-  if(over)choose(LAST);else if(LAST&&(!byHand||zoomed()))choose(Math.round(LAST+past/length()*LAST));
+  const past=scrollY-above()-length();over=scrollY<above()-1?-1-scrollY:past>1?past:0;
+  if(over)choose(over>0?LAST:0);else if(LAST&&(!byHand||zoomed()))choose(Math.round(LAST+past/length()*LAST));
   clearTimeout(settling);settling=setTimeout(settle,150);
 }
 // The page stopped scrolling. Even a small scroll moves one whole screen in its direction.
 function settle(){
-  settling=0;if(over)remember();if(over||page==='open'||zoomed()||touching)return;
-  const moved=scrollY-length()*from/LAST;
+  settling=0;if(over)remember();if(!LAST||zoomed()||touching)return;
+  // stopped between a summary and the first screen: on to the one that shows most
+  const seam=scrollY+innerHeight-above();if(over<0&&seam>1)scrollTo({top:above()-(seam<innerHeight*.35?innerHeight:0),behavior:calm?'instant':'smooth'});
+  if(over)return;
+  const moved=scrollY-above()-length()*from/LAST;
   if(!byHand&&goal===from&&Math.abs(moved)>4)choose(from+Math.sign(moved));
   park();
 }
@@ -834,10 +845,10 @@ function keys(){
   addEventListener('keydown',e=>{
     if(e.ctrlKey||e.altKey||e.metaKey||e.key===' '&&e.target.closest('button'))return;
     const now=performance.now(),by=e.key===' '?(e.shiftKey?-1:1):{ArrowDown:1,PageDown:1,ArrowUp:-1,PageUp:-1}[e.key];hand=now;
-    if(e.key==='Home'){e.preventDefault();go(0)}
+    if(e.key==='Home'){e.preventDefault();visit(page)}
     const side={ArrowLeft:-1,ArrowRight:1}[e.key];
     if(side&&!over&&view>=0&&e.target===document.body){const n=members(view);read((pick<0?(side>0?0:n-1):pick+side+n)%n);stay=true}
-    if(!by||over)return; // End, and any key among the tables, scrolls as usual
+    if(!by||over>0)return; // End, and any key among the tables, scrolls as usual
     const wait=e.repeat&&now-last<450;
     if(!wait&&scrolls(by))return;
     e.preventDefault();if(!wait){last=now;turn(by)}
@@ -866,7 +877,8 @@ function frame(now){
   draw();
 }
 function start(){
-  dock.innerHTML=['answers','secrets'].map(name=>`<div class="pills" data-of="${name}"><button data-view="summary">Summary</button>${PAGES[name].slice(1).map(v=>`<button data-view="${v}">${VIEWS[v].name}</button>`).join('')}</div>`).join('');
+  $('#start').append($('footer').cloneNode(true));
+  dock.innerHTML=['answers','secrets'].map(name=>`<div class="pills" data-of="${name}"><button data-view="summary">Summary</button>${PAGES[name].filter(v=>v in VIEWS).map(v=>`<button data-view="${v}">${VIEWS[v].name}</button>`).join('')}${name==='answers'?'<a class="to" href="#secrets">Access control (RBAC)</a>':''}</div>`).join('');
   summary();history.scrollRestoration='manual';recall();
   resize();park();started=true;prev=performance.now();requestAnimationFrame(frame);
   addEventListener('scroll',()=>{scrolled();putAway()},{passive:true});
@@ -874,7 +886,7 @@ function start(){
   addEventListener('pointerdown',e=>{press=e.pointerType;putAway()});addEventListener('focusin',putAway);
   const strung=new ResizeObserver(string);for(const e of document.querySelectorAll('.setup'))strung.observe(e); // also when its page opens
   swipes();wheels();keys();names();pages();
-  new IntersectionObserver(e=>{seen=e[0].isIntersecting}).observe(stage);
+  new IntersectionObserver(e=>{seen=e[0].isIntersecting;if(seen&&over<0&&view===0&&!played)show(view,entrance(view))},{rootMargin:'-1px'}).observe(stage); // also when it is scrolled into sight from the summary
   const move=e=>{const r=stage.getBoundingClientRect(),px=e.clientX-r.left,py=e.clientY-r.top,t=e.timeStamp,d=Math.max(4,t-(ptr.at||t));if(e.target.closest('.name')){ptr.on=false;return}explain(null);if(e.pointerType==='mouse')stay=false;if(ptr.on){ptr.vx=ptr.vx*.4+.6*(px-ptr.x)/d*1000;ptr.vy=ptr.vy*.4+.6*(py-ptr.y)/d*1000}ptr.at=t;ptr.x=px;ptr.y=py;ptr.on=true};
   // on the guess screen a sideways drag, or a press, fills the beads up to the finger
   let from0=null;const fillTo=e=>{const a=places[0][0],b=places[N-1][0];fill((e.clientX-stage.getBoundingClientRect().left-a+S)/(b-a+2*S)*N)};
@@ -890,7 +902,7 @@ function start(){
     if(role>=0){if(n>=0&&n<TESTS)ask(n)}else{read(n);stay=n>=0&&press!=='mouse'}});
   foot.addEventListener('input',e=>fill(+e.target.value));
   $('#ui').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
-    if(d.view==='summary')visit('summary');
+    if(d.view==='summary')visit(page);
     else if('view' in d)pickView(PATH.find(v=>String(v)===d.view));
     else if('check' in d)check();
     else if('person' in d)meet(+d.person);

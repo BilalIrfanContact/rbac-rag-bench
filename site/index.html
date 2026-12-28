@@ -267,7 +267,7 @@ footer a{display:inline-block;padding:12px 5px;margin:0 -5px;color:inherit;text-
 <li class="colab" style="--at:2/span 2"><small>Colab, L4 GPU</small><h3>Embed</h3><code>bge-small-en-v1.5</code><p>Every chunk, in about 1 hour.</p></li>
 <li class="laptop" style="--at:3/span 2"><small>Laptop: i7, 16 GB RAM, no GPU</small><h3>Search</h3><code>embeddings, BM25 (tantivy)</code><p>One of them, or both merged with RRF.</p></li>
 <li class="colab" style="--at:4/span 3"><small>Colab, L4 GPU</small><h3>Rewrite, re-rank</h3><code>gpt-oss-20b, bge-reranker-base</code><p>Only for query rewriting and re-ranking (cross-encoder). Re-ranking takes about 0.6 s here. The 35 s shown is the laptop’s.</p></li>
-<li class="colab" style="--at:7/span 2"><small>Colab, L4 GPU</small><h3>Answer</h3><code>gpt-oss-20b</code><p>Reads the 10 best chunks.</p></li>
+<li class="colab" style="--at:7/span 2"><small>Colab, L4 GPU</small><h3>Answer</h3><code>gpt-oss-20b</code><p>Reads the 10 best chunks. Keyword search ran on a T4.</p></li>
 <li class="google" style="--at:6/span 2"><small>Google, Gemini API</small><h3>Grade</h3><code>Gemini 3.5 Flash-Lite</code><p>For each key fact, quotes the words that prove it.</p><p class="but">Graded by an AI judge.</p></li>
 <li class="laptop" style="--at:8/span 2"><small>Laptop: i7, 16 GB RAM, no GPU</small><h3>Check</h3><code>my scripts</code><p>Is each quote really in the answer? Right only if every fact passes.</p><p class="but">Accuracy gaps under 5 points can be chance.</p></li>
 </ol></div>

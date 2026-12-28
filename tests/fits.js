@@ -64,6 +64,7 @@ function whatDoesNotFit() {
   for (const [name, screens] of Object.entries(PAGES)) screens.forEach((screen, at) => {
     turnTo(name, at);
     show(view, "place");
+    scrollTo({top: 0, behavior: "instant"});
     look(screen);
     if (screen === "guess") for (const n of [0, 90, 140, 145, 500]) { fill(n); check(); look(`guess of ${n}`); }
     if (screen === "setup") D.people.forEach((person, k) => { meet(k); look(`setup as ${person.name}`); });

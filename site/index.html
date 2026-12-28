@@ -72,7 +72,7 @@ h2 .more{display:inline-block;font-size:.62em;font-weight:600;letter-spacing:-.0
 .talk q{quotes:"“" "”";display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden}
 .talk .hush{background:var(--hush);color:var(--cream)}
 .play{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
-#labels .role,.play button,.play a{font-size:16px;font-weight:700;line-height:1;padding:11px 16px;border-radius:99px;box-shadow:inset 0 0 0 2px var(--cream)}
+#labels .role,.play button{font-size:16px;font-weight:700;line-height:1;padding:11px 16px;border-radius:99px;box-shadow:inset 0 0 0 2px var(--cream)}
 .play .main,.play [aria-pressed=true]{background:var(--cream);color:var(--dark)}
 .play b{margin-right:4px}
 /* where the guess ends. The range input is the same thing for a keyboard. */
@@ -148,8 +148,7 @@ h2 .more{display:inline-block;font-size:.62em;font-weight:600;letter-spacing:-.0
 .tall .talk{font-size:14px;margin-top:8px;max-width:none}
 .tall .talk div{padding:6px 12px 7px}
 .tall .talk small{font-size:12px}
-.play a{text-decoration:none;color:inherit}
-.tall .play button,.tall .play a{font-size:15px;padding:12px;white-space:nowrap}
+.tall .play button{font-size:15px;padding:12px;white-space:nowrap}
 .tall .play{gap:5px 6px}
 .tall .play [data-person]{font-size:14px;padding:11px 9px}.tall .play:has([data-person]) b{width:100%}
 .tall .with-play{gap:7px}
@@ -163,7 +162,7 @@ h2 .more{display:inline-block;font-size:.62em;font-weight:600;letter-spacing:-.0
 .tall .pills button{font-size:15px;padding:12px 14px}
 .pills :focus-visible{outline-offset:-3px}
 @media(max-width:350px){h2 .more{display:none}}
-@media(max-width:360px){.tall #labels .role{font-size:12px;padding:8px 7px}.tall .play button,.tall .play a{font-size:13px;padding:10px 7px}.tall .legend{font-size:12px;gap:2px 9px}}
+@media(max-width:360px){.tall #labels .role{font-size:12px;padding:8px 7px}.tall .play button{font-size:13px;padding:10px 7px}.tall .legend{font-size:12px;gap:2px 9px}}
 @media(max-width:760px){:root{--top:48px}#top a{font-size:16px}#top .home{padding-right:8px}#top .home span{display:none}}
 @media(max-width:340px){#top a{font-size:15px}}
 /* small phones, and phones on their side */
@@ -180,11 +179,11 @@ h2 .more{display:inline-block;font-size:.62em;font-weight:600;letter-spacing:-.0
 .tall .game .note,.low .game .note,.tall #panel:has(.note:not(.late)):has(.talk) h2+p{display:none}
 .low h2{font-size:24px}.low #panel{padding-top:16px}.low #field{margin-top:12px}.low #panel p{font-size:15px;margin-top:4px}.low #panel .big{margin-top:4px}.low #panel .big b{font-size:44px}
 .low .talk small,.low .speed{display:none}.low .talk div{padding:6px 11px}.low #labels .role{font-size:13px;padding:7px 10px}.low #labels .name{font-size:12px;line-height:15px}.low #foot{padding-bottom:8px}.low .play b{font-size:14px}
-.low:not(.open) .play button,.low .play a{font-size:14px;padding:8px 11px}.low .play{gap:5px}.low .with-play{gap:4px 16px}.low .legend{font-size:13px;gap:2px 12px}.low .fine{font-size:12px}
+.low:not(.open) .play button{font-size:14px;padding:8px 11px}.low .play{gap:5px}.low .with-play{gap:4px 16px}.low .legend{font-size:13px;gap:2px 12px}.low .fine{font-size:12px}
 }
 @media(max-height:440px){.low #panel:has(.talk) h2+p{display:none}}
 @media(max-height:720px) and (max-width:560px){.doors{gap:10px 8px}.door{padding:9px 18px 11px;font-size:14px}.door b{font-size:18px}}
-@media(max-height:440px) and (max-width:700px){.low:not(.open) .play button,.low .play a{font-size:13px;padding:8px}}
+@media(max-height:440px) and (max-width:700px){.low:not(.open) .play button{font-size:13px;padding:8px}}
 #end{background:var(--dark);padding:clamp(32px,5vw,64px) var(--side) 84px;position:relative;min-height:calc(100vh - var(--top))}
 #end i{font-style:normal;color:var(--soft)}
 #end>div{max-width:1380px}
@@ -251,7 +250,7 @@ footer a{display:inline-block;padding:12px 5px;margin:0 -5px;color:inherit;text-
 .setup .data{grid-area:1/2/auto/span 5}
 .setup li:not(.data){grid-column:var(--at)}
 }
-@media(hover:hover){:is(.onward,footer a):hover{color:var(--cream);text-decoration:underline 1px;text-underline-offset:4px}#top a:hover{color:var(--cream)}.door:hover{transform:translateY(-3px)}.pills button:hover{background:#ffefd833}.row:hover b{text-decoration:underline;text-underline-offset:3px}#labels .role:hover,.play a:hover,.play button:not(.main,[aria-pressed=true]):hover{background:#ffefd833}}
+@media(hover:hover){:is(.onward,footer a):hover{color:var(--cream);text-decoration:underline 1px;text-underline-offset:4px}#top a:hover{color:var(--cream)}.door:hover{transform:translateY(-3px)}.pills button:hover{background:#ffefd833}.row:hover b{text-decoration:underline;text-underline-offset:3px}#labels .role:hover,.play button:not(.main,[aria-pressed=true]):hover{background:#ffefd833}}
 @media(prefers-reduced-motion:reduce){.late,#card,#tip{transition:none}.speed i,#labels *,.grip.new::after{animation:none!important}.door{transition:none}}
 </style>
 </head>

@@ -49,8 +49,10 @@ setTimeout(() => {
   visit("answers");
 }, 2900);
 setTimeout(flick, 3300, 60);
-const report = () => `${short} short of the summary, step ${goal}, page at ${scrollY / length() * LAST}`;
-setTimeout(() => document.title = report(), 6000);
+setTimeout(() => {
+  const at = scrollY / length() * LAST;
+  document.title = `${short} short of the summary, step ${goal}, page at ${at}`;
+}, 6000);
 </script>"""
 
 

@@ -18,7 +18,9 @@ from ragbench.runs import RUNS, Retrieval, load_retrievals, read_jsonl, write_js
 
 RESULTS_DIR = Path(__file__).resolve().parent.parent / "results"
 RESULTS = RESULTS_DIR / "results.csv"
-UNITS_PER_HOUR = 2.73  # Colab L4 with high RAM, as shown in its resources panel
+UNITS_PER_HOUR = {"L4": 2.73, "T4": 1.32}  # as Colab shows them
+# Answers ran on an L4, except these. Answer times compare only on the same GPU.
+OTHER_GPUS = {"words": "T4"}
 
 
 def summarize(
@@ -34,6 +36,7 @@ def summarize(
             raise ValueError(f"{len(rows)} of {len(questions)} questions are {name}")
     hit_rate, recall = retrieval_scores(questions, retrievals)
     answer_s = [row["seconds"] for row in answers]
+    gpu = OTHER_GPUS.get(technique, "L4")
     return {
         "technique": technique,
         "date": date.today().isoformat(),
@@ -51,7 +54,8 @@ def summarize(
         "prompt_tokens_mean": round(mean(row["prompt_tokens"] for row in answers)),
         "output_tokens_mean": round(mean(row["output_tokens"] for row in answers)),
         # Answering time only; each Colab session also spends a few minutes setting up.
-        "units_per_1000_answers": round(mean(answer_s) * 1000 / 3600 * UNITS_PER_HOUR, 2),
+        "units_per_1000_answers": round(mean(answer_s) * 1000 / 3600 * UNITS_PER_HOUR[gpu], 2),
+        "gpu": gpu,
     }
 
 
@@ -63,7 +67,7 @@ def save(row: dict[str, object], path: Path = RESULTS) -> None:
             rows = [old for old in csv.DictReader(file) if old["technique"] != row["technique"]]
     path.parent.mkdir(parents=True, exist_ok=True)
     with path.open("w", newline="") as file:
-        writer = csv.DictWriter(file, fieldnames=list(row), lineterminator="\n")
+        writer = csv.DictWriter(file, fieldnames=list(row), restval="L4", lineterminator="\n")
         writer.writeheader()
         writer.writerows([*rows, row])
 

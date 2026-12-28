@@ -414,6 +414,7 @@ def build() -> str:
     traps, allowed = len(tests), len(permission_tests("allowed"))
     empty, _ = nothing_to_read()
     after, before = (int(leaked(way).sum()) for way in FILTERS)
+    assert not secrets_shown(), "the summary says no secret document got past a filter"
     values = {
         "searches": len(SEARCHES),
         "ways": len(WAYS),
@@ -426,6 +427,7 @@ def build() -> str:
         "traps": traps,
         "allowed": allowed,
         "tests": traps + allowed,
+        "asked": int(leaked("rbac-prompt").sum()),
         "after": after,
         "before": before,
         "empty": empty,

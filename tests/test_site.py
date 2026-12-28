@@ -35,15 +35,22 @@ def test_the_beads_match_the_published_counts():
         assert views[name]["states"] == "0" * int(published["hybrid"]["trap_tests"])
 
 
-# Two trackpad flicks. Each rolls on for about a second after the fingers let go.
+# Two trackpad flicks, on the opening and then on Retrieval. Each rolls on for about a second after
+# the fingers let go.
 TWO_FLICKS = """<script>
 const flick = push => {
   dispatchEvent(new WheelEvent("wheel", {deltaY: push, cancelable: true}));
   if (push > 1) setTimeout(flick, 16, push * 0.93);
 };
 setTimeout(flick, 500, 60);
-setTimeout(flick, 3000, 60);
-setTimeout(() => document.title = `step ${goal}, page at ${scrollY / length() * LAST}`, 6000);
+let short;
+setTimeout(() => {
+  short = Math.round($("#end").getBoundingClientRect().top - topBar);
+  visit("answers");
+}, 2900);
+setTimeout(flick, 3300, 60);
+const report = () => `${short} short of the summary, step ${goal}, page at ${scrollY / length() * LAST}`;
+setTimeout(() => document.title = report(), 6000);
 </script>"""
 
 
@@ -52,12 +59,14 @@ def test_each_flick_goes_one_whole_step(tmp_path):
     page = tmp_path / "page.html"
     page.write_text((SITE / "index.html").read_text() + TWO_FLICKS)
     command = ["google-chrome", "--headless=new", f"--user-data-dir={tmp_path}/profile"]
-    command += ["--virtual-time-budget=7000", "--dump-dom", page.as_uri()]
+    # With reduced motion the page jumps, because this clock runs ahead of a smooth scroll.
+    command += ["--force-prefers-reduced-motion", "--virtual-time-budget=7000"]
+    command += ["--dump-dom", page.as_uri()]
     shown = subprocess.run(command, capture_output=True, text=True, check=True, timeout=60).stdout
-    chosen = re.search(r"<title>step (\d+), page at (.+?)</title>", shown)
+    chosen = re.search(r"<title>(-?\d+) short of the summary, step (\d+), page at (.+?)</title>", shown)
     assert chosen is not None
-    # The first flick goes from the opening to Retrieval's step 0, the second to its step 1.
-    assert (int(chosen[1]), round(float(chosen[2]), 2)) == (1, 1)
+    # The first flick goes from the opening to the summary, the second from Retrieval's step 0 to 1.
+    assert (int(chosen[1]), int(chosen[2]), round(float(chosen[3]), 2)) == (0, 1, 1)
 
 
 # Window widths and heights: phones, a phone on its side, and sizes between the usual ones.

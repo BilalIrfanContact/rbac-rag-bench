@@ -6,7 +6,7 @@ function whatDoesNotFit() {
   const hit = (a, b, slack) => Math.min(a.right, b.right) - Math.max(a.left, b.left) > slack && Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top) > slack;
   const look = screen => {
     const say = what => problems.push(`${innerWidth}x${innerHeight} ${screen}: ${what}`);
-    const all = [...document.querySelectorAll("#top a, #panel h1, #panel h2, #panel p:not(.big), .big b, .big span, .talk div, .speed, #labels > :not(.grip), .grip span, #foot h1, #foot p, #foot button, #foot a, #foot b, .legend span, #dock button")]
+    const all = [...document.querySelectorAll("#top a, #panel h1, #panel h2, #panel p:not(.big), .big b, .big span, .talk div, .speed, #labels > :not(.grip), .grip span, #foot h1, #foot p, #foot button, #foot a, #foot b, #foot .legend span, #dock button")]
       .filter(e => !e.classList.contains("hidden") && !(e.tagName === "B" && e.closest("a")) && box(e).width > 1 && getComputedStyle(e).visibility !== "hidden");
     const scroller = getComputedStyle(document.querySelector(`#dock [data-of=${page}]`) || dock).overflowX === "auto";
     for (const e of all) {
@@ -48,6 +48,18 @@ function whatDoesNotFit() {
     if (sign.left < 0 || sign.right > innerWidth || sign.height > 50) say("the signature does not fit on its line");
     if ([...places, box(document.querySelector(`#end [data-of=${name}] .onward`))].some(p => hit(p, sign, 0))) say("the signature is on top of something");
   };
+  // The summary: every row in one piece, and nothing on top of anything else.
+  const lookAtSummary = () => {
+    const say = what => problems.push(`${innerWidth}x${innerHeight} summary: ${what}`);
+    const parts = [...document.querySelectorAll("#end .row > *, #end .found h2, #end .found p, #end .found small, #end .ways-in > *, footer")];
+    const boxes = parts.map(box);
+    parts.forEach((a, i) => {
+      if (boxes[i].left < 0 || boxes[i].right > innerWidth + 0.5) say(`${name(a)} is cut off`);
+      if (a.matches(".row > :not(svg)") && boxes[i].height > 24) say(`${name(a)} is broken in two`);
+      parts.forEach((b, j) => { if (j > i && hit(boxes[i], boxes[j], 0.5)) say(`${name(a)} is on top of ${name(b)}`); });
+    });
+    if (document.documentElement.scrollWidth > innerWidth) say("the page scrolls sideways");
+  };
   resize();
   for (const [name, screens] of Object.entries(PAGES)) screens.forEach((screen, at) => {
     turnTo(name, at);
@@ -56,7 +68,8 @@ function whatDoesNotFit() {
     if (screen === "guess") for (const n of [0, 90, 140, 145, 500]) { fill(n); check(); look(`guess of ${n}`); }
     if (screen === "setup") D.people.forEach((person, k) => { meet(k); look(`setup as ${person.name}`); });
     if (screen === GAME) for (const k of D.roles.keys()) { be(k); askAll(); look(`game as ${D.roles[k][0]}`); }
-    if (name !== "open" && at === 0) lookAtSetup(name);
+    if (name === "open") lookAtSummary();
+    else if (at === 0) lookAtSetup(name);
   });
   return [...new Set(problems)];
 }

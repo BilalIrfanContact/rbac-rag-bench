@@ -104,6 +104,11 @@ def test_results_keep_one_row_per_technique(tmp_path: Path):
         assert [r["accuracy"] for r in csv.DictReader(file)] == ["0.6"]
 
 
+def test_a_run_on_another_gpu_is_costed_and_marked_as_such():
+    row = summarize("words", QUESTIONS, RETRIEVALS, ANSWERS, GRADES)
+    assert (row["gpu"], row["units_per_1000_answers"]) == ("T4", 1.32)
+
+
 def test_a_half_graded_run_is_refused():
     with pytest.raises(ValueError, match="1 of 2 questions are graded"):
         summarize("baseline", QUESTIONS, RETRIEVALS, ANSWERS, GRADES[:1])

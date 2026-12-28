@@ -11,14 +11,15 @@ I tested seven retrieval techniques and four ways to enforce role-based access c
 
 ## What I found
 
-**1. Adding keyword search to vector search made the big difference.** Accuracy went from 16.0% to 27.4%,
-and a search still takes under half a second on a laptop. Adding a re-ranker found more of the right
-documents but gave no clear gain in accuracy, and made a search about 80 times slower without a GPU.
+**1. Matching exact words made the big difference.** Vector search got 16.0% right, keyword search 25.4%, and
+hybrid search, which uses both, 27.4%. The gap between the last two can be chance, and all three take under half
+a second on a laptop. Adding a re-ranker to hybrid search found more of the right documents but gave no clear
+gain in accuracy, and made a search about 80 times slower without a GPU.
 
 | Technique | Retrieval hit (top 10), of 470 | Accuracy, of 500 | Typical search on a laptop |
 |---|---:|---:|---:|
 | Vector search (embeddings) | 47.0% | 16.0% | 0.30 s |
-| Keyword search (BM25) | 72.8% | not run yet | 0.10 s |
+| Keyword search (BM25) | 72.8% | 25.4% | 0.10 s |
 | **Hybrid search (BM25 + vectors)** | **70.2%** | **27.4%** | **0.42 s** |
 | Re-ranking (cross-encoder) | 56.2% | 19.4% | 34.7 s |
 | Hybrid + re-ranking | 76.4% | 28.0% | 34.8 s |
@@ -26,8 +27,7 @@ documents but gave no clear gain in accuracy, and made a search about 80 times s
 | Contextual headers | 48.9% | 18.8% | 0.27 s |
 
 Accuracy gaps under about 5 points can be chance. Re-ranking takes about 0.6 s on an L4 GPU, and query
-rewriting's time includes 1.7 s on one. Keyword search alone finds about as many documents as hybrid, so it
-may answer as well: that is the next test.
+rewriting's time includes 1.7 s on one.
 
 ![Hybrid search: each bead is one question, pale when the AI answered it right](docs/images/hybrid-search.png)
 
@@ -62,7 +62,8 @@ two counts may hold a few false alarms too. The gaps in accuracy can be chance.
 2. **Embed**, on a Colab L4: `bge-small-en-v1.5`, about one hour.
 3. **Search and filter**, on a laptop without a GPU: exact vector search, BM25 with `tantivy`, merged with
    reciprocal rank fusion.
-4. **Answer**, on a Colab L4: `gpt-oss-20b` reads the 10 best chunks. The same model and settings every time.
+4. **Answer**, on a Colab L4, or a T4 for keyword search: `gpt-oss-20b` reads the 10 best chunks. The same
+   model and settings every time.
 5. **Grade:** Gemini 3.5 Flash-Lite has to quote the words that prove each key fact, and a script checks that
    the quote is really in the answer. An answer is right only if every fact passes.
 
@@ -76,7 +77,6 @@ tests, 125 allowed and 125 not, were fixed before the protected answers were wri
   facts. It is strict on long lists, so read accuracy as a comparison between techniques, not an exact share.
 - **Synthetic access labels.** The dataset has no permissions, so I added them with fixed rules, frozen before
   any search. A document that fits no rule is confidential.
-- **Keyword search's accuracy is the next run.** Its retrieval is already measured.
 - **One dataset, one company.** The order of the techniques may differ on other documents.
 
 ## Read more

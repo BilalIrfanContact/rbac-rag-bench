@@ -34,8 +34,8 @@ may answer as well: that is the next test.
 **2. Finding the document is not the same as answering.** Even the best search found a right document for
 76.4% of the questions that have one, but only 28.0% of all answers were right.
 
-**3. Telling the AI to keep a secret is not access control.** People asked 125 questions they weren't allowed
-the answers to. Without protection, 71 answers gave something away. With instructions in the prompt, 22 still
+**3. Telling the AI to keep a secret is not access control.** I ran 250 tests: in 125 the
+person may know the answer, in 125 they may not. In those 125, 71 answers gave something away without protection. With instructions in the prompt, 22 still
 did. Filtering by role in code kept every forbidden document away from the AI.
 
 | Protection | Data leaks, of 125 | Forbidden documents shown to the AI | Accuracy when allowed, of 125 |

@@ -42,7 +42,7 @@ const flick = push => {
   if (push > 1) setTimeout(flick, 16, push * 0.93);
 };
 const stops = [];
-const look = () => stops.push(over < 0 ? `${page} summary at ${scrollY}` : `${page} ${view}`);
+const look = () => stops.push(`${page} ${goal}`);
 [500, 2700, 4900].forEach(start => { setTimeout(flick, start, 60); setTimeout(look, start + 2000); });
 setTimeout(() => document.title = stops.join(", "), 7000);
 </script>"""
@@ -53,12 +53,14 @@ def test_each_flick_goes_one_whole_step(tmp_path):
     page = tmp_path / "page.html"
     page.write_text((SITE / "index.html").read_text() + FLICKS)
     command = ["google-chrome", "--headless=new", f"--user-data-dir={tmp_path}/profile"]
+    # Without the slides: they never end in virtual time.
+    command += ["--force-prefers-reduced-motion"]
     command += ["--window-size=1536,730", "--virtual-time-budget=8000"]
     command += ["--dump-dom", page.as_uri()]
     shown = subprocess.run(command, capture_output=True, text=True, check=True, timeout=60).stdout
     title = re.search(r"<title>(.+?)</title>", shown)
     assert title is not None
-    assert title[1] == "answers summary at 0, answers 0, answers 1"
+    assert title[1] == "answers -1, answers 0, answers 1"
 
 
 # Window widths and heights: phones, a phone on its side, and sizes between the usual ones.

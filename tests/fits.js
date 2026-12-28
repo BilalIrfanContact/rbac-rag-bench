@@ -63,16 +63,14 @@ function whatDoesNotFit() {
       if (new Set([...links.children].map(a => Math.round(box(a).top))).size > 1) say("its links are not on one line");
     if (document.documentElement.scrollWidth > innerWidth) say("the page scrolls sideways");
   };
-  resize();
   for (const [name, screens] of Object.entries(PAGES)) screens.forEach((screen, at) => {
     turnTo(name, at);
-    show(view, "place");
-    scrollTo({top: story.offsetTop, behavior: "instant"});
+    if (at === 0) resize(); else show(view, "place");
     look(screen);
     if (screen === "guess") for (const n of [0, 90, 140, 145, 500]) { fill(n); check(); look(`guess of ${n}`); }
     if (screen === "setup") D.people.forEach((person, k) => { meet(k); look(`setup as ${person.name}`); });
     if (screen === GAME) for (const k of D.roles.keys()) { be(k); askAll(); look(`game as ${D.roles[k][0]}`); }
-    if (LAST && at === 0) { lookAtSummary(name); lookAtSetup(name); }
+    if (LAST && at === LAST) { turnTo(name, -1); lookAtSummary(name); turnTo(name, LAST + 1); lookAtSetup(name); }
   });
   return [...new Set(problems)];
 }

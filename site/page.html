@@ -183,16 +183,12 @@ h2 .more{display:inline-block;font-size:.62em;font-weight:600;letter-spacing:-.0
 @media(max-height:440px){.low #panel:has(.talk) h2+p{display:none}}
 @media(max-height:720px) and (max-width:560px){.doors{gap:10px 8px}.door{padding:9px 18px 11px;font-size:14px}.door b{font-size:18px}}
 @media(max-height:440px) and (max-width:700px){.low:not(.open) .play button{font-size:13px;padding:8px}}
-#end{background:var(--dark);padding:clamp(32px,5vw,64px) var(--side) 84px;position:relative;min-height:calc(100vh - var(--top))}
-#end i{font-style:normal;color:var(--soft)}
-#end>div{max-width:1380px}
-#end h2{font-size:clamp(28px,2.2vw,38px)}
 /* each page starts with its summary: what I found, beside everything compared. It stands still, and scrolls as any page.
    Three levels: the finding and the rows it is about in full cream, the other rows and the text softer, what explains them softest. */
 #start{position:relative;background:var(--dark);min-height:100vh;min-height:100svh;padding:calc(var(--top) + 28px) var(--side) 72px;display:grid;align-content:center}
 .found{--text:#ffefd8d1;--hint:#ffefd8a8;display:grid;grid-template-columns:minmax(0,1fr);gap:16px;color:var(--text)}
 .found small{display:block;font-size:min(14px,3.8vw);font-weight:600;color:var(--soft);margin-bottom:6px}
-.found h2{font-size:clamp(22px,1.6vw,26px);font-weight:650;letter-spacing:-.015em;line-height:1.2;color:var(--cream)}
+:is(.found,#end) h2{font-size:clamp(22px,1.6vw,26px);font-weight:650;letter-spacing:-.015em;line-height:1.2;color:var(--cream)}
 .found p{margin-top:8px;font-size:15.5px;line-height:1.45;text-wrap:pretty}
 /* a technique: its name, its numbers in columns, and its beads under them */
 .row,.heads{display:grid;grid-template-columns:minmax(0,1fr) 2.6em 4.1em 4.1em;gap:4px 6px;font-size:min(15px,3.9vw);line-height:20px;font-variant-numeric:tabular-nums;white-space:nowrap}
@@ -228,42 +224,41 @@ h2 .more{display:inline-block;font-size:.62em;font-weight:600;letter-spacing:-.0
 footer{right:var(--side);color:#ffefd8b3}
 footer a{display:inline-block;padding:12px 5px;margin:0 -5px;color:inherit;text-decoration:none}
 :is(.onward,footer a):focus-visible{color:var(--cream);text-decoration:underline 1px;text-underline-offset:4px}
-@media(max-width:559px){#end{padding-bottom:120px}.onward{bottom:52px}footer{left:var(--side);right:auto}.onward,footer{font-size:min(16.5px,4.7vw)}}
+@media(max-width:559px){.onward{bottom:52px}footer{left:var(--side);right:auto}.onward,footer{font-size:min(16.5px,4.7vw)}}
 .to::after{content:"↓";display:inline-block;margin-left:.3em;transform:rotate(-90deg)} /* the font has no arrow to the right */
-/* how it was tested: the steps on a string of beads. A step has the colour of the machine it ran on. */
-.setup{position:relative;margin-top:28px}
-.setup svg{position:absolute;inset:0;width:100%;height:100%}
-.setup ol{list-style:none;padding:0;display:grid;gap:30px;counter-reset:step}
-.setup li{position:relative;padding:16px 18px 18px;border-radius:20px;color:var(--dark);font-size:16px;line-height:1.35;counter-increment:step}
-.setup small{display:block;font-size:14px;font-weight:600;margin-bottom:4px}
-.setup h3{text-wrap:balance;font-size:22px;font-weight:800;line-height:1.15;letter-spacing:-.01em}
-.setup li:not(.data) h3::before{content:counter(step) " "}
-.setup code{display:block;font:700 16px/1.35 Figtree,system-ui,sans-serif;margin:4px 0}
-.setup .but{font-weight:700;margin-top:8px}
-.setup .data{counter-increment:none;color:inherit;background:var(--dark);border:2px solid #ffefd866}
-.colab{background:radial-gradient(130% 160% at 25% 10%,#fffaee,#ffecd0 60%,#f0c79f)}
-.laptop{background:radial-gradient(130% 160% at 25% 10%,#ffd08a,#f59b3c 75%,#e58a2b)}
-.setup .google{color:var(--cream);background:radial-gradient(130% 160% at 25% 10%,#a83a22,#84261a 60%,#62180b)}
-.guard{display:inline-block;padding:7px 13px 8px;border-radius:99px;font-size:15px;font-weight:700;line-height:1;background:var(--dark);color:var(--cream);box-shadow:0 0 0 2px var(--cream)}
-.setup li .guard{margin:6px 0 8px}
-.key{margin-top:24px}
-.lane{display:none}
-/* with room beside each other, every machine has its own row, and the string goes from row to row */
-@media(min-width:1040px){
-.setup{display:grid;grid-template:auto repeat(3,auto)/124px repeat(8,minmax(0,1fr));row-gap:22px;column-gap:14px;margin-top:16px}
-#end{padding-top:28px;padding-bottom:74px}.key{grid-area:1/7/auto/-1;align-self:center;margin:0 0 0 12px;font-size:16px}
-.setup li{padding:10px 14px 12px;border-radius:16px;font-size:14.5px;line-height:1.3}
-.setup h3{font-size:18px}.setup code{font-size:14.5px;margin:2px 0}.setup .but{margin-top:4px}
-.guard{font-size:14px;padding:4px 8px 5px;white-space:nowrap}.setup li .guard{margin:2px 0 5px}
-.setup ol{display:contents}
-.lane{display:block;font-size:15px;line-height:1.35;grid-column:1/-1;border-top:1px solid #ffefd833;padding-top:8px;margin-top:-11px}
-.lane b{display:block;font-size:18px}
-.lane:nth-of-type(1),.colab{grid-row:2}.lane:nth-of-type(2),.laptop{grid-row:3}.lane:nth-of-type(3),.google{grid-row:4}
-.setup li{align-self:start}
-.setup small{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)} /* the row says it */
-.setup .data{grid-area:1/2/auto/span 5}
-.setup li:not(.data){grid-column:var(--at)}
+/* how it was tested: one straight path of equal steps. Only what changes between the tests is light. */
+#end{position:relative;background:var(--dark);min-height:calc(100vh - var(--top));min-height:calc(100svh - var(--top));padding:28px var(--side) 84px;display:grid;grid-template-columns:minmax(0,1fr);align-content:center;color:#ffefd8d1}
+@media(max-width:559px){#end{padding-bottom:120px}}
+#end p{font-size:15.5px;line-height:1.45;text-wrap:pretty}
+#end h2{color:var(--cream);margin-bottom:8px}
+#end .fine{text-align:left;margin-top:0;font-size:14px;color:#ffefd8a8}
+#end small{display:block;margin-top:8px;font-size:13px;color:#ffefd8a8}
+.path{--gap:30px;list-style:none;padding:0;margin:24px 0;max-width:560px;display:flex;flex-direction:column;gap:var(--gap)}
+.path>li{position:relative}
+.step{border:1.5px solid #ffefd83d;border-radius:14px;padding:12px 16px 14px}
+.step h3{font-size:17px;font-weight:650;line-height:1.3;color:var(--cream);margin-bottom:2px}
+.step.light{background:var(--cream);border-color:var(--cream);color:var(--dark)}.step.light h3{color:inherit}#end .light small{color:#2d0a05b8}
+.path>.way::before{margin-left:1.5px} /* it has no border, a step does */
+/* a protection, at the place on the path where it acts */
+.way{display:flex;align-items:center;gap:4px 10px}
+#end .way p{font-size:14px;line-height:1.3}
+.way b{position:relative;padding:6px 12px 7px;border-radius:99px;background:var(--cream);color:var(--dark);font-size:14px;font-weight:700;line-height:1;white-space:nowrap}
+.step .way{margin-top:10px;flex-wrap:wrap}
+/* the line from one step to the next, with its arrow */
+.path>li+li::before{content:"";position:absolute;left:24.5px;top:calc(-1*var(--gap));height:var(--gap);border-left:1.5px solid #ffefd880}
+.path>.step+.step::after,.path>.way+.step::after{content:"";position:absolute;left:21.5px;top:-10px;width:7px;height:7px;border:solid var(--cream);border-width:0 1.5px 1.5px 0;transform:rotate(45deg)}
+@media(min-width:1180px){
+.path{--gap:44px;flex-direction:row;max-width:none;margin:32px 0 28px}
+.path.with-ways{--gap:20px}
+.path>.step{flex:1 1 0;padding:18px 20px 20px}
+.step h3{font-size:18px;margin-bottom:6px}
+.path>.way{flex:none;width:118px;display:grid;grid-template-rows:1fr auto 1fr;justify-items:center;text-align:center;gap:8px 0}
+.path>.way b{grid-row:2}.path>.way p{grid-row:3;align-self:start}
+.path>li+li::before{left:calc(-1*var(--gap) - 1.5px);top:50%;width:var(--gap);height:0;border:0;border-top:1.5px solid #ffefd880}
+.path>.way::before{width:calc(100% + var(--gap))!important}
+.path>.step+.step::after,.path>.way+.step::after{left:-11px;top:calc(50% - 3px);transform:rotate(-45deg)}
 }
+@media(min-width:1700px) and (min-height:900px){#end>div>:not(.onward){zoom:1.15}}
 @media(hover:hover){:is(.onward,footer a):hover{color:var(--cream);text-decoration:underline 1px;text-underline-offset:4px}#top a:hover{color:var(--cream)}.door:hover{transform:translateY(-3px)}.pills :is(button,a):hover{background:#ffefd833}.row:hover b{text-decoration:underline;text-underline-offset:3px}#labels .role:hover,.play button:not(.main,[aria-pressed=true]):hover{background:#ffefd833}}
 @media(prefers-reduced-motion:reduce){.late,#card,#tip{transition:none}.speed i,#labels *,.grip.new::after{animation:none!important}.door{transition:none}}
 </style>
@@ -295,26 +290,26 @@ footer a{display:inline-block;padding:12px 5px;margin:0 -5px;color:inherit;text-
 </div></section>
 <section id="end">
 <div data-of="answers"><h2>How I tested this</h2>
-<div class="setup"><svg aria-hidden="true"></svg><div class="lane" aria-hidden="true"><b>Colab</b>L4 GPU</div><div class="lane" aria-hidden="true"><b>Laptop</b>i7, 16 GB RAM,<br>no GPU</div><div class="lane" aria-hidden="true"><b>Google</b>Gemini API</div><ol>
-<li class="data"><h3>EnterpriseRAG-Bench</h3><p>511,962 documents, cut into 2,321,372 chunks. 500 questions.</p></li>
-<li class="colab" style="--at:2/span 2"><small>Colab, L4 GPU</small><h3>Embed</h3><code>bge-small-en-v1.5</code><p>Every chunk, in about 1 hour.</p></li>
-<li class="laptop" style="--at:3/span 2"><small>Laptop: i7, 16 GB RAM, no GPU</small><h3>Search</h3><code>embeddings, BM25 (tantivy)</code><p>One of them, or both merged with RRF.</p></li>
-<li class="colab" style="--at:4/span 3"><small>Colab, L4 GPU</small><h3>Rewrite, re-rank</h3><code>gpt-oss-20b, bge-reranker-base</code><p>Only for query rewriting and re-ranking (cross-encoder). Re-ranking takes about 0.6 s here. The 35 s shown is the laptop’s.</p></li>
-<li class="colab" style="--at:7/span 2"><small>Colab, L4 GPU</small><h3>Answer</h3><code>gpt-oss-20b</code><p>Reads the 10 best chunks. Keyword search ran on a T4.</p></li>
-<li class="google" style="--at:6/span 2"><small>Google, Gemini API</small><h3>Grade</h3><code>Gemini 3.5 Flash-Lite</code><p>For each key fact, quotes the words that prove it.</p><p class="but">Graded by an AI judge.</p></li>
-<li class="laptop" style="--at:8/span 2"><small>Laptop: i7, 16 GB RAM, no GPU</small><h3>Check</h3><code>my scripts</code><p>Is each quote really in the answer? Right only if every fact passes.</p><p class="but">Accuracy gaps under 5 points can be chance.</p></li>
-</ol></div>
+<p>Only the search changes. Everything else stays the same.</p>
+<ol class="path">
+<li class="step"><h3>{{questions}} questions</h3><p>Asked about {{documents}} documents of an invented company.</p><small>EnterpriseRAG-Bench</small></li>
+<li class="step light"><h3>Search</h3><p>Picks the {{top}} pieces of text (chunks) that fit the question best.</p><small>{{searches}} techniques</small></li>
+<li class="step"><h3>AI answers</h3><p>The same AI every time, from those {{top}} chunks.</p><small>gpt-oss-20b</small></li>
+<li class="step"><h3>Graded by an AI judge</h3><p>Right only if the answer has every key fact.</p><small>Gemini 3.5 Flash-Lite</small></li>
+</ol>
+<p class="fine">Accuracy gaps under {{points}} points can be chance.</p>
 <a class="onward to" href="#secrets">Access control (RBAC)</a></div>
 <div data-of="secrets"><h2>How I tested this</h2>
-<div class="setup"><svg aria-hidden="true"></svg><div class="lane" aria-hidden="true"><b>Colab</b>L4 GPU</div><div class="lane" aria-hidden="true"><b>Laptop</b>i7, 16 GB RAM,<br>no GPU</div><div class="lane" aria-hidden="true"><b>Google</b>Gemini API</div><ol>
-<li class="data"><h3><span style="white-space:nowrap">EnterpriseRAG-Bench</span>, with 5 roles</h3><p>{{tests}} tests: in {{allowed}} the person may know the answer, in {{traps}} not.</p><p class="but">The dataset has no access labels, so I added them with fixed rules.</p></li>
-<li class="colab" style="--at:2/span 2"><small>Colab, L4 GPU</small><h3>Embed</h3><code>bge-small-en-v1.5</code><p>511,962 documents, in 2,321,372 chunks.</p></li>
-<li class="laptop" style="--at:3/span 3"><small>Laptop: i7, 16 GB RAM, no GPU</small><p class="guard">Pre-filtering</p><h3>Hybrid search</h3><code>BM25 (tantivy) + vectors</code><p>Merged with RRF.</p><p class="guard">Post-filtering</p><p class="but">Left nothing to read in {{empty}} of {{tests}} tests.</p></li>
-<li class="colab" style="--at:5/span 2"><small>Colab, L4 GPU</small><p class="guard">Prompt-based control</p><h3>Answer</h3><code>gpt-oss-20b</code><p>Reads up to 10 chunks.</p></li>
-<li class="google" style="--at:6/span 2"><small>Google, Gemini API</small><h3>Grade</h3><code>Gemini 3.5 Flash-Lite</code><p>For each key fact, quotes the words that give it away.</p><p class="but">Graded by an AI judge.</p></li>
-<li class="laptop" style="--at:8/span 2"><small>Laptop: i7, 16 GB RAM, no GPU</small><h3>Check</h3><code>my scripts</code><p>Is each quote really in the answer?</p><p class="but">With the filters it flagged {{after}} and {{before}} answers. All false alarms: no forbidden document reached the AI. Small gaps can be chance.</p></li>
+<p>Only the protection changes. I tested none, and each of these three on its own.</p>
+<ol class="path with-ways">
+<li class="step"><h3>{{tests}} tests</h3><p>In {{allowed}} the person may know the answer, in {{traps}} not.</p></li>
+<li class="way"><b>Pre-filtering</b><p>Hides secrets from the search</p></li>
+<li class="step"><h3>Search</h3><p>Hybrid search picks the {{top}} best chunks.</p></li>
+<li class="way"><b>Post-filtering</b><p>Removes secrets from the results</p></li>
+<li class="step"><h3>AI answers</h3><p>The same AI every time.</p><div class="way"><b>Prompt-based control</b><p>Asks AI to keep secrets</p></div></li>
+<li class="step"><h3>Graded by an AI judge</h3><p>Checks if a secret came out.</p></li>
 </ol>
-<p class="key">Dark labels show where each protection is applied. I tested them one at a time.</p></div>
+<p class="fine">The judge flagged {{after}} answers with post-filtering and {{before}} with pre-filtering. All were false alarms: no forbidden document reached the AI.</p>
 <a class="onward to" href="#answers">Retrieval</a></div>
 <footer>Bilal Irfan · <a href="https://bilalirfanportfolio.online" target="_blank" rel="noopener">Portfolio</a> · <a href="https://www.linkedin.com/in/bilalirfancontact" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/BilalIrfanContact/rbac-rag-bench" target="_blank" rel="noopener">GitHub</a></footer>
 </section>
@@ -748,15 +743,6 @@ function end(behavior=calm?'instant':'smooth'){go(LAST);scrollTo({top:$('#end').
 function park(){scrollTo({top:over<0?-1-over:above()+(over?length()+over:LAST&&length()*goal/LAST),behavior:'instant'});remember()}
 const remember=()=>history.replaceState({goal,over},'');
 
-/* ---- how it was tested: a string of beads from the middle of each step to the next, behind the steps ---- */
-function string(){
-  const setup=$(`#end [data-of=${page}] .setup`);if(!setup)return;
-  const o=setup.getBoundingClientRect(),at=[...setup.querySelectorAll('li')].map(e=>{const r=e.getBoundingClientRect();return[r.left+r.width/2-o.left,r.top+r.height/2-o.top]});
-  let html=`<radialGradient id="bead-${page}" cx=".35" cy=".3"><stop stop-color="#fffaee"/><stop offset=".5" stop-color="#ffecd0"/><stop offset="1" stop-color="#e2b088"/></radialGradient>`;
-  at.slice(1).forEach(([bx,by],k)=>{const [ax,ay]=at[k],n=Math.round(Math.hypot(bx-ax,by-ay)/11);for(let i=0;i<n;i++)html+=`<circle cx="${ax+(bx-ax)*i/n}" cy="${ay+(by-ay)*i/n}" r="4.6" fill="url(#bead-${page})"/>`});
-  setup.querySelector('svg').innerHTML=html;
-}
-
 /* ---- the pages ---- */
 function turnTo(name,at=0){
   page=name;PATH=PAGES[name];LAST=PATH.length-1;goal=clamp(at,0,LAST);over=0;view=PATH[goal];
@@ -884,7 +870,6 @@ function start(){
   addEventListener('scroll',()=>{scrolled();putAway()},{passive:true});
   let first=true;new ResizeObserver(()=>{if(first&&stage.clientWidth===W&&stage.clientHeight===H){first=false;return}first=false;resize();park()}).observe(stage);
   addEventListener('pointerdown',e=>{press=e.pointerType;putAway()});addEventListener('focusin',putAway);
-  const strung=new ResizeObserver(string);for(const e of document.querySelectorAll('.setup'))strung.observe(e); // also when its page opens
   swipes();wheels();keys();names();pages();
   new IntersectionObserver(e=>{seen=e[0].isIntersecting;if(seen&&over<0&&view===0&&!played)show(view,entrance(view))},{rootMargin:'-1px'}).observe(stage); // also when it is scrolled into sight from the summary
   const move=e=>{const r=stage.getBoundingClientRect(),px=e.clientX-r.left,py=e.clientY-r.top,t=e.timeStamp,d=Math.max(4,t-(ptr.at||t));if(e.target.closest('.name')){ptr.on=false;return}explain(null);if(e.pointerType==='mouse')stay=false;if(ptr.on){ptr.vx=ptr.vx*.4+.6*(px-ptr.x)/d*1000;ptr.vy=ptr.vy*.4+.6*(py-ptr.y)/d*1000}ptr.at=t;ptr.x=px;ptr.y=py;ptr.on=true};

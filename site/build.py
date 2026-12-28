@@ -31,6 +31,7 @@ from evidence import (
 from evidence import ROLES as WHO
 
 from ragbench.corpus import load_questions
+from ragbench.passages import TOP_K
 from ragbench.rbac import LABELS
 from ragbench.rbac import ROLES as MAY_OPEN
 from ragbench.runs import read_jsonl
@@ -269,11 +270,8 @@ def search_views(order: list[int]) -> list[dict]:
     return views
 
 
-def company_files() -> tuple[list[tuple[str, int]], list[dict]]:
-    """Who may open which files, with one bead for about 1,000 of them.
-
-    Returns the kinds of files with their beads, and for each person the share they may open.
-    """
+def file_counts() -> list[int]:
+    """How many files have each access label."""
     text = (SITE.parent / "docs" / "permissions.md").read_text()
     counts = [
         int(match[1].replace(",", ""))
@@ -284,6 +282,15 @@ def company_files() -> tuple[list[tuple[str, int]], list[dict]]:
     if (labels := SITE.parent / "data" / "doc_labels.npy").exists():
         real = np.bincount(np.load(labels), minlength=len(LABELS)).tolist()
         assert counts == real, f"docs/permissions.md says {counts}, the labels say {real}"
+    return counts
+
+
+def company_files() -> tuple[list[tuple[str, int]], list[dict]]:
+    """Who may open which files, with one bead for about 1,000 of them.
+
+    Returns the kinds of files with their beads, and for each person the share they may open.
+    """
+    counts = file_counts()
     exact = np.array(counts) / sum(counts) * 500
     beads = np.floor(exact).astype(int)
     beads[np.argsort(beads - exact)[: 500 - beads.sum()]] += 1  # the largest leftovers round up
@@ -418,6 +425,10 @@ def build() -> str:
     after, before = (int(leaked(way).sum()) for way in FILTERS)
     assert not secrets_shown(), "the summary says no secret document got past a filter"
     values = {
+        "questions": len(questions),
+        "documents": f"{sum(file_counts()):,}",
+        "top": TOP_K,
+        "points": CHANCE,
         "searches": len(SEARCHES),
         "ways": len(WAYS),
         "lesson": lesson,

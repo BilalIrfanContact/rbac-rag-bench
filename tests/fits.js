@@ -37,12 +37,13 @@ function whatDoesNotFit() {
   // How it was tested: the steps lie apart, with their words inside them.
   const lookAtSetup = name => {
     const say = what => problems.push(`${innerWidth}x${innerHeight} setup of ${name}: ${what}`);
-    const steps = [...document.querySelectorAll(`#end [data-of=${name}] li`)], places = steps.map(box);
+    const steps = [...document.querySelectorAll(`#end [data-of=${name}] :is(.path > li, h2, p:not(li p))`)], places = steps.map(box);
     steps.forEach((step, i) => {
-      if (places[i].width < 170) say(`step ${i} is only ${Math.round(places[i].width)} px wide`);
+      if (step.matches(".step") && places[i].width < 170) say(`step ${i} is only ${Math.round(places[i].width)} px wide`);
       if (places.some((p, j) => j > i && hit(places[i], p, 0))) say(`step ${i} is on top of another`);
       for (const e of step.children) if (box(e).right > places[i].right || box(e).bottom > places[i].bottom || e.scrollWidth > e.clientWidth + 1 && e.clientWidth > 1) say(`the words of step ${i} stick out`);
     });
+    for (const label of document.querySelectorAll(`#end [data-of=${name}] .way b`)) if (box(label).height > 32) say(`${label.textContent} is broken in two`);
     if (document.documentElement.scrollWidth > innerWidth) say("the page scrolls sideways");
     const signature = document.querySelector("#end footer"), sign = box(signature);
     if (sign.left < 0 || sign.right > innerWidth || sign.height > 50) say("the signature does not fit on its line");

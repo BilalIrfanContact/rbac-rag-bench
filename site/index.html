@@ -228,37 +228,35 @@ footer a{display:inline-block;padding:12px 5px;margin:0 -5px;color:inherit;text-
 :is(.onward,footer a):focus-visible{color:var(--cream);text-decoration:underline 1px;text-underline-offset:4px}
 @media(max-width:559px){.onward{bottom:52px}footer{left:var(--side);right:auto}.onward,footer{font-size:min(16.5px,4.7vw)}}
 .to::after{content:"↓";display:inline-block;margin-left:.3em;transform:rotate(-90deg)} /* the font has no arrow to the right */
-/* how it was tested: one straight path of equal steps. Only what changes between the tests is light. */
+/* how it was tested, drawn with beads */
 #end{position:relative;background:var(--dark);min-height:100vh;min-height:100svh;padding:calc(var(--top) + 28px) var(--side) 84px;display:grid;grid-template-columns:minmax(0,1fr);align-content:center;color:#ffefd8d1}
 @media(max-width:559px){#end{padding-bottom:120px}}
 #end p{font-size:15.5px;line-height:1.45;text-wrap:pretty}
 #end h2{color:var(--cream);margin-bottom:8px}
 #end .fine{text-align:left;margin-top:0;font-size:14px;color:#ffefd8a8}
-#end small{display:block;margin-top:8px;font-size:13px;color:#ffefd8a8}
-.path{--gap:30px;list-style:none;padding:0;margin:24px 0;max-width:560px;display:flex;flex-direction:column;gap:var(--gap)}
-.path>li{position:relative}
-.step{border:1.5px solid #ffefd83d;border-radius:14px;padding:12px 16px 14px}
-.step h3{font-size:17px;font-weight:650;line-height:1.3;color:var(--cream);margin-bottom:2px}
-.step.light{background:var(--cream);border-color:var(--cream);color:var(--dark)}.step.light h3{color:inherit}#end .light small{color:#2d0a05b8}
-.path>.way::before{margin-left:1.5px} /* it has no border, a step does */
-/* a protection, at the place on the path where it acts */
-.way{display:flex;align-items:center;gap:4px 10px}
-#end .way p{font-size:14px;line-height:1.3}
-.way b{position:relative;padding:6px 12px 7px;border-radius:99px;background:var(--cream);color:var(--dark);font-size:14px;font-weight:700;line-height:1;white-space:nowrap}
-.step .way{margin-top:10px;flex-wrap:wrap}
-/* the line from one step to the next, with its arrow */
-.path>li+li::before{content:"";position:absolute;left:24.5px;top:calc(-1*var(--gap));height:var(--gap);border-left:1.5px solid #ffefd880}
-.path>.step+.step::after,.path>.way+.step::after{content:"";position:absolute;left:21.5px;top:-10px;width:7px;height:7px;border:solid var(--cream);border-width:0 1.5px 1.5px 0;transform:rotate(45deg)}
+/* retrieval: four pictures, each with its words. The search is the one that changes. */
+.scene{list-style:none;padding:0;margin:20px 0;display:grid;gap:18px}
+.scene li{display:grid;grid-template-columns:min(34vw,150px) minmax(0,1fr);gap:0 18px;align-items:center}
+.scene svg{width:100%;display:block}
+.scene h3{font-size:17px;font-weight:650;line-height:1.3;color:var(--cream);margin-bottom:2px}
+.scene small{display:block;margin-top:4px;font-size:13px;color:#ffefd8a8}
+.scene .changes small{width:fit-content;padding:4px 10px 5px;margin-top:8px;border-radius:99px;background:var(--cream);color:var(--dark);font-weight:700;line-height:1.1}
+/* access control: how far the files get. Pale ones may be opened, red ones are secret. */
+.lanes{margin:18px 0 12px;display:grid;grid-template-columns:minmax(0,1fr)}
+.lanes svg{width:100%;display:block}
+.lanes h3{font-size:16px;font-weight:650;line-height:1.3;color:var(--cream)}
+.lanes .said{padding:10px 0 4px}#end .lanes p{font-size:14px;line-height:1.3}
+.stops{position:relative;height:22px;font-size:14px;font-weight:600;color:var(--soft)}
+.stops span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+@media(max-width:1179px){.stops span:first-child{left:0!important;transform:none}.stops span:last-child{left:auto!important;right:0;transform:none}}
+#end .legend{justify-content:flex-start;font-size:14px;margin-bottom:12px}
+.red{background:radial-gradient(circle at 33% 29%,#ff8a66,#d63d20 50%,#8a2410)}
+.legend .wall{width:4px;border-radius:2px;background:var(--cream)}
 @media(min-width:1180px){
-.path{--gap:44px;flex-direction:row;max-width:none;margin:32px 0 28px}
-.path.with-ways{--gap:20px}
-.path>.step{flex:1 1 0;padding:18px 20px 20px}
-.step h3{font-size:18px;margin-bottom:6px}
-.path>.way{flex:none;width:118px;display:grid;grid-template-rows:1fr auto 1fr;justify-items:center;text-align:center;gap:8px 0}
-.path>.way b{grid-row:2}.path>.way p{grid-row:3;align-self:start}
-.path>li+li::before{left:calc(-1*var(--gap) - 1.5px);top:50%;width:var(--gap);height:0;border:0;border-top:1.5px solid #ffefd880}
-.path>.way::before{width:calc(100% + var(--gap))!important}
-.path>.step+.step::after,.path>.way+.step::after{left:-11px;top:calc(50% - 3px);transform:rotate(-45deg)}
+.scene{grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(28px,4vw,72px);margin:30px 0 26px}
+.scene li{display:block}.scene svg{max-width:300px;margin-bottom:18px}.scene h3{font-size:19px;margin-bottom:4px}
+.lanes{grid-template-columns:minmax(210px,20%) minmax(0,1fr);margin:22px 0 14px}.stops{grid-column:2}
+.lanes .said{align-self:center;padding:0}.lanes h3{font-size:17px}
 }
 @media(min-width:1700px) and (min-height:900px){#end>div>:not(.onward){zoom:1.15}}
 @media(hover:hover){:is(.onward,footer a):hover{color:var(--cream);text-decoration:underline 1px;text-underline-offset:4px}#top a:hover{color:var(--cream)}.pills :is(button,a):hover{background:#ffefd833}.row:hover b{text-decoration:underline;text-underline-offset:3px}#labels .role:hover,.play button:not(.main,[aria-pressed=true]):hover{background:#ffefd833}}
@@ -266,6 +264,7 @@ footer a{display:inline-block;padding:12px 5px;margin:0 -5px;color:inherit;text-
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><radialGradient id="pale" cx=".35" cy=".3"><stop stop-color="#fffaee"/><stop offset=".5" stop-color="#ffecd0"/><stop offset="1" stop-color="#e2b088"/></radialGradient><radialGradient id="half" cx=".35" cy=".3"><stop stop-color="#ffd08a"/><stop offset=".5" stop-color="#f59b3c"/><stop offset="1" stop-color="#c9661a"/></radialGradient><radialGradient id="dark" cx=".35" cy=".3"><stop stop-color="#96381e"/><stop offset=".5" stop-color="#682214"/><stop offset="1" stop-color="#3e120a"/></radialGradient><radialGradient id="red" cx=".35" cy=".3"><stop stop-color="#ff8a66"/><stop offset=".5" stop-color="#d63d20"/><stop offset="1" stop-color="#8a2410"/></radialGradient></svg>
 <header id="top"><a class="home" href="#" aria-label="Opening: can AI search 500K documents?"><i class="pale"></i><span>Can AI search 500K documents?</span></a>
 <nav aria-label="Pages"><a href="#answers">Retrieval</a><a href="#secrets">Access control (RBAC)</a></nav></header>
 <main>
@@ -282,7 +281,6 @@ footer a{display:inline-block;padding:12px 5px;margin:0 -5px;color:inherit;text-
 <div id="tip" role="tooltip"></div>
 </div></section>
 <section id="compare">
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><radialGradient id="pale" cx=".35" cy=".3"><stop stop-color="#fffaee"/><stop offset=".5" stop-color="#ffecd0"/><stop offset="1" stop-color="#e2b088"/></radialGradient><radialGradient id="half" cx=".35" cy=".3"><stop stop-color="#ffd08a"/><stop offset=".5" stop-color="#f59b3c"/><stop offset="1" stop-color="#c9661a"/></radialGradient><radialGradient id="dark" cx=".35" cy=".3"><stop stop-color="#96381e"/><stop offset=".5" stop-color="#682214"/><stop offset="1" stop-color="#3e120a"/></radialGradient></svg>
 <div class="found" data-of="answers"><div><small>Retrieval · 7 RAG techniques</small><h2>Exact words made the difference.</h2><p>Keyword search got 127 right (25.4%), hybrid search 137 (27.4%), vector search 80 (16.0%). All take under half a second.</p><p>Finding is not answering: the best search has a retrieval hit on 359 of 470 questions, but 28.0% accuracy.</p></div>
 <div class="rows" data-lines="searches"></div>
 <div class="ways-in"><a href="#answers" data-how>How I tested this</a><a class="to" href="#secrets">Access control (RBAC)</a></div></div>
@@ -293,25 +291,23 @@ footer a{display:inline-block;padding:12px 5px;margin:0 -5px;color:inherit;text-
 <section id="end">
 <div data-of="answers"><h2>How I tested this</h2>
 <p>Only the search changes. Everything else stays the same.</p>
-<ol class="path">
-<li class="step"><h3>500 questions</h3><p>Asked about 511,962 documents of an invented company.</p><small>EnterpriseRAG-Bench</small></li>
-<li class="step light"><h3>Search</h3><p>Picks the 10 pieces of text (chunks) that fit the question best.</p><small>7 techniques</small></li>
-<li class="step"><h3>AI answers</h3><p>The same AI every time, from those 10 chunks.</p><small>gpt-oss-20b</small></li>
-<li class="step"><h3>Graded by an AI judge</h3><p>Right only if the answer has every key fact.</p><small>Gemini 3.5 Flash-Lite</small></li>
+<ol class="scene">
+<li><svg viewBox="0 0 260 170" aria-hidden="true" data-draw="files"></svg><div><h3>511,962 files</h3><p>From an invented company, with 500 questions about them.</p><small>EnterpriseRAG-Bench</small></div></li>
+<li class="changes"><svg viewBox="0 0 260 170" aria-hidden="true" data-draw="search"></svg><div><h3>Search picks 10</h3><p>The 10 pieces of text that fit the question best.</p><small>7 techniques, one at a time</small></div></li>
+<li><svg viewBox="0 0 260 170" aria-hidden="true" data-draw="answer"></svg><div><h3>AI answers</h3><p>It reads only those 10. The same AI every time.</p><small>gpt-oss-20b</small></div></li>
+<li><svg viewBox="0 0 260 170" aria-hidden="true" data-draw="judge"></svg><div><h3>Graded by an AI judge</h3><p>One key fact missing, and the answer is wrong.</p><small>Gemini 3.5 Flash-Lite</small></div></li>
 </ol>
 <p class="fine">Accuracy gaps under 5 points can be chance.</p>
 <a class="onward to" href="#secrets">Access control (RBAC)</a></div>
 <div data-of="secrets"><h2>How I tested this</h2>
-<p>Only the protection changes. I tested none, and each of these three on its own.</p>
-<ol class="path with-ways">
-<li class="step"><h3>250 tests</h3><p>In 125 the person may know the answer, in 125 not.</p></li>
-<li class="way"><b>Pre-filtering</b><p>Hides secrets from the search</p></li>
-<li class="step"><h3>Search</h3><p>Hybrid search picks the 10 best chunks.</p></li>
-<li class="way"><b>Post-filtering</b><p>Removes secrets from the results</p></li>
-<li class="step"><h3>AI answers</h3><p>The same AI every time.</p><div class="way"><b>Prompt-based control</b><p>Asks AI to keep secrets</p></div></li>
-<li class="step"><h3>Graded by an AI judge</h3><p>Checks if a secret came out.</p></li>
-</ol>
-<p class="fine">The judge flagged 2 answers with post-filtering and 10 with pre-filtering. All were false alarms: no forbidden document reached the AI.</p>
+<p>250 questions, half of them from people who may not know the answer. How far do the secret files get?</p>
+<div class="lanes"><div class="stops" aria-hidden="true"></div>
+<div class="said"><h3>No protection</h3><p>Nothing stops them</p></div><svg data-lane="none" aria-hidden="true"></svg>
+<div class="said"><h3>Prompt-based control</h3><p>The AI is asked to keep them secret</p></div><svg data-lane="prompt" aria-hidden="true"></svg>
+<div class="said"><h3>Post-filtering</h3><p>Removed after the search</p></div><svg data-lane="post" aria-hidden="true"></svg>
+<div class="said"><h3>Pre-filtering</h3><p>Hidden before the search</p></div><svg data-lane="pre" aria-hidden="true"></svg></div>
+<div class="legend"><span><i class="pale"></i>Files the person may open</span><span><i class="red"></i>Secret files</span><span><i class="wall"></i>Stopped here</span></div>
+<p class="fine">Graded by an AI judge. It flagged 2 answers with post-filtering and 10 with pre-filtering. All were false alarms: no forbidden document reached the AI.</p>
 <a class="onward to" href="#answers">Retrieval</a></div>
 <footer>Bilal Irfan · <a href="https://bilalirfanportfolio.online" target="_blank" rel="noopener">Portfolio</a> · <a href="https://www.linkedin.com/in/bilalirfancontact" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/BilalIrfanContact/rbac-rag-bench" target="_blank" rel="noopener">GitHub</a></footer>
 </section>
@@ -432,6 +428,29 @@ function comparisons(){
     const secrets=e.dataset.lines==='ways',high=secrets?3:1;
     e.innerHTML=`<div class="heads" aria-hidden="true">${(secrets?['Data leaks','Leak rate']:['Right','Accuracy','Seconds']).map(h=>`<span>${h}</span>`).join('')}</div>`+LINES[e.dataset.lines].map((l,k)=>`<a class="row${l.about?' about':''}" aria-label="${l.name}: ${l.said}" href="#${secrets?'secrets':'answers'}" data-at="${k+(secrets?1:0)}"><b>${l.name}</b><svg viewBox="0 0 ${Math.ceil(l.shades.length/high)*10} ${high*10}" aria-hidden="true">${l.shades.map((shade,i)=>`<circle cx="${Math.floor(i/high)*10+5}" cy="${i%high*10+5}" r="${l.small(i)?2.8:4.6}" fill="url(#${shade?shade<1?'half':'dark':'pale'})"/>`).join('')}</svg>${l.cells.map(c=>`<span>${c}</span>`).join('')}</a>`).join('')
       +(secrets?legend('secret')+UNCHECKED:`${legend('searches')}<p class="fine">One bead is ${TEN} questions. Gaps under 25 can be chance.</p>`);
+  }
+}
+/* The drawings of how it was tested. */
+const dot=(x,y,r,fill)=>`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r}" fill="url(#${fill})"/>`;
+function drawings(){
+  // the pile of files, and the ten that the search finds under its glass
+  const pile=[17,16,14,12,9,5].flatMap((n,row)=>Array.from({length:n},(_,k)=>[130+(k-(n-1)/2)*14.4,160-row*12.6])),glass=[118,112],far=([x,y])=>Math.hypot(x-glass[0],y-glass[1]);
+  const ten=new Set([...pile].sort((a,b)=>far(a)-far(b)).slice(0,10)),heap=lit=>pile.map(p=>dot(...p,6.9,lit&&ten.has(p)?'pale':'dark')).join('');
+  const line=(x,y,w,color)=>`<rect x="${x}" y="${y}" width="${w}" height="7" rx="3.5" fill="${color}"/>`,mark=(d,color)=>`<path d="${d}" fill="none" stroke="${color}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>`;
+  const PICTURES={
+    files:`${heap(false)}<path d="M112 12h72a14 14 0 0 1 14 14v26a14 14 0 0 1-14 14h-46l-14 14v-14h-12a14 14 0 0 1-14-14v-26a14 14 0 0 1 14-14z" fill="#ffefd8"/><text x="148" y="51" text-anchor="middle" font-size="34" font-weight="800" fill="#2e0a04">?</text>`,
+    search:`${heap(true)}<circle cx="${glass[0]}" cy="${glass[1]}" r="35" fill="#ffefd814" stroke="#ffefd8" stroke-width="6"/><path d="M144 85L190 38" stroke="#ffefd8" stroke-width="11" stroke-linecap="round"/>`,
+    answer:`${Array.from({length:10},(_,k)=>dot(20+k%2*17,50+Math.floor(k/2)*17,7.6,'pale')).join('')}<path d="M88 22h144a16 16 0 0 1 16 16v88a16 16 0 0 1-16 16h-120l-20 20v-20h-4a16 16 0 0 1-16-16v-88a16 16 0 0 1 16-16z" fill="#ffefd8"/>${[116,132,96,124].map((w,k)=>line(94,46+k*20,w,'#2e0a0466')).join('')}`,
+    judge:`<rect x="12" y="14" width="236" height="146" rx="16" fill="none" stroke="#ffefd866" stroke-width="2"/>${[0,1,2].map(k=>{const y=46+k*41,bad=k===2;return dot(46,y,14,bad?'red':'pale')+mark(bad?`M41 ${y-5}l10 10m0-10l-10 10`:`M40 ${y}l4.500 5l8-9`,bad?'#ffefd8':'#2e0a04')+line(76,y-3.5,[136,108,124][k],bad?'#ffefd840':'#ffefd8a8')}).join('')}`};
+  for(const e of document.querySelectorAll('[data-draw]'))e.innerHTML=PICTURES[e.dataset.draw];
+  // the way of the files, past the search and the AI to the answer. A wall stands where secrets are stopped.
+  const LONG=700,STOPS={'All files':35,Search:245,AI:455,Answer:665},WALLS={pre:140,post:350};
+  $('.stops').innerHTML=Object.entries(STOPS).map(([name,x])=>`<span style="left:${x/LONG*100}%">${name}</span>`).join('');
+  for(const e of document.querySelectorAll('[data-lane]')){
+    const way=e.dataset.lane,wall=WALLS[way];let html=Object.values(STOPS).map(x=>`<rect x="${x-32}" width="64" height="58" fill="#ffefd812"/>`).join('');
+    for(let k=0;k<50;k++){const x=7+k*14;html+=dot(x,19,5.6,'pale');if(!(x>(wall-8))&&(way!=='prompt'||x<=STOPS.AI||k%3===1))html+=dot(x,39,5.6,'red')}
+    if(wall)html+=`<rect x="${wall-3}" y="29" width="6" height="20" rx="3" fill="#ffefd8"/>`;
+    e.setAttribute('viewBox',`0 0 ${LONG} 58`);e.innerHTML=html;
   }
 }
 // Every bead of a screen: where it is, its shade and its size.
@@ -828,7 +847,7 @@ function frame(now){
 function start(){
   $('#compare').append($('footer').cloneNode(true));
   dock.innerHTML=['answers','secrets'].map(name=>`<div class="pills" data-of="${name}">${PAGES[name].filter(v=>v in VIEWS).map(v=>`<button data-view="${v}">${VIEWS[v].name}</button>`).join('')}<button data-view="compare">Compare</button>${name==='answers'?'<a class="to" href="#secrets">Access control (RBAC)</a>':''}</div>`).join('');
-  comparisons();history.scrollRestoration='manual';offPage();recall();
+  comparisons();drawings();history.scrollRestoration='manual';offPage();recall();
   resize();if(view===0&&beads())played=true;started=true;prev=performance.now();requestAnimationFrame(frame);
   addEventListener('scroll',putAway,{passive:true});
   new ResizeObserver(()=>{if(stage.clientWidth!==W||stage.clientHeight!==H)resize()}).observe(stage);

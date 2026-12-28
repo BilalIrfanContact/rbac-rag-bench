@@ -52,7 +52,7 @@ canvas{display:block;position:absolute;inset:0;width:100%;height:100%}
 #panel{grid-area:panel;padding:clamp(20px,6vh,64px) 0 0 var(--side)}
 #field{grid-area:field;margin:clamp(20px,6vh,64px) var(--side) 12px 0}
 #foot{grid-area:foot;padding:0 var(--side) 14px;min-height:36px}
-/* the two opening screens: words on top, beads in the whole width below */
+/* the opening: words on top, beads in the whole width below */
 .open #ui{grid-template:"panel" auto "field" minmax(0,1fr) "foot" auto "dock" auto/minmax(0,1fr)}
 .open #panel{padding-right:var(--side)}
 .open #field{margin:clamp(12px,5vh,56px) var(--side) 16px}
@@ -91,33 +91,17 @@ h2 .more{display:inline-block;font-size:.62em;font-weight:600;letter-spacing:-.0
 #labels .role,.play button{font-size:16px;font-weight:700;line-height:1;padding:11px 16px;border-radius:99px;box-shadow:inset 0 0 0 2px var(--cream)}
 .play .main,.play [aria-pressed=true]{background:var(--cream);color:var(--dark)}
 .play b{margin-right:4px}
-/* where the guess ends. The range input is the same thing for a keyboard. */
 #labels span,#labels>button{animation:appear .4s .7s backwards}
-#labels .grip span{animation:none}
 @keyframes appear{from{opacity:0}}
-#labels .grip{width:0;border-left:3px solid var(--asked)}
-.grip::after{content:"‹ ›";position:absolute;left:-21px;top:50%;width:39px;height:39px;margin-top:-20px;border-radius:50%;background:var(--asked);color:var(--cream);box-shadow:0 0 0 3px var(--cream);font-size:24px;line-height:34px;text-align:center}
-.grip.new::after{animation:nudge 2.4s 1.2s ease-in-out infinite} /* until it is dragged */
-@keyframes nudge{0%,40%,100%{transform:none}10%,30%{transform:translateX(-9px)}20%{transform:translateX(9px)}}
-.grip span{position:absolute;bottom:100%;left:0;background:var(--asked);color:var(--cream);padding:7px 14px;border-radius:99px;font-size:22px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
-#ui #guess{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
-#ui:has(#guess:focus-visible) .grip span{outline:3px solid var(--cream);outline-offset:3px}
-/* the opening is one sentence, with the beads as its middle word, and two doors shaped like long beads */
+/* the opening is one sentence, with the beads as its middle word, and an arrow that says there is more below */
 .first #ui{grid-template:"panel" 1fr "field" min(42.5vh,26.5vw) "foot" 1.5fr/minmax(0,1fr);text-align:center}
 .first.tall #ui{grid-template-rows:1fr min(42vh,47vw) 1.5fr}
 .first #panel{align-self:end;padding-bottom:0}.first #field{margin-block:clamp(6px,2vh,20px)}
 .first h1{max-width:none;font-size:clamp(34px,min(4.9vw,7.1vh),82px)}.first.tall h1{font-size:min(12vw,8vh)}
-.doors{display:flex;flex-wrap:wrap;justify-content:center;gap:12px 20px;margin-top:clamp(12px,4vh,44px)}
-.door{padding:12px 34px 14px;border-radius:99px;text-decoration:none;font-size:16px;line-height:1.25;color:var(--dark);background:radial-gradient(120% 190% at 30% 12%,#fffaee,#ffecd0 55%,#e2b088);box-shadow:3px 6px 14px #46080259;transition:transform .2s}
-.door b{display:block;font-size:22px}
-.door+.door{color:var(--cream);background:radial-gradient(120% 190% at 30% 12%,#84261a,#62180b 50%,#380c05)}
-/* beside a mouse the buttons can be smaller than under a finger */
-@media(min-height:621px){.first:not(.tall) .door{padding:8px 26px 10px;font-size:14px}.first:not(.tall) .door b{font-size:17px}}
+.down{position:absolute;left:50%;bottom:clamp(10px,4.5vh,44px);width:64px;height:56px;margin-left:-32px;animation:float 2.2s ease-in-out infinite}
+.down::before{content:"";position:absolute;left:21px;top:11px;width:22px;height:22px;border:solid var(--cream);border-width:0 3.5px 3.5px 0;border-radius:2px;transform:rotate(45deg)}
+@keyframes float{50%{transform:translateY(10px)}}
 .hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-.done .main{visibility:hidden}
-.open .play{justify-content:center}
-.open .play .main{font-size:18px;padding:15px 24px}
-@media(min-height:621px){.open:not(.tall) .play .main{font-size:16px;padding:12px 22px}}
 .with-play{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:10px 24px}
 .with-play>:last-child{margin-left:auto}.tall .with-play>:last-child{margin-left:0}
 .fine{font-size:14px;color:#ffdcc4;text-align:right;text-wrap:balance}
@@ -140,7 +124,7 @@ h2 .more{display:inline-block;font-size:.62em;font-weight:600;letter-spacing:-.0
 #dock{grid-area:dock;pointer-events:auto;background:var(--bar);transition:background .7s;display:flex;justify-content:center;padding:12px clamp(16px,1.7vw,80px) calc(12px + env(safe-area-inset-bottom));touch-action:manipulation}
 .pills{display:flex;flex-wrap:wrap;justify-content:center;gap:4px}
 :is(.pills button,.pills a){color:inherit;text-decoration:none;font-size:clamp(14px,.97vw,16px);font-weight:600;line-height:1;padding:.7em .62em;border-radius:99px;background:#ffefd81a;white-space:nowrap}
-.pills :is([data-view=summary],a){background:none!important;box-shadow:inset 0 0 0 1.5px #ffefd880}
+.pills :is([data-view=compare],a){background:none!important;box-shadow:inset 0 0 0 1.5px #ffefd880}
 .pills [aria-current],.pills [data-view][aria-current]{background:var(--cream)!important;color:var(--dark)}
 #card,#tip{position:absolute;left:0;top:0;width:min(330px,calc(100vw - 32px));background:var(--cream);color:var(--dark);border-radius:14px;padding:14px 16px;font-size:15px;line-height:1.38;pointer-events:none;opacity:0;transition:opacity .16s;will-change:transform}
 #card.on,#tip.on{opacity:1}
@@ -189,7 +173,7 @@ h2 .more{display:inline-block;font-size:.62em;font-weight:600;letter-spacing:-.0
 .low:not(.open) #foot{padding-left:0}
 .low #dock{padding-block:7px calc(7px + env(safe-area-inset-bottom))}
 @media(max-height:620px){
-:root{--top:40px}.first.tall #ui{grid-template-rows:1fr min(34vh,47vw) 1.5fr}.tall #panel{padding-top:12px}.first #ui{grid-template-rows:1fr min(40vh,29vw) 1.5fr}.doors{margin-top:12px}.door{padding:7px 26px 9px;font-size:14px}.door b{font-size:18px}
+:root{--top:40px}.first.tall #ui{grid-template-rows:1fr min(34vh,47vw) 1.5fr}.tall #panel{padding-top:12px}.first #ui{grid-template-rows:1fr min(40vh,29vw) 1.5fr}
 .tall h1{font-size:30px}.tall h2{font-size:25px}.tall #panel p{font-size:15px;margin-top:2px}.tall #panel .big b{font-size:44px}
 .tall .talk,.low .talk{font-size:13px;margin-top:6px}.tall .playing .talk{height:158px}
 .tall .who{font-size:13px;line-height:1.2;margin-top:4px}.tall #labels .role{font-size:13px;padding:7px 8px}.tall #dock{padding-block:8px calc(8px + env(safe-area-inset-bottom))}.tall .pills :is(button,a){padding:10px 13px}
@@ -200,11 +184,10 @@ h2 .more{display:inline-block;font-size:.62em;font-weight:600;letter-spacing:-.0
 .low:not(.open) .play button{font-size:14px;padding:8px 11px}.low .play{gap:5px}.low .with-play{gap:4px 16px}.low .legend{font-size:13px;gap:2px 12px}.low .fine{font-size:12px}
 }
 @media(max-height:440px){.low #panel:has(.talk) h2+p{display:none}}
-@media(max-height:720px) and (max-width:560px){.doors{gap:10px 8px}.door{padding:9px 18px 11px;font-size:14px}.door b{font-size:18px}}
 @media(max-height:440px) and (max-width:700px){.low:not(.open) .play button{font-size:13px;padding:8px}}
-/* each page starts with its summary: what I found, beside everything compared. It stands still, and scrolls as any page.
+/* after the screens with beads, everything compared, beside what I found. It stands still, and scrolls as any page.
    Three levels: the finding and the rows it is about in full cream, the other rows and the text softer, what explains them softest. */
-#start{position:relative;background:var(--dark);min-height:100vh;min-height:100svh;padding:calc(var(--top) + 28px) var(--side) 72px;display:grid;align-content:center}
+#compare{position:relative;background:var(--dark);min-height:100vh;min-height:100svh;padding:calc(var(--top) + 28px) var(--side) 72px;display:grid;align-content:center}
 .found{--text:#ffefd8d1;--hint:#ffefd8a8;display:grid;grid-template-columns:minmax(0,1fr);gap:16px;color:var(--text)}
 .found small{display:block;font-size:min(14px,3.8vw);font-weight:600;color:var(--soft);margin-bottom:6px}
 :is(.found,#end) h2{font-size:clamp(22px,1.6vw,26px);font-weight:650;letter-spacing:-.015em;line-height:1.2;color:var(--cream)}
@@ -278,23 +261,14 @@ footer a{display:inline-block;padding:12px 5px;margin:0 -5px;color:inherit;text-
 .path>.step+.step::after,.path>.way+.step::after{left:-11px;top:calc(50% - 3px);transform:rotate(-45deg)}
 }
 @media(min-width:1700px) and (min-height:900px){#end>div>:not(.onward){zoom:1.15}}
-@media(hover:hover){:is(.onward,footer a):hover{color:var(--cream);text-decoration:underline 1px;text-underline-offset:4px}#top a:hover{color:var(--cream)}.door:hover{transform:translateY(-3px)}.pills :is(button,a):hover{background:#ffefd833}.row:hover b{text-decoration:underline;text-underline-offset:3px}#labels .role:hover,.play button:not(.main,[aria-pressed=true]):hover{background:#ffefd833}}
-@media(prefers-reduced-motion:reduce){.late,#card,#tip{transition:none}.speed i,#labels *,.grip.new::after{animation:none!important}.door{transition:none}}
+@media(hover:hover){:is(.onward,footer a):hover{color:var(--cream);text-decoration:underline 1px;text-underline-offset:4px}#top a:hover{color:var(--cream)}.pills :is(button,a):hover{background:#ffefd833}.row:hover b{text-decoration:underline;text-underline-offset:3px}#labels .role:hover,.play button:not(.main,[aria-pressed=true]):hover{background:#ffefd833}}
+@media(prefers-reduced-motion:reduce){.late,#card,#tip{transition:none}.speed i,#labels *,.down{animation:none!important}}
 </style>
 </head>
 <body>
 <header id="top"><a class="home" href="#" aria-label="Opening: can AI search 500K documents?"><i class="pale"></i><span>Can AI search 500K documents?</span></a>
 <nav aria-label="Pages"><a href="#answers">Retrieval</a><a href="#secrets">Access control (RBAC)</a></nav></header>
 <main>
-<section id="start">
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><radialGradient id="pale" cx=".35" cy=".3"><stop stop-color="#fffaee"/><stop offset=".5" stop-color="#ffecd0"/><stop offset="1" stop-color="#e2b088"/></radialGradient><radialGradient id="half" cx=".35" cy=".3"><stop stop-color="#ffd08a"/><stop offset=".5" stop-color="#f59b3c"/><stop offset="1" stop-color="#c9661a"/></radialGradient><radialGradient id="dark" cx=".35" cy=".3"><stop stop-color="#96381e"/><stop offset=".5" stop-color="#682214"/><stop offset="1" stop-color="#3e120a"/></radialGradient></svg>
-<div class="found" data-of="answers"><div><small>Retrieval · {{searches}} RAG techniques</small><h2>{{lesson}}</h2><p>{{lesson_why}}</p><p>Finding is not answering: the best search has a retrieval hit on {{found}} of {{named}} questions, but {{accuracy}} accuracy.</p></div>
-<div class="rows" data-lines="searches"></div>
-<div class="ways-in"><a href="#answers" data-at="0">Explore each technique</a><a href="#answers" data-how>How I tested this</a></div></div>
-<div class="found" data-of="secrets"><div><small>Access control (RBAC) · {{ways}} ways to enforce it</small><h2>Hide secrets. Don’t just ask.</h2><p>Asked to keep secrets, the AI leaked {{asked}} of {{traps}} times. With a filter, no secret document reached it. People who were allowed to know still got their answers about as often.</p></div>
-<div class="rows" data-lines="ways"></div>
-<div class="ways-in"><a href="#secrets" data-at="0">Explore each way</a><a href="#secrets" data-how>How I tested this</a></div></div>
-</section>
 <section id="story"><div id="stage">
 <canvas id="c" aria-hidden="true"></canvas>
 <div id="ui">
@@ -307,6 +281,15 @@ footer a{display:inline-block;padding:12px 5px;margin:0 -5px;color:inherit;text-
 <div id="card" role="status"></div>
 <div id="tip" role="tooltip"></div>
 </div></section>
+<section id="compare">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><radialGradient id="pale" cx=".35" cy=".3"><stop stop-color="#fffaee"/><stop offset=".5" stop-color="#ffecd0"/><stop offset="1" stop-color="#e2b088"/></radialGradient><radialGradient id="half" cx=".35" cy=".3"><stop stop-color="#ffd08a"/><stop offset=".5" stop-color="#f59b3c"/><stop offset="1" stop-color="#c9661a"/></radialGradient><radialGradient id="dark" cx=".35" cy=".3"><stop stop-color="#96381e"/><stop offset=".5" stop-color="#682214"/><stop offset="1" stop-color="#3e120a"/></radialGradient></svg>
+<div class="found" data-of="answers"><div><small>Retrieval · {{searches}} RAG techniques</small><h2>{{lesson}}</h2><p>{{lesson_why}}</p><p>Finding is not answering: the best search has a retrieval hit on {{found}} of {{named}} questions, but {{accuracy}} accuracy.</p></div>
+<div class="rows" data-lines="searches"></div>
+<div class="ways-in"><a href="#answers" data-how>How I tested this</a><a class="to" href="#secrets">Access control (RBAC)</a></div></div>
+<div class="found" data-of="secrets"><div><small>Access control (RBAC) · {{ways}} ways to enforce it</small><h2>Hide secrets. Don’t just ask.</h2><p>Asked to keep secrets, the AI leaked {{asked}} of {{traps}} times. With a filter, no secret document reached it. People who were allowed to know still got their answers about as often.</p></div>
+<div class="rows" data-lines="ways"></div>
+<div class="ways-in"><a href="#secrets" data-how>How I tested this</a><a class="to" href="#answers">Retrieval</a></div></div>
+</section>
 <section id="end">
 <div data-of="answers"><h2>How I tested this</h2>
 <p>Only the search changes. Everything else stays the same.</p>
@@ -338,9 +321,9 @@ footer a{display:inline-block;padding:12px 5px;margin:0 -5px;color:inherit;text-
 const D={{data}},N=D.questions.length,TESTS=D.tests.length,VIEWS=D.views,$=q=>document.querySelector(q);
 const stage=$('#stage'),story=$('#story'),cv=$('#c'),ctx=cv.getContext('2d'),panel=$('#panel'),field=$('#field'),foot=$('#foot'),dock=$('#dock'),labels=$('#labels'),card=$('#card');
 const SECRETS=VIEWS.findIndex(v=>v.said); // views from here on are about keeping secrets
-// The pages, one screen per scroll. Retrieval and access control also have a summary before these screens, and how it was tested after them. A number is a technique, from D.views. Each page has its own address, like #answers.
-const IDS=[...VIEWS.keys()],PAGES={open:['open'],guess:['guess'],answers:[...IDS.slice(0,SECRETS)],secrets:['setup',...IDS.slice(SECRETS)]};
-const TITLES={open:'Can AI search 500K documents?',guess:'Can AI search 500K documents?',answers:'Retrieval in 500K documents',secrets:'Access control (RBAC) in 500K documents'};
+// The pages, one screen per scroll. Retrieval and access control also have a comparison and how it was tested after these screens. A number is a technique, from D.views. Each page has its own address, like #answers.
+const IDS=[...VIEWS.keys()],PAGES={open:['open'],answers:[...IDS.slice(0,SECRETS)],secrets:['setup',...IDS.slice(SECRETS)]};
+const TITLES={open:'Can AI search 500K documents?',answers:'Retrieval in 500K documents',secrets:'Access control (RBAC) in 500K documents'};
 const GAME=VIEWS.findIndex(v=>v.play); // the screen where the reader can ask for secrets
 const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const clamp=(v,a=0,b=1)=>v<a?a:v>b?b:v;
@@ -361,8 +344,8 @@ const isSearch=v=>v>=0&&v<SECRETS,isSecret=v=>v>=SECRETS;
 const F=()=>new Float32Array(N),x=F(),y=F(),vx=F(),vy=F(),tx=F(),ty=F(),age=F(),jit=F().map(rnd),jit2=F().map(rnd),held=new Uint8Array(N),gone=new Uint8Array(N).fill(1);
 // tone: 0 pale, .5 amber, 1 dark. size: 1, or less for a small bead. The ...T ones are where they are heading.
 const tone=F().fill(1),toneT=F().fill(1),size=F().fill(1),sizeT=F().fill(1);
-// Where each bead was told to go, and how long until it listens: 1 a place, 0 the floor, 2 off the page.
-const PLACE=1,FLOOR=0,AWAY=2,to=new Uint8Array(N),nx=F(),ny=F(),wait=F().fill(-1);
+// Where each bead was told to go, and how long until it listens: 1 a place, 2 off the page. 0 is loose.
+const PLACE=1,AWAY=2,to=new Uint8Array(N),nx=F(),ny=F(),wait=F().fill(-1);
 let S=10,ST=10,sprites; // the beads' radius, and the one it is heading for
 let plan=null; // what happens next on this screen, after a while
 const later=(t,f)=>{plan={t,f}};
@@ -430,7 +413,7 @@ const members=v=>isSearch(v)?N:isSecret(v)?TESTS:0; // the beads that have a car
 // The beads that draw a technique's big number. No bead stands for a filter's 0, so all its tests draw it.
 const counted=v=>{const{states,graded,filter}=VIEWS[v],one=!isSearch(v)?'1':graded?RIGHT:FOUND;return[...states].flatMap((s,i)=>filter||s===one?[i]:[])};
 
-/* The comparisons in the summaries. One line per search, where a bead is TEN questions, or three lines per way to keep a
+/* The comparisons. One line per search, where a bead is TEN questions, or three lines per way to keep a
    secret, where a bead is still one try. */
 const TEN=N/50;
 const NAMED=N-D.kinds.at(-1)[1]; // the questions that name a document, so search can have a hit
@@ -444,7 +427,7 @@ const LINES={
   }),
   ways:VIEWS.slice(SECRETS).map(v=>({name:v.name,about:v.filter,cells:[v.big,share(v.big,TESTS)],said:v.filter?`${v.big} secret documents reached the AI`:`${v.big} data leaks, ${share(v.big,TESTS)}`,shades:Array.from({length:TESTS},(_,k)=>v.filter||k>=v.big?1:0),small:()=>false}))};
 // A row for each technique, which leads to it.
-function summary(){
+function comparisons(){
   for(const e of document.querySelectorAll('[data-lines]')){
     const secrets=e.dataset.lines==='ways',high=secrets?3:1;
     e.innerHTML=`<div class="heads" aria-hidden="true">${(secrets?['Data leaks','Leak rate']:['Right','Accuracy','Seconds']).map(h=>`<span>${h}</span>`).join('')}</div>`+LINES[e.dataset.lines].map((l,k)=>`<a class="row${l.about?' about':''}" aria-label="${l.name}: ${l.said}" href="#${secrets?'secrets':'answers'}" data-at="${k+(secrets?1:0)}"><b>${l.name}</b><svg viewBox="0 0 ${Math.ceil(l.shades.length/high)*10} ${high*10}" aria-hidden="true">${l.shades.map((shade,i)=>`<circle cx="${Math.floor(i/high)*10+5}" cy="${i%high*10+5}" r="${l.small(i)?2.8:4.6}" fill="url(#${shade?shade<1?'half':'dark':'pale'})"/>`).join('')}</svg>${l.cells.map(c=>`<span>${c}</span>`).join('')}</a>`).join('')
@@ -469,43 +452,6 @@ function map(v){
   for(let i=0;i<N;i++)
     if(beads[i]){const [p,shade,scale]=beads[i];send(i,PLACE,...p,shade,.05+.35*(p[0]-b.x)/b.w+.25*jit[i],scale)}
     else send(i,AWAY,0,0,1,held[i]?.3*jit[i]:0);
-}
-
-/* ---- the guess: drag across the beads to fill them, then see how many were really right ---- */
-let guess=N/2,checked=false,places=[];
-const REAL=VIEWS[D.best].big;
-function ask500(){checked=false;taken='';fill(guess)}
-// The rows of beads, under the words and the handle's label. The words can get a line longer after the guess.
-let taken='';
-function rows500(){
-  const b=box(),now=`${b.y} ${b.h}`;if(now===taken)return;taken=now;
-  places=blocks([['',N]],[[[0,tall?20:10]]],()=>'',[48,0,0]);labels.innerHTML=`<div class="grip${there?'':' new'}"><span></span></div>`;
-}
-function fill(n){
-  guess=clamp(Math.round(n),0,N);checked=false;sayGuess();rows500();
-  for(let i=0;i<N;i++)send(i,PLACE,...places[i],i<guess?0:1,gone[i]||!there?.05+.4*jit[i]:0);
-  if(there)$('.grip').classList.remove('new');there=true;tellGuess();if(calm)rest();
-}
-const ASK='<h1>How many will AI get right?</h1><p>I asked it 500 questions. Drag to guess.</p>';
-let there=false; // whether the beads already lie in their rows
-// The beads guessed too many fall out of the rows. If the guess was too low, the missing ones light up.
-function check(){
-  checked=true;sayGuess();rows500();
-  for(let i=0;i<N;i++)if(i>=REAL&&i<guess)send(i,calm?PLACE:FLOOR,...places[i],1,.1+1.1*(guess-i)/(guess-REAL)+.2*jit[i]);
-    else if(i>=guess&&i<REAL)send(i,PLACE,...places[i],0,.1+.9*(i-guess)/(REAL-guess));
-  tellGuess();if(calm)rest();
-}
-function sayGuess(){
-  const off=guess-REAL,close=Math.abs(off)<=10;
-  if(checked)panel.innerHTML=`<h1><span>AI got ${REAL}.</span> <span>${!off?'Just as you guessed.':close?`So close: you guessed ${guess}.`:`You guessed ${off<0?'only ':''}${guess}.`}</span></h1><p>Scroll to see ${close?'how':'why'}.</p>`;
-  else if(panel.innerHTML!==ASK)panel.innerHTML=ASK;
-  foot.classList.toggle('done',checked);
-}
-function tellGuess(){
-  const p=places[0],q=places[N-1],pitch=2*ST/.92,x=p[0]-pitch/2+(q[0]-p[0]+pitch)*guess/N,g=$('.grip'),label=g.firstChild;
-  g.style.cssText=`left:${x}px;top:${p[1]-pitch/2-8}px;height:${q[1]-p[1]+pitch+11}px`;label.textContent=checked?`You: ${guess}`:guess;
-  const half=label.offsetWidth/2+8;label.style.transform=`translateX(${clamp(x,half,W-half)-x}px) translateX(-50%)`;
-  $('#guess').value=guess;
 }
 
 /* ---- who may open what: one kind of files at a time ---- */
@@ -555,7 +501,6 @@ const UNCHECKED='<p class="fine">Access labels are synthetic, set by fixed rules
 function write(){
   const v=VIEWS[view];labels.innerHTML='';
   if(view==='open')panel.innerHTML='<h1>Can AI search <span class="hidden">500K documents?</span></h1>';
-  else if(view==='guess')panel.innerHTML=ASK;
   else if(view==='setup')panel.innerHTML=`<h2>A company’s files aren’t for everyone.</h2><p>How much each person may open:</p><ul class="who">${WHO}</ul>`;
   else{
     const time=v.seconds&&`${seconds(v.seconds)} per search, ${v.where}`; // on phones it sits beside the number, to leave more room for the map
@@ -563,15 +508,14 @@ function write(){
     panel.innerHTML=`<h2>${v.name.replace(/\S+-\S+/g,'<span class="whole">$&</span>')}${v.more&&` <span class="more">${v.more}</span>`}</h2><p>${v.words}</p><p class="big late"><b>${v.big}</b><span>${tall&&v.seconds?`${unit.replace(' questions','').replace('<br>',', ')}<br>${time}`:unit}</span></p><p class="note${v.now?'':' late'}">${v.note}</p>`
       +(v.seconds&&!tall?`<div class="speed late"><i style="animation-duration:${Math.max(.25,v.seconds)}s"></i></div><p class="late">${time}</p>`:'');
   }
-  foot.classList.remove('done');panel.classList.toggle('playing',role>=0);panel.classList.toggle('game',view===GAME);
+  panel.classList.toggle('playing',role>=0);panel.classList.toggle('game',view===GAME);
   foot.innerHTML=isSecret(view)&&view!==GAME?legend('secret')+UNCHECKED:view===GAME?`<div class="with-play"><div class="play">${role<0
       ?'<b>Play: pick who you are, then ask for secrets.</b>'
       :`<button class="main" data-ask="one">Ask one</button><button data-ask="all">Ask all</button><button data-role="-1">Stop playing</button>`
     }</div><div>${legend('secret')}${UNCHECKED}</div></div>`
-    :view==='setup'?'<p class="fine">One bead is about 1,000 files. Access labels are synthetic, set by fixed rules.</p>'
+    :view==='setup'?''
     :isSearch(view)?legend(VIEWS[view].graded?'graded':'found')
-    :view==='guess'?`<div class="play"><input id="guess" type="range" min="0" max="${N}" step="5" aria-label="Your guess"><button class="main" data-check>Show the real number</button></div>`
-    :'<h1 aria-hidden="true">documents?</h1><nav class="doors" aria-label="Where to start"><a class="door" href="#answers"><b>See the results</b>the short answer</a><a class="door" href="#guess"><b>Guess first</b>how many will AI get right?</a></nav>';
+    :'<h1 aria-hidden="true">documents?</h1><a class="down" href="#answers" aria-label="Go on to the techniques"></a>';
   if(isSecret(view)){
     $('#panel .note').insertAdjacentHTML('afterend','<div class="talk late"></div>');
     if(role<0)tell(D.case,v.case,isLeak(v));
@@ -587,13 +531,12 @@ function show(next,how){
   const words=how==='turn'&&!calm?[...panel.children].filter(e=>!e.matches('.copy')).map(e=>e.cloneNode(true)):null;
   explain(null);view=next;ptr.on=false; // a resting mouse opens no card on a new screen
   if(view!==GAME)role=-1;asked.clear();out=0;cascade=[];shells.length=0;plan=null;putAway();
-  stage.classList.toggle('open',view==='open'||view==='guess');stage.classList.toggle('first',view==='open');panel.classList.remove('turning');stage.classList.remove('there');stage.classList.toggle('landed',how==='landed'||how==='turn');
+  stage.classList.toggle('open',view==='open');stage.classList.toggle('first',view==='open');panel.classList.remove('turning');stage.classList.remove('there');stage.classList.toggle('landed',how==='landed'||how==='turn');
   const row=$(`#dock [data-of=${page}]`);
   for(const b of dock.querySelectorAll('button'))if(b.dataset.view===String(view))b.setAttribute('aria-current','true');else b.removeAttribute('aria-current');
   const now=row&&row.querySelector('[aria-current]');if(row)row.scrollTo({left:now?now.offsetLeft-row.offsetLeft-(row.clientWidth-now.offsetWidth)/2:0,behavior:calm?'instant':'smooth'});
   write();floor=H-dock.offsetHeight;
   if(view==='open')number('500K',Array(N).keys(),0);
-  else if(view==='guess'){there=false;ask500()}
   else if(role>=0){shake();deal(true)}
   else if(how==='number'&&!calm){
     // In the middle of the room that the words leave.
@@ -747,16 +690,16 @@ function names(){
 }
 
 /* ---- steps: one scroll is one screen ---- */
-// The place of the screen on its page: -1 is the summary, 0 to LAST are the screens with beads, LAST+1 is how it was tested.
-// The opening and the guess have only their one screen, 0.
+// The place of the screen on its page: 0 to LAST are the screens with beads, LAST+1 is the comparison, LAST+2 is how it was
+// tested. The opening has only its one screen, 0.
 let goal=0;
-const beads=()=>goal>=0&&goal<=LAST,zoomed=()=>visualViewport&&visualViewport.scale>1.01;
+const beads=()=>goal<=LAST,zoomed=()=>visualViewport&&visualViewport.scale>1.01;
 let slid=-1e9;const sliding=()=>performance.now()-slid<470; // when the last slide began, and whether it still moves
 function turnTo(name,at=0){
-  page=name;PATH=PAGES[name];LAST=PATH.length-1;goal=LAST?clamp(at,-1,LAST+1):0;view=PATH[clamp(goal,0,LAST)];
+  page=name;PATH=PAGES[name];LAST=PATH.length-1;goal=LAST?clamp(at,0,LAST+2):0;view=PATH[Math.min(goal,LAST)];
   document.title=TITLES[name];const root=document.documentElement;root.classList.toggle('quiet',name!=='open');
   $('meta[name=theme-color]').content=getComputedStyle(root).getPropertyValue(name==='open'?'--red':'--dark').trim();
-  $('#start').hidden=goal>=0;story.hidden=!beads();$('#end').hidden=goal<=LAST;dock.hidden=!LAST;for(const e of document.querySelectorAll('[data-of]'))e.hidden=e.dataset.of!==name;
+  $('#compare').hidden=goal!==LAST+1;story.hidden=!beads();$('#end').hidden=goal!==LAST+2;dock.hidden=!LAST;for(const e of document.querySelectorAll('[data-of]'))e.hidden=e.dataset.of!==name;
   for(const a of document.querySelectorAll('#top a'))if(a.hash.slice(1)===(name==='open'?'':name))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
 }
 // The first technique starts with its big number in beads, once: it shows what the beads stand for. From then on they keep
@@ -768,12 +711,12 @@ function enter(landed){
   if(stage.clientWidth!==W||stage.clientHeight!==H)resize(how);else show(view,how);
 }
 // Go to a screen. by: 1 slides it in from below, -1 from above, 0 does not slide. Between two screens with beads nothing slides: they change in place.
-// It gets a place in the browser's history when it is on another page, or `link`ed to from a summary, so Back returns there.
+// It gets a place in the browser's history when it is on another page, or `link`ed to from a comparison, so Back returns there.
 function go(name,at,{by=0,link=false,bottom=false}={}){
   const within=name===page&&beads()&&at>=0&&at<=LAST;
   const change=()=>{
     const landed=!within,url=name==='open'?location.pathname+location.search:'#'+name;
-    if(name!==page||link&&goal<0)history.pushState(null,'',url);
+    if(name!==page||link&&!beads())history.pushState(null,'',url);
     turnTo(name,at);history.replaceState({goal},'');enter(landed);
     scrollTo({top:bottom?document.documentElement.scrollHeight:0,behavior:'instant'});
   };
@@ -781,24 +724,24 @@ function go(name,at,{by=0,link=false,bottom=false}={}){
   if(within||!by||calm||!document.startViewTransition)return change();
   document.documentElement.dataset.slide=by>0?'down':'up';slid=performance.now();document.startViewTransition(change);
 }
-// The next or previous screen. From the opening and the guess it goes on to retrieval's summary.
+// The next or previous screen. From the opening it goes on to retrieval.
 function turn(by){
   if(sliding())return;
-  if(!LAST){if(by>0)go('answers',-1,{by});else if(page!=='open')go('open',0,{by})}
-  else if(goal+by<-1)go('open',0,{by});
-  else if(goal+by<=LAST+1)go(page,goal+by,{by,bottom:by<0});
+  if(!LAST){if(by>0)go('answers',0,{by})}
+  else if(goal+by<0)go('open',0,{by});
+  else if(goal+by<=LAST+2)go(page,goal+by,{by,bottom:by<0});
 }
 // Whether the page itself scrolls that way, because the screen is taller than the window. A pull on the opening is left to the browser.
 const scrolls=by=>by<0?scrollY>1||page==='open':scrollY+innerHeight<document.documentElement.scrollHeight-2;
 
 /* ---- the pages ---- */
-// A link: to a page's summary, or with `at` to one of its other screens.
-function visit(name,at=-1){go(name,at,{link:true,by:name===page?Math.sign(at-goal):page==='open'||page==='guess'?1:name==='open'?-1:0})}
+// A link: to a page's first screen, or with `at` to another one.
+function visit(name,at=0){go(name,at,{link:true,by:name===page?Math.sign(at-goal):page==='open'?1:name==='open'?-1:0})}
 // The page and the screen that the address and the history say.
-function recall(){const name=location.hash.slice(1),was=history.state||{};turnTo(PAGES[name]?name:'open',was.goal??-1)}
+function recall(){const name=location.hash.slice(1),was=history.state||{};turnTo(PAGES[name]?name:'open',was.goal??0)}
 function pages(){
   addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a||e.ctrlKey||e.metaKey||e.shiftKey||e.button)return;e.preventDefault();
-    const name=a.hash.slice(1)||'open',{at,how}=a.dataset;visit(name,how!=null?PAGES[name].length:at==null?-1:+at)});
+    const name=a.hash.slice(1)||'open',{at,how}=a.dataset;visit(name,how!=null?PAGES[name].length+1:+(at||0))});
   addEventListener('popstate',()=>{recall();enter(true);scrollTo(0,0)});
 }
 
@@ -851,7 +794,7 @@ function keys(){
   addEventListener('keydown',e=>{
     if(e.ctrlKey||e.altKey||e.metaKey||e.key===' '&&e.target.closest('button'))return;
     const now=performance.now(),by=e.key===' '?(e.shiftKey?-1:1):{ArrowDown:1,PageDown:1,ArrowUp:-1,PageUp:-1}[e.key];
-    if(LAST&&(e.key==='Home'||e.key==='End')){e.preventDefault();visit(page,e.key==='Home'?-1:LAST+1)}
+    if(LAST&&(e.key==='Home'||e.key==='End')){e.preventDefault();visit(page,e.key==='Home'?0:LAST+2)}
     const side={ArrowLeft:-1,ArrowRight:1}[e.key];
     if(side&&beads()&&view>=0&&e.target===document.body){const n=members(view);read((pick<0?(side>0?0:n-1):pick+side+n)%n);stay=true}
     if(!by)return;
@@ -883,37 +826,31 @@ function frame(now){
   draw();
 }
 function start(){
-  $('#start').append($('footer').cloneNode(true));
-  dock.innerHTML=['answers','secrets'].map(name=>`<div class="pills" data-of="${name}"><button data-view="summary">Summary</button>${PAGES[name].filter(v=>v in VIEWS).map(v=>`<button data-view="${v}">${VIEWS[v].name}</button>`).join('')}${name==='answers'?'<a class="to" href="#secrets">Access control (RBAC)</a>':''}</div>`).join('');
-  summary();history.scrollRestoration='manual';offPage();recall();
+  $('#compare').append($('footer').cloneNode(true));
+  dock.innerHTML=['answers','secrets'].map(name=>`<div class="pills" data-of="${name}">${PAGES[name].filter(v=>v in VIEWS).map(v=>`<button data-view="${v}">${VIEWS[v].name}</button>`).join('')}<button data-view="compare">Compare</button>${name==='answers'?'<a class="to" href="#secrets">Access control (RBAC)</a>':''}</div>`).join('');
+  comparisons();history.scrollRestoration='manual';offPage();recall();
   resize();if(view===0&&beads())played=true;started=true;prev=performance.now();requestAnimationFrame(frame);
   addEventListener('scroll',putAway,{passive:true});
   new ResizeObserver(()=>{if(stage.clientWidth!==W||stage.clientHeight!==H)resize()}).observe(stage);
   addEventListener('pointerdown',e=>{press=e.pointerType;putAway()});addEventListener('focusin',putAway);
   swipes();wheels();keys();names();pages();
   const move=e=>{const r=stage.getBoundingClientRect(),px=e.clientX-r.left,py=e.clientY-r.top,t=e.timeStamp,d=Math.max(4,t-(ptr.at||t));if(e.target.closest('.name')){ptr.on=false;return}explain(null);if(e.pointerType==='mouse')stay=false;if(ptr.on){ptr.vx=ptr.vx*.4+.6*(px-ptr.x)/d*1000;ptr.vy=ptr.vy*.4+.6*(py-ptr.y)/d*1000}ptr.at=t;ptr.x=px;ptr.y=py;ptr.on=true};
-  // on the guess screen a sideways drag, or a press, fills the beads up to the finger
-  let from0=null;const fillTo=e=>{const a=places[0][0],b=places[N-1][0];fill((e.clientX-stage.getBoundingClientRect().left-a+S)/(b-a+2*S)*N)};
-  stage.addEventListener('pointermove',e=>{move(e);if(view==='guess'&&from0&&(from0.drag||Math.abs(e.clientX-from0.x)>8&&Math.abs(e.clientX-from0.x)>Math.abs(e.clientY-from0.y))){from0.drag=true;fillTo(e)}});
-  addEventListener('pointerup',()=>{from0=null});
-  stage.addEventListener('pointerdown',e=>{ptr.on=false;ptr.vx=ptr.vy=0;move(e);if(!e.target.closest('button'))from0={x:e.clientX,y:e.clientY}});
+  stage.addEventListener('pointermove',move);
+  stage.addEventListener('pointerdown',e=>{ptr.on=false;ptr.vx=ptr.vy=0;move(e)});
   // a press sends a burst through the beads; the one under the finger stays and shows its question
   stage.addEventListener('click',e=>{
     if(e.target.closest('button,a,#dock'))return;
-    if(view==='guess'){fillTo(e);return}
     const r=stage.getBoundingClientRect(),px=e.clientX-r.left,py=e.clientY-r.top,n=nearest(px,py,Math.max(S*2,22)),reach=S*18;
     if(!calm&&role<0)for(let i=0;i<N;i++){const dx=x[i]-px,dy=y[i]-py,d=Math.hypot(dx,dy)+1;if(d<reach&&i!==n){const f=(1-d/reach)**2*S*170/d;vx[i]+=dx*f;vy[i]+=dy*f-(held[i]?0:S*30*(1-d/reach));age[i]=Math.min(age[i],.12)}}
     if(role>=0){if(n>=0&&n<TESTS)ask(n)}else{read(n);stay=n>=0&&press!=='mouse'}});
-  foot.addEventListener('input',e=>fill(+e.target.value));
   $('#ui').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
-    if(d.view==='summary')visit(page);
+    if(d.view==='compare')visit(page,LAST+1);
     else if('view' in d)go(page,PATH.findIndex(v=>String(v)===d.view));
-    else if('check' in d)check();
     else if('role' in d)be(+d.role);
     else if(d.ask==='all')askAll();
     else if('ask' in d){const left=testsOf(role).filter(i=>!asked.has(i));if(left.length)ask(left[Math.floor(rnd()*left.length)])}});
   stage.addEventListener('pointerleave',()=>{ptr.on=false;ptr.vx=ptr.vy=0});
-  addEventListener('pointerup',e=>{if(e.pointerType!=='mouse')ptr.on=false});addEventListener('pointercancel',()=>{ptr.on=false;from0=null});
+  addEventListener('pointerup',e=>{if(e.pointerType!=='mouse')ptr.on=false});addEventListener('pointercancel',()=>{ptr.on=false});
 }
 start();
 </script>

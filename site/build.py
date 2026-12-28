@@ -414,7 +414,6 @@ def build() -> str:
         ],
         "tests": [shorten(texts[test["question_id"]]) for test in tests],
         "case": case_question(texts[CASE.split("__")[0]]),
-        "best": list(SEARCHES).index(BEST),
         "views": search_views(order) + secret_views(tests),
     }
     right = right_answers()

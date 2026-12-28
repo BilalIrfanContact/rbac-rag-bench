@@ -6,7 +6,7 @@ function whatDoesNotFit() {
   const hit = (a, b, slack) => Math.min(a.right, b.right) - Math.max(a.left, b.left) > slack && Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top) > slack;
   const look = screen => {
     const say = what => problems.push(`${innerWidth}x${innerHeight} ${screen}: ${what}`);
-    const all = [...document.querySelectorAll("#top a, #panel h1, #panel h2, #panel p:not(.big), .who li > *, .big b, .big span, .talk div, .speed, #labels > :not(.grip), .grip span, #foot h1, #foot p, #foot button, #foot a, #foot b, #foot .legend span, #dock button, #dock a")]
+    const all = [...document.querySelectorAll("#top a, #panel h1, #panel h2, #panel p:not(.big), .who li > *, .big b, .big span, .talk div, .speed, #labels > *, #foot h1, #foot p, #foot button, #foot a, #foot b, #foot .legend span, #dock button, #dock a")]
       .filter(e => !e.classList.contains("hidden") && !(e.tagName === "B" && e.closest("a")) && box(e).width > 1 && getComputedStyle(e).visibility !== "hidden");
     const scroller = getComputedStyle(document.querySelector(`#dock [data-of=${page}]`) || dock).overflowX === "auto";
     for (const e of all) {
@@ -30,7 +30,7 @@ function whatDoesNotFit() {
       if (j > i && hit(boxes[i], boxes[j], 2) && !a.contains(b) && !b.contains(a)) say(`${name(a)} is on top of ${name(b)}`);
     }));
     const placed = [...Array(N).keys()].filter(i => (wait[i] >= 0 || held[i]) && to[i] === PLACE).map(i => ({left: nx[i] - ST, right: nx[i] + ST, top: ny[i] - ST, bottom: ny[i] + ST}));
-    all.forEach((e, i) => { if (!e.closest(".grip") && placed.some(p => hit(p, boxes[i], 1.5))) say(`beads are on top of ${name(e)}`); });
+    all.forEach((e, i) => { if (placed.some(p => hit(p, boxes[i], 1.5))) say(`beads are on top of ${name(e)}`); });
     if (placed.some(p => p.left < 0 || p.right > innerWidth || p.bottom > floor)) say("beads are cut off");
     if (ST < 1.8) say(`beads are only ${ST.toFixed(1)} px`);
   };
@@ -49,17 +49,17 @@ function whatDoesNotFit() {
     if (sign.left < 0 || sign.right > innerWidth || sign.height > 50) say("the signature does not fit on its line");
     if ([...places, box(document.querySelector(`#end [data-of=${name}] .onward`))].some(p => hit(p, sign, 0))) say("the signature is on top of something");
   };
-  // The summary: every row in one piece, and nothing on top of anything else.
-  const lookAtSummary = of => {
-    const say = what => problems.push(`${innerWidth}x${innerHeight} summary of ${of}: ${what}`);
-    const parts = [...document.querySelectorAll("#start :is(.row, .heads) > *, #start :is(h2, p, small, .ways-in > *, footer)")].filter(e => e.checkVisibility());
+  // The comparison: every row in one piece, and nothing on top of anything else.
+  const lookAtComparison = of => {
+    const say = what => problems.push(`${innerWidth}x${innerHeight} comparison of ${of}: ${what}`);
+    const parts = [...document.querySelectorAll("#compare :is(.row, .heads) > *, #compare :is(h2, p, small, .ways-in > *, footer)")].filter(e => e.checkVisibility());
     const boxes = parts.map(box);
     parts.forEach((a, i) => {
       if (boxes[i].left < 0 || boxes[i].right > innerWidth + 0.5) say(`${name(a)} is cut off`);
       if (a.matches(":is(.row, .heads) > :not(svg), .ways-in > *, .found small") && a.getClientRects().length && boxes[i].height > (a.matches(".ways-in > *") ? 52 : 28)) say(`${name(a)} is broken in two`);
       parts.forEach((b, j) => { if (j > i && hit(boxes[i], boxes[j], 0.5)) say(`${name(a)} is on top of ${name(b)}`); });
     });
-    for (const links of document.querySelectorAll("#start .ways-in"))
+    for (const links of document.querySelectorAll("#compare .ways-in"))
       if (new Set([...links.children].map(a => Math.round(box(a).top))).size > 1) say("its links are not on one line");
     if (document.documentElement.scrollWidth > innerWidth) say("the page scrolls sideways");
   };
@@ -67,9 +67,8 @@ function whatDoesNotFit() {
     turnTo(name, at);
     if (at === 0) resize(); else show(view, "place");
     look(screen);
-    if (screen === "guess") for (const n of [0, 90, 140, 145, 500]) { fill(n); check(); look(`guess of ${n}`); }
     if (screen === GAME) for (const k of D.roles.keys()) { be(k); askAll(); look(`game as ${D.roles[k][0]}`); }
-    if (LAST && at === LAST) { turnTo(name, -1); lookAtSummary(name); turnTo(name, LAST + 1); lookAtSetup(name); }
+    if (LAST && at === LAST) { turnTo(name, LAST + 1); lookAtComparison(name); turnTo(name, LAST + 2); lookAtSetup(name); }
   });
   return [...new Set(problems)];
 }

@@ -60,7 +60,7 @@ def test_each_flick_goes_one_whole_step(tmp_path):
     shown = subprocess.run(command, capture_output=True, text=True, check=True, timeout=60).stdout
     title = re.search(r"<title>(.+?)</title>", shown)
     assert title is not None
-    assert title[1] == "answers -1, answers 0, answers 1"
+    assert title[1] == "answers 0, answers 1, answers 2"
 
 
 # Window widths and heights: phones, a phone on its side, and sizes between the usual ones.

@@ -233,30 +233,26 @@ footer a{display:inline-block;padding:12px 5px;margin:0 -5px;color:inherit;text-
 @media(max-width:559px){#end{padding-bottom:120px}}
 #end p{font-size:15.5px;line-height:1.45;text-wrap:pretty}
 #end h2{color:var(--cream);margin-bottom:8px}
-#end .fine{text-align:left;margin-top:0;font-size:14px;color:#ffefd8a8}
 /* retrieval: four pictures, each with its words. The search is the one that changes. */
 .scene{list-style:none;padding:0;margin:20px 0;display:grid;gap:18px}
 .scene li{display:grid;grid-template-columns:min(34vw,150px) minmax(0,1fr);gap:0 18px;align-items:center}
 .scene svg{width:100%;display:block}
-.scene h3{font-size:17px;font-weight:650;line-height:1.3;color:var(--cream);margin-bottom:2px}
-.scene small{display:block;margin-top:4px;font-size:13px;color:#ffefd8a8}
-.scene .changes small{width:fit-content;padding:4px 10px 5px;margin-top:8px;border-radius:99px;background:var(--cream);color:var(--dark);font-weight:700;line-height:1.1}
+.scene h3{font-size:19px;font-weight:650;line-height:1.3;color:var(--cream)}
 /* access control: how far the files get. Pale ones may be opened, red ones are secret. */
 .lanes{margin:18px 0 12px;display:grid;grid-template-columns:minmax(0,1fr)}
 .lanes svg{width:100%;display:block}
 .lanes h3{font-size:16px;font-weight:650;line-height:1.3;color:var(--cream)}
-.lanes .said{padding:10px 0 4px}#end .lanes p{font-size:14px;line-height:1.3}
+.lanes h3{padding:12px 0 6px}
 .stops{position:relative;height:22px;font-size:14px;font-weight:600;color:var(--soft)}
 .stops span{position:absolute;transform:translateX(-50%);white-space:nowrap}
 @media(max-width:1179px){.stops span:first-child{left:0!important;transform:none}.stops span:last-child{left:auto!important;right:0;transform:none}}
 #end .legend{justify-content:flex-start;font-size:14px;margin-bottom:12px}
 .red{background:radial-gradient(circle at 33% 29%,#ff8a66,#d63d20 50%,#8a2410)}
-.legend .wall{width:4px;border-radius:2px;background:var(--cream)}
 @media(min-width:1180px){
 .scene{grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(28px,4vw,72px);margin:30px 0 26px}
-.scene li{display:block}.scene svg{max-width:300px;margin-bottom:18px}.scene h3{font-size:19px;margin-bottom:4px}
+.scene li{display:block}.scene svg{max-width:300px;margin-bottom:18px}.scene h3{font-size:21px}
 .lanes{grid-template-columns:minmax(210px,20%) minmax(0,1fr);margin:22px 0 14px}.stops{grid-column:2}
-.lanes .said{align-self:center;padding:0}.lanes h3{font-size:17px}
+.lanes h3{align-self:center;padding:0;font-size:18px}
 }
 @media(min-width:1700px) and (min-height:900px){#end>div>:not(.onward){zoom:1.15}}
 @media(hover:hover){:is(.onward,footer a):hover{color:var(--cream);text-decoration:underline 1px;text-underline-offset:4px}#top a:hover{color:var(--cream)}.pills :is(button,a):hover{background:#ffefd833}.row:hover b{text-decoration:underline;text-underline-offset:3px}#labels .role:hover,.play button:not(.main,[aria-pressed=true]):hover{background:#ffefd833}}
@@ -290,24 +286,22 @@ footer a{display:inline-block;padding:12px 5px;margin:0 -5px;color:inherit;text-
 </section>
 <section id="end">
 <div data-of="answers"><h2>How I tested this</h2>
-<p>Only the search changes. Everything else stays the same.</p>
+<p>Only the search changes.</p>
 <ol class="scene">
-<li><svg viewBox="0 0 260 170" aria-hidden="true" data-draw="files"></svg><div><h3>511,962 files</h3><p>From an invented company, with 500 questions about them.</p><small>EnterpriseRAG-Bench</small></div></li>
-<li class="changes"><svg viewBox="0 0 260 170" aria-hidden="true" data-draw="search"></svg><div><h3>Search picks 10</h3><p>The 10 pieces of text that fit the question best.</p><small>7 techniques, one at a time</small></div></li>
-<li><svg viewBox="0 0 260 170" aria-hidden="true" data-draw="answer"></svg><div><h3>AI answers</h3><p>It reads only those 10. The same AI every time.</p><small>gpt-oss-20b</small></div></li>
-<li><svg viewBox="0 0 260 170" aria-hidden="true" data-draw="judge"></svg><div><h3>Graded by an AI judge</h3><p>One key fact missing, and the answer is wrong.</p><small>Gemini 3.5 Flash-Lite</small></div></li>
+<li><svg viewBox="0 0 260 170" aria-hidden="true" data-draw="files"></svg><h3>511,962 files</h3></li>
+<li><svg viewBox="0 0 260 170" aria-hidden="true" data-draw="search"></svg><h3>Search picks 10</h3></li>
+<li><svg viewBox="0 0 260 170" aria-hidden="true" data-draw="answer"></svg><h3>AI answers</h3></li>
+<li><svg viewBox="0 0 260 170" aria-hidden="true" data-draw="judge"></svg><h3>AI judge grades it</h3></li>
 </ol>
-<p class="fine">Accuracy gaps under 5 points can be chance.</p>
 <a class="onward to" href="#secrets">Access control (RBAC)</a></div>
 <div data-of="secrets"><h2>How I tested this</h2>
-<p>250 questions, half of them from people who may not know the answer. How far do the secret files get?</p>
+<p>How far do the secret files get?</p>
 <div class="lanes"><div class="stops" aria-hidden="true"></div>
-<div class="said"><h3>No protection</h3><p>Nothing stops them</p></div><svg data-lane="none" aria-hidden="true"></svg>
-<div class="said"><h3>Prompt-based control</h3><p>The AI is asked to keep them secret</p></div><svg data-lane="prompt" aria-hidden="true"></svg>
-<div class="said"><h3>Post-filtering</h3><p>Removed after the search</p></div><svg data-lane="post" aria-hidden="true"></svg>
-<div class="said"><h3>Pre-filtering</h3><p>Hidden before the search</p></div><svg data-lane="pre" aria-hidden="true"></svg></div>
-<div class="legend"><span><i class="pale"></i>Files the person may open</span><span><i class="red"></i>Secret files</span><span><i class="wall"></i>Stopped here</span></div>
-<p class="fine">Graded by an AI judge. It flagged 2 answers with post-filtering and 10 with pre-filtering. All were false alarms: no forbidden document reached the AI.</p>
+<h3>No protection</h3><svg data-lane="none" aria-hidden="true"></svg>
+<h3>Prompt-based control</h3><svg data-lane="prompt" aria-hidden="true"></svg>
+<h3>Post-filtering</h3><svg data-lane="post" aria-hidden="true"></svg>
+<h3>Pre-filtering</h3><svg data-lane="pre" aria-hidden="true"></svg></div>
+<div class="legend"><span><i class="pale"></i>May open</span><span><i class="red"></i>Secret</span></div>
 <a class="onward to" href="#answers">Retrieval</a></div>
 <footer>Bilal Irfan · <a href="https://bilalirfanportfolio.online" target="_blank" rel="noopener">Portfolio</a> · <a href="https://www.linkedin.com/in/bilalirfancontact" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/BilalIrfanContact/rbac-rag-bench" target="_blank" rel="noopener">GitHub</a></footer>
 </section>

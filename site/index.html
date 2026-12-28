@@ -29,7 +29,7 @@ body{overflow-x:clip}
 button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;touch-action:manipulation}
 :focus-visible{outline:3px solid var(--cream);outline-offset:3px}
 /* One screen is on the page at a time. A scroll slides the next one in, under the bar and the menu, which stay.
-   From one screen with beads to the next nothing slides: the beads and the words tumble to their new places. */
+   From one screen with beads to the next nothing moves: the beads and the words change colour, in one wave from left to right. */
 #top{view-transition-name:top}#dock{view-transition-name:dock}
 ::view-transition{pointer-events:none}
 ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation-duration:.45s;animation-timing-function:cubic-bezier(.25,.75,.25,1)}
@@ -116,11 +116,11 @@ h2 .more{display:inline-block;font-size:.62em;font-weight:600;letter-spacing:-.0
 .fine{font-size:14px;color:#ffdcc4;text-align:right;text-wrap:balance}
 .late{opacity:0;transition:opacity .5s}
 .there .late{opacity:1}
-.landed .late{transition:none}.landed #labels>*{animation:none!important} /* a screen that slides or tumbles in is complete */
-/* the words in flight: copies on top of the real ones, which show again once the copies have landed */
-#panel{position:relative}.fly{position:absolute;inset:0;padding:inherit;pointer-events:none}
-#panel.flying>:not(.fly,.speed),.fly .speed{opacity:0;transition:none}
-.fly i.unit{display:inline-block;font-style:normal}.fly .word{white-space:nowrap}
+.landed .late{transition:none}.landed #labels>*{animation:none!important} /* complete at once, except from the big number to the map */
+/* the words while they change: copies of the old and the new on top of the real ones, which show again after it */
+#panel{position:relative}.copy{position:absolute;inset:0;padding:inherit;pointer-events:none}
+#panel.turning>:not(.copy,.speed),.copy .speed{opacity:0;transition:none}
+.copy i{display:inline-block;font-style:normal}.copy .word{white-space:nowrap}
 #labels{position:absolute;inset:calc(-1*var(--top)) 0 0} /* the whole stage, like the beads */
 #labels>*{position:absolute;font-size:15px;line-height:1.15;font-weight:700;white-space:nowrap}
 .legend{display:flex;flex-wrap:wrap;gap:4px 22px;justify-content:flex-end;font-size:15px}
@@ -374,8 +374,8 @@ function listen(i){
   }else if(to[i]!==held[i]){held[i]=to[i];age[i]=0;if(!held[i]){vx[i]+=S*18*(jit2[i]-.5);vy[i]-=S*8*jit[i]}}
   tx[i]=nx[i];ty[i]=ny[i];
 }
-// Let go of every bead with a jolt, so all of them tumble before they find their places. They leap the way the reader scrolls.
-function shake(by=1){if(calm)return;for(let i=0;i<N;i++)if(!gone[i]){held[i]=0;vx[i]+=S*60*(rnd()-.5);vy[i]-=by*S*(10+50*rnd())}}
+// Let go of every bead with a jolt, so all of them tumble before they find their places.
+function shake(){if(calm)return;for(let i=0;i<N;i++)if(!gone[i]){held[i]=0;vx[i]+=S*60*(rnd()-.5);vy[i]-=S*(10+50*rnd())}}
 
 /* Where beads go. The free part of the screen is #field. */
 const box=()=>{const f=field.getBoundingClientRect(),s=stage.getBoundingClientRect();return{x:f.left-s.left,y:f.top-s.top,w:f.width,h:f.height}};
@@ -458,11 +458,11 @@ function arrange(v){
     :blocks(D.roles,tall?[[[0,8],[1,8],[2,8],[3,8]]]:[[[0,4],[1,4]],[[2,4],[3,4]]],v===GAME?g=>`class="role" data-role="${g}"`:()=>'',small?[30,7,16]:[38,10,28]); // the same places on all four
   return at.map((p,i)=>[p,shadeOf(v,i),VIEWS[v].states[i]===NO_DOCUMENT?.6:1]);
 }
-function map(v,wait=.05){
+function map(v){
   stage.classList.add('there');
   const beads=arrange(v),b=box();
   for(let i=0;i<N;i++)
-    if(beads[i]){const [p,shade,scale]=beads[i];send(i,PLACE,...p,shade,wait+.35*(p[0]-b.x)/b.w+.25*jit[i],scale)}
+    if(beads[i]){const [p,shade,scale]=beads[i];send(i,PLACE,...p,shade,.05+.35*(p[0]-b.x)/b.w+.25*jit[i],scale)}
     else send(i,AWAY,0,0,1,held[i]?.3*jit[i]:0);
 }
 
@@ -583,13 +583,13 @@ function write(){
 }
 
 /* ---- going to a screen ---- */
-// how: "number" (the big number first, then the map), "tumble" (the beads and the words leap to
-// their new places, by: 1 up or -1 down), "place" (straight to the map) or "landed" (there already).
-function show(next,how,by=1){
-  const words=how==='tumble'&&!calm?[...panel.children].filter(e=>!e.matches('.fly')).map(e=>e.cloneNode(true)):null;
+// how: "number" (the big number first, then the map), "turn" (straight to the map, and the words
+// change with the beads), "place" (straight to the map) or "landed" (there already).
+function show(next,how){
+  const words=how==='turn'&&!calm?[...panel.children].filter(e=>!e.matches('.copy')).map(e=>e.cloneNode(true)):null;
   explain(null);view=next;ptr.on=false; // a resting mouse opens no card on a new screen
   if(view!==GAME)role=-1;asked.clear();out=0;cascade=[];shells.length=0;plan=null;putAway();
-  stage.classList.toggle('open',view==='open'||view==='guess');stage.classList.toggle('first',view==='open');panel.classList.remove('flying');stage.classList.remove('there');stage.classList.toggle('landed',how==='landed'||how==='tumble');
+  stage.classList.toggle('open',view==='open'||view==='guess');stage.classList.toggle('first',view==='open');panel.classList.remove('turning');stage.classList.remove('there');stage.classList.toggle('landed',how==='landed'||how==='turn');
   const row=$(`#dock [data-of=${page}]`);
   for(const b of dock.querySelectorAll('button'))if(b.dataset.view===String(view))b.setAttribute('aria-current','true');else b.removeAttribute('aria-current');
   const now=row&&row.querySelector('[aria-current]');if(row)row.scrollTo({left:now?now.offsetLeft-row.offsetLeft-(row.clientWidth-now.offsetWidth)/2:0,behavior:calm?'instant':'smooth'});
@@ -604,27 +604,27 @@ function show(next,how,by=1){
     number(String(VIEWS[view].big),who,shadeOf(view,who.values().next().value),b,tall?Math.min(.3*H,.6*b.w):Math.min(.465*H,.37*b.w));
     for(let i=0;i<N;i++)if(!who.has(i))send(i,AWAY,0,0,1,held[i]?.35*jit[i]:0);
     later(1.4,()=>map(view));
-  }else if(words){shake(by);map(view,.2);tumble(words,by)}
-  else map(view);
+  }else{map(view);if(words)turnWords(words)}
   if(calm||how==='landed')rest();
 }
 
-/* ---- the words tumble like the beads: names and numbers by the letter, the rest by the word ---- */
-function tumble(old,by){
-  const layer=parts=>{const f=document.createElement('div');f.className='fly';f.ariaHidden='true';f.append(...parts);return f};
-  const out=layer(old),into=layer([...panel.children].map(e=>e.cloneNode(true)));panel.append(out,into);panel.classList.add('flying');
-  const unit=(text,cls='unit')=>{const i=document.createElement('i');i.className=cls;i.append(text);return i};
-  const split=f=>{
-    const texts=[],walk=document.createTreeWalker(f,NodeFilter.SHOW_TEXT);while(walk.nextNode())if(!walk.currentNode.parentElement.closest('.talk'))texts.push(walk.currentNode);
-    for(const t of texts){const letters=t.parentElement.closest('h2,.big b');
-      t.replaceWith(...t.data.split(/(\s+)/).filter(Boolean).map(w=>!w.trim()?w:letters?unit(document.createRange().createContextualFragment([...w].map(c=>`<i class="unit">${c}</i>`).join('')),'unit word'):unit(w)))}
-    return[...f.querySelectorAll('.unit:not(.word),.talk div')];
+/* ---- the words change like the beads: in place, from left to right, through amber. Names and numbers by the letter, the rest by the word ---- */
+function turnWords(old){
+  const copy=parts=>{const c=document.createElement('div');c.className='copy';c.ariaHidden='true';c.append(...parts);return c};
+  const before=copy(old),after=copy([...panel.children].map(e=>e.cloneNode(true)));panel.append(before,after);panel.classList.add('turning');
+  const wrap=(content,cls)=>{const i=document.createElement('i');i.className=cls;i.append(...content);return i};
+  const split=c=>{
+    const texts=[],walk=document.createTreeWalker(c,NodeFilter.SHOW_TEXT);while(walk.nextNode())if(!walk.currentNode.parentElement.closest('.talk'))texts.push(walk.currentNode);
+    for(const t of texts){const byLetter=t.parentElement.closest('h2,.big b');
+      t.replaceWith(...t.data.split(/(\s+)/).filter(Boolean).map(w=>!w.trim()?w:byLetter?wrap([...w].map(l=>wrap([l],'unit')),'word'):wrap([w],'unit')))}
+    return[...c.querySelectorAll('.unit,.talk div')];
   };
-  const wide=panel.offsetWidth,away=(way,far)=>({transform:`translate(${(rnd()-.5)*140}px,${way*(far+far*rnd())}px) rotate(${(rnd()-.5)*110}deg)`,opacity:0});
-  const outs=split(out),ins=split(into),left=[...outs,...ins].map(e=>e.getBoundingClientRect().left/wide); // all measured before anything moves
-  outs.forEach((e,k)=>e.animate([{},away(-by,70)],{duration:250,delay:70*left[k],easing:'cubic-bezier(.4,0,.9,.6)',fill:'both'}));
-  ins.forEach((e,k)=>e.animate([away(by,90),{transform:'none',opacity:1}],{duration:520,delay:250+180*left[outs.length+k]+90*rnd(),easing:'cubic-bezier(.2,1.25,.4,1)',fill:'both'}));
-  setTimeout(()=>{if(into.isConnected){out.remove();into.remove();panel.classList.remove('flying')}},1060);
+  const wide=panel.offsetWidth,units=[[split(before),[1,.75,0],0],[split(after),[0,.75,1],170]];
+  const place=units.map(([es])=>es.map(e=>e.getBoundingClientRect().left/wide)); // all measured before anything changes
+  units.forEach(([es,seen,start],u)=>es.forEach((e,k)=>{
+    const amber=e.matches('.unit')?{color:'#f59b3c'}:{};
+    e.animate([{opacity:seen[0]},{opacity:seen[1],...amber,offset:.45},{opacity:seen[2]}],{duration:u?380:240,delay:50+start+350*place[u][k]+80*rnd(),fill:'both'})}));
+  setTimeout(()=>{if(after.isConnected){before.remove();after.remove();panel.classList.remove('turning')}},1040);
 }
 
 /* ---- drawing ---- */
@@ -761,22 +761,22 @@ function turnTo(name,at=0){
   $('#start').hidden=goal>=0;story.hidden=!beads();$('#end').hidden=goal<=LAST;dock.hidden=!LAST;for(const e of document.querySelectorAll('[data-of]'))e.hidden=e.dataset.of!==name;
   for(const a of document.querySelectorAll('#top a'))if(a.hash.slice(1)===(name==='open'?'':name))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
 }
-// The first technique starts with its big number in beads, once: it shows what the beads stand for. From then on they
-// tumble from one technique to the next.
+// The first technique starts with its big number in beads, once: it shows what the beads stand for. From then on they keep
+// their places from one technique to the next, and only the ones with another result change colour.
 let played=false;
-function enter(landed,by){
+function enter(landed){
   if(!beads())return;
-  let how=landed?'landed':'tumble';if(view===0&&!played){played=true;how='number';if(landed)offPage()}
-  if(stage.clientWidth!==W||stage.clientHeight!==H)resize(how);else show(view,how,by);
+  let how=landed?'landed':'turn';if(view===0&&!played){played=true;how='number';if(landed)offPage()}
+  if(stage.clientWidth!==W||stage.clientHeight!==H)resize(how);else show(view,how);
 }
-// Go to a screen. by: 1 slides it in from below, -1 from above, 0 does not slide. Between two screens with beads, they tumble.
+// Go to a screen. by: 1 slides it in from below, -1 from above, 0 does not slide. Between two screens with beads nothing slides: they change in place.
 // It gets a place in the browser's history when it is on another page, or `link`ed to from a summary, so Back returns there.
 function go(name,at,{by=0,link=false,bottom=false}={}){
-  const within=name===page&&beads()&&at>=0&&at<=LAST,way=Math.sign(at-goal)||1;
+  const within=name===page&&beads()&&at>=0&&at<=LAST;
   const change=()=>{
     const landed=!within,url=name==='open'?location.pathname+location.search:'#'+name;
     if(name!==page||link&&goal<0)history.pushState(null,'',url);
-    turnTo(name,at);history.replaceState({goal},'');enter(landed,way);
+    turnTo(name,at);history.replaceState({goal},'');enter(landed);
     scrollTo({top:bottom?document.documentElement.scrollHeight:0,behavior:'instant'});
   };
   if(within&&by)slid=performance.now();

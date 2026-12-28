@@ -6,7 +6,7 @@ function whatDoesNotFit() {
   const hit = (a, b, slack) => Math.min(a.right, b.right) - Math.max(a.left, b.left) > slack && Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top) > slack;
   const look = screen => {
     const say = what => problems.push(`${innerWidth}x${innerHeight} ${screen}: ${what}`);
-    const all = [...document.querySelectorAll("#top a, #panel h1, #panel h2, #panel p:not(.big), .big b, .big span, .talk div, .speed, #labels > :not(.grip), .grip span, #foot h1, #foot p, #foot button, #foot a, #foot b, #foot .legend span, #dock button, #dock a")]
+    const all = [...document.querySelectorAll("#top a, #panel h1, #panel h2, #panel p:not(.big), .who li > *, .big b, .big span, .talk div, .speed, #labels > :not(.grip), .grip span, #foot h1, #foot p, #foot button, #foot a, #foot b, #foot .legend span, #dock button, #dock a")]
       .filter(e => !e.classList.contains("hidden") && !(e.tagName === "B" && e.closest("a")) && box(e).width > 1 && getComputedStyle(e).visibility !== "hidden");
     const scroller = getComputedStyle(document.querySelector(`#dock [data-of=${page}]`) || dock).overflowX === "auto";
     for (const e of all) {
@@ -68,7 +68,6 @@ function whatDoesNotFit() {
     if (at === 0) resize(); else show(view, "place");
     look(screen);
     if (screen === "guess") for (const n of [0, 90, 140, 145, 500]) { fill(n); check(); look(`guess of ${n}`); }
-    if (screen === "setup") D.people.forEach((person, k) => { meet(k); look(`setup as ${person.name}`); });
     if (screen === GAME) for (const k of D.roles.keys()) { be(k); askAll(); look(`game as ${D.roles[k][0]}`); }
     if (LAST && at === LAST) { turnTo(name, -1); lookAtSummary(name); turnTo(name, LAST + 1); lookAtSetup(name); }
   });

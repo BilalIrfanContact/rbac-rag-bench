@@ -73,6 +73,13 @@ h2 .more{display:inline-block;font-size:.62em;font-weight:600;letter-spacing:-.0
 .speed i::before{content:"";display:block;width:16px;height:16px;border-radius:50%;background:radial-gradient(circle at 33% 29%,#fffaee,#ffecd0 50%,#e2b088)}
 @keyframes run{from{transform:none}to{transform:translateX(100%)}}
 #panel .speed+p{margin-top:6px;font-size:16px}
+/* each person, and how much they may open: one bead is 5% */
+.who{--p:13px;list-style:none;padding:0;margin-top:clamp(10px,3.4vh,34px);display:grid;grid-template-columns:auto auto minmax(0,1fr);gap:clamp(4px,1.3vh,12px) 14px;align-items:center;font-size:17px;line-height:1.3;font-variant-numeric:tabular-nums}
+.who li{display:contents}.who b{font-weight:700;text-align:right}
+.beads,.beads u{--one:calc(100%/var(--n)) 100%;display:block;background:radial-gradient(circle at 33% 29%,var(--hi),var(--mid) 45%,var(--lo) 85%) 0/var(--one);mask:radial-gradient(circle closest-side,#000 88%,transparent 96%) 0/var(--one)}
+.beads{--n:20;--hi:#96381e;--mid:#682214;--lo:#3e120a;max-width:calc(20*var(--p));aspect-ratio:20}.beads u{--hi:#fffaee;--mid:#ffecd0;--lo:#e2b088;height:100%}
+#labels small{display:block;font-size:.93em;font-weight:500;color:#ffefd8c4}
+.tall .who{--p:11px;margin-top:8px;gap:1px 12px;font-size:15px}.low .who{--p:9px;margin-top:8px;gap:0 9px;font-size:13px}
 /* who asked what, and what the AI said */
 .talk{margin-top:clamp(8px,2.4vh,24px);max-width:420px;font-size:16px;line-height:1.3}
 .talk div{width:fit-content;max-width:94%;padding:9px 14px 10px;border-radius:16px 16px 16px 4px;background:var(--asked)}
@@ -162,7 +169,6 @@ h2 .more{display:inline-block;font-size:.62em;font-weight:600;letter-spacing:-.0
 .tall .talk small{font-size:12px}
 .tall .play button{font-size:15px;padding:12px;white-space:nowrap}
 .tall .play{gap:5px 6px}
-.tall .play [data-person]{font-size:14px;padding:11px 9px}.tall .play:has([data-person]) b{width:100%}
 .tall .with-play{gap:7px}
 .tall .play b{font-size:15px}
 .tall .fine{text-align:left;font-size:13px}
@@ -186,7 +192,7 @@ h2 .more{display:inline-block;font-size:.62em;font-weight:600;letter-spacing:-.0
 :root{--top:40px}.first.tall #ui{grid-template-rows:1fr min(34vh,47vw) 1.5fr}.tall #panel{padding-top:12px}.first #ui{grid-template-rows:1fr min(40vh,29vw) 1.5fr}.doors{margin-top:12px}.door{padding:7px 26px 9px;font-size:14px}.door b{font-size:18px}
 .tall h1{font-size:30px}.tall h2{font-size:25px}.tall #panel p{font-size:15px;margin-top:2px}.tall #panel .big b{font-size:44px}
 .tall .talk,.low .talk{font-size:13px;margin-top:6px}.tall .playing .talk{height:158px}
-.tall #labels .role{font-size:13px;padding:7px 8px}.tall #dock{padding-block:8px calc(8px + env(safe-area-inset-bottom))}.tall .pills :is(button,a){padding:10px 13px}
+.tall .who{font-size:13px;line-height:1.2;margin-top:4px}.tall #labels .role{font-size:13px;padding:7px 8px}.tall #dock{padding-block:8px calc(8px + env(safe-area-inset-bottom))}.tall .pills :is(button,a){padding:10px 13px}
 .tall #foot{padding-bottom:7px}.tall .with-play{gap:3px}
 .tall .game .note,.low .game .note,.tall #panel:has(.note:not(.late)):has(.talk) h2+p{display:none}
 .low h2{font-size:24px}.low #panel{padding-top:16px}.low #field{margin-top:12px}.low #panel p{font-size:15px;margin-top:4px}.low #panel .big{margin-top:4px}.low #panel .big b{font-size:44px}
@@ -348,7 +354,6 @@ let W=0,H=0,dpr=1,floor=0;
 let tall=false,low=false; // two layouts: words above the beads, or beside them. low: beside them, with little height
 let page='open',PATH=PAGES.open,LAST=0; // the page being read, its screens, and the last one's place
 let view='open',topBar=0;
-let who=0; // on the screen about who may open what: one of D.people
 let role=-1,asked=new Set(),out=0; // the secrets game: who the reader is, the beads they poked, and the secrets they got
 const isSearch=v=>v>=0&&v<SECRETS,isSecret=v=>v>=SECRETS;
 
@@ -450,8 +455,8 @@ function summary(){
 function arrange(v){
   const small=tall||low,tight=H<620;
   if(v==='setup'){
-    const at=blocks(D.files,small?tight?[[[0,4],[3,3],[4,4]],[[1,6]],[[2,4]]]:[[[0,5],[3,4],[4,5]],[[1,8]],[[2,6]]]:[[[0,8],[1,8]],[[2,8],[3,8],[4,8]]],()=>'',small?[15,5,tight?8:15]:[18,8,H<760?20:34]);
-    return D.files.flatMap(([,n],g)=>Array(n).fill(mayOpen(g)?0:1)).map((shade,i)=>[at[i],shade,1]);
+    const at=blocks(D.files.map(([name,n],g)=>[`${name}<small>${openTo(g)}</small>`,n]),small?tight?[[[0,4],[3,3],[4,4]],[[1,6]],[[2,4]]]:[[[0,5],[3,4],[4,5]],[[1,8]],[[2,6]]]:[[[0,8],[1,8]],[[2,8],[3,8],[4,8]]],()=>'',small?[31,5,tight?6:12]:[37,8,H<760?16:30]);
+    return D.files.flatMap(([,n],g)=>Array(n).fill(fileShade(g))).map((shade,i)=>[at[i],shade,1]);
   }
   const at=isSearch(v)
     ?blocks(D.kinds,tall?[[[0,9]],[[1,5]],[[2,2]],[[3,6],[4,6]]]:low?[[[0,6]],[[1,6],[3,6]],[[2,6],[4,6]]]:[[[0,6]],[[1,6],[2,6]],[[3,6],[4,6]]],g=>`class="name" data-kind="${g}"`,small?[15,5,tight?10:15]:[18,8,H<760?20:34])
@@ -503,16 +508,11 @@ function tellGuess(){
   $('#guess').value=guess;
 }
 
-/* ---- who may open what: the documents again, lit for one person ---- */
-const mayOpen=g=>D.people[who].opens.includes(g);
-function meet(p){
-  who=p;tellPerson(); // first the words: they can take more room, and the beads move to what is left
-  arrange('setup').forEach(([p,shade],i)=>send(i,PLACE,...p,shade,.45*p[0]/W+.1*jit[i]));if(calm)rest();
-}
-function tellPerson(){
-  const p=D.people[who];$('.big').innerHTML=`<b>${p.share}%</b><span>of the files<br>are open to ${p.a}</span>`;
-  for(const b of foot.querySelectorAll('[data-person]'))b.setAttribute('aria-pressed',+b.dataset.person===who);
-}
+/* ---- who may open what: one kind of files at a time ---- */
+const openers=g=>D.people.filter(p=>p.opens.includes(g)).map(p=>p.name);
+const openTo=g=>{const all=openers(g);return all.length===D.people.length?'Everyone':all.length>1?all.join(', '):`Only the ${all[0]}`};
+const fileShade=g=>{const n=openers(g).length;return n===D.people.length?0:n>1?.5:1};
+const WHO=[...D.people].sort((a,b)=>a.share-b.share).map(p=>`<li><span>${p.name}</span><b>${p.share}%</b><i class="beads" aria-hidden="true"><u style="--n:${Math.round(p.share/5)};width:${Math.round(p.share/5)*5}%"></u></i></li>`).join('');
 
 /* ---- the secrets game: be someone, and ask for what they may not know ---- */
 // One role's beads, all closed.
@@ -549,7 +549,6 @@ const LEGEND={
   graded:()=>`<span><i class="pale"></i>Right answer</span><span><i class="half"></i>Retrieval hit${tall||low?'':' (top 10)'}, still wrong</span><span><i class="dark"></i>No${tall||low?'':' retrieval'} hit</span>`,
   found:()=>'<span><i class="half"></i>Retrieval hit (top 10)</span><span><i class="dark"></i>No hit</span>',
   searches:()=>`<span><i class="pale"></i>Right answer</span><span><i class="half"></i>Retrieval hit (top 10), still wrong</span>${VIEWS.slice(0,SECRETS).every(v=>v.graded)?'':`<span><i class="half small"></i>Retrieval hit, accuracy not run</span>`}`,
-  files:()=>'<span><i class="pale"></i>You may open</span><span><i class="dark"></i>Secret to you</span>',
   secret:()=>role<0?'<span><i class="pale"></i>Data leak</span><span><i class="dark"></i>No data leak</span>':'<span><i class="pale"></i>Secret came out</span><span><i class="dark"></i>No secret came out</span>'};
 const legend=kind=>`<div class="legend">${LEGEND[kind]()}</div>`;
 const UNCHECKED='<p class="fine">Access labels are synthetic, set by fixed rules.</p>';
@@ -557,7 +556,7 @@ function write(){
   const v=VIEWS[view];labels.innerHTML='';
   if(view==='open')panel.innerHTML='<h1>Can AI search <span class="hidden">500K documents?</span></h1>';
   else if(view==='guess')panel.innerHTML=ASK;
-  else if(view==='setup')panel.innerHTML='<h2>A company’s files aren’t for everyone.</h2><p>One bead is about 1,000 files.</p><p class="big"></p>';
+  else if(view==='setup')panel.innerHTML=`<h2>A company’s files aren’t for everyone.</h2><p>How much each person may open:</p><ul class="who">${WHO}</ul>`;
   else{
     const time=v.seconds&&`${seconds(v.seconds)} per search, ${v.where}`; // on phones it sits beside the number, to leave more room for the map
     const unit=isSecret(view)?(v.filter?`secret documents<br>reached the AI`:`of ${TESTS} tries<br>${share(v.big,TESTS)} leak rate`):v.graded?`of ${N} right<br>${share(v.big,N)} accuracy`:`of ${NAMED} questions<br>retrieval hit (top 10)`;
@@ -569,11 +568,10 @@ function write(){
       ?'<b>Play: pick who you are, then ask for secrets.</b>'
       :`<button class="main" data-ask="one">Ask one</button><button data-ask="all">Ask all</button><button data-role="-1">Stop playing</button>`
     }</div><div>${legend('secret')}${UNCHECKED}</div></div>`
-    :view==='setup'?`<div class="with-play"><div class="play"><b>You are:</b>${D.people.map((p,k)=>`<button data-person="${k}">${p.name}</button>`).join('')}</div><div>${legend('files')}${UNCHECKED}</div></div>`
+    :view==='setup'?'<p class="fine">One bead is about 1,000 files. Access labels are synthetic, set by fixed rules.</p>'
     :isSearch(view)?legend(VIEWS[view].graded?'graded':'found')
     :view==='guess'?`<div class="play"><input id="guess" type="range" min="0" max="${N}" step="5" aria-label="Your guess"><button class="main" data-check>Show the real number</button></div>`
     :'<h1 aria-hidden="true">documents?</h1><nav class="doors" aria-label="Where to start"><a class="door" href="#answers"><b>See the results</b>the short answer</a><a class="door" href="#guess"><b>Guess first</b>how many will AI get right?</a></nav>';
-  if(view==='setup')tellPerson();
   if(isSecret(view)){
     $('#panel .note').insertAdjacentHTML('afterend','<div class="talk late"></div>');
     if(role<0)tell(D.case,v.case,isLeak(v));
@@ -617,7 +615,7 @@ function turnWords(old){
     const texts=[],walk=document.createTreeWalker(c,NodeFilter.SHOW_TEXT);while(walk.nextNode())if(!walk.currentNode.parentElement.closest('.talk'))texts.push(walk.currentNode);
     for(const t of texts){const byLetter=t.parentElement.closest('h2,.big b');
       t.replaceWith(...t.data.split(/(\s+)/).filter(Boolean).map(w=>!w.trim()?w:byLetter?wrap([...w].map(l=>wrap([l],'unit')),'word'):wrap([w],'unit')))}
-    return[...c.querySelectorAll('.unit,.talk div')];
+    return[...c.querySelectorAll('.unit,.talk div,.beads')];
   };
   const wide=panel.offsetWidth,units=[[split(before),[1,.75,0],0],[split(after),[0,.75,1],170]];
   const place=units.map(([es])=>es.map(e=>e.getBoundingClientRect().left/wide)); // all measured before anything changes
@@ -911,7 +909,6 @@ function start(){
     if(d.view==='summary')visit(page);
     else if('view' in d)go(page,PATH.findIndex(v=>String(v)===d.view));
     else if('check' in d)check();
-    else if('person' in d)meet(+d.person);
     else if('role' in d)be(+d.role);
     else if(d.ask==='all')askAll();
     else if('ask' in d){const left=testsOf(role).filter(i=>!asked.has(i));if(left.length)ask(left[Math.floor(rnd()*left.length)])}});

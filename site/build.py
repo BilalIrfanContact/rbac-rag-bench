@@ -65,13 +65,13 @@ KINDS = {
 }
 # Who asks, in the order the page offers them: the ones who find a secret soonest come first.
 ROLES = {"security": "Security", "engineer": "Engineer", "sales": "Sales", "intern": "Intern"}
-# Who the reader can be when the page shows which files a person may open.
+# The people on the screen about who may open which files.
 PEOPLE = {
-    "intern": ("Intern", "an intern"),
-    "engineer": ("Engineer", "an engineer"),
-    "sales": ("Sales", "a sales rep"),
-    "security": ("Security", "a security worker"),
-    "ceo": ("CEO", "the CEO"),
+    "intern": "Intern",
+    "engineer": "Engineer",
+    "sales": "Sales",
+    "security": "Security",
+    "ceo": "CEO",
 }
 # The one test the page tells to everyone: what the intern asked, and what the AI said each way.
 CASE = "qst_0321__intern"
@@ -297,11 +297,10 @@ def company_files() -> tuple[list[tuple[str, int]], list[dict]]:
     people = [
         {
             "name": name,
-            "a": a,
             "share": round(sum(counts[kind] for kind in opens) / sum(counts) * 100),
             "opens": opens,
         }
-        for role, (name, a) in PEOPLE.items()
+        for role, name in PEOPLE.items()
         if (opens := [kind for kind, label in enumerate(LABELS) if label in MAY_OPEN[role]])
     ]
     return [(kind.capitalize(), int(n)) for kind, n in zip(LABELS, beads, strict=True)], people

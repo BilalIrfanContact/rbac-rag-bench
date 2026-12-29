@@ -37,10 +37,10 @@ function whatDoesNotFit() {
   // How it was tested: the steps lie apart, with their words inside them.
   const lookAtSetup = name => {
     const say = what => problems.push(`${innerWidth}x${innerHeight} setup of ${name}: ${what}`);
-    const steps = [...document.querySelectorAll(`#end [data-of=${name}] :is(.scene > li, h2, h2 + p)`)], places = steps.map(box);
+    const steps = [...document.querySelectorAll(`#end [data-of=${name}] :is(.kit > li, h2, h2 + p)`)], places = steps.map(box);
     steps.forEach((step, i) => {
       if (places.some((p, j) => j > i && hit(places[i], p, 0))) say(`part ${i} is on top of another`);
-      for (const e of step.querySelectorAll("small, h3, p")) if (box(e).right > places[i].right + 1 || box(e).bottom > places[i].bottom + 1 || e.scrollWidth > e.clientWidth + 1) say(`the words of part ${i} stick out`);
+      for (const e of step.querySelectorAll("small, h3, b")) if (box(e).right > places[i].right + 1 || box(e).bottom > places[i].bottom + 1 || e.scrollWidth > e.clientWidth + 1) say(`the words of part ${i} stick out`);
     });
     if (document.documentElement.scrollWidth > innerWidth) say("the page scrolls sideways");
     const signature = document.querySelector("#end footer"), sign = box(signature);

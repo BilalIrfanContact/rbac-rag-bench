@@ -25,6 +25,7 @@ gain in accuracy, and made a search about 80 times slower without a GPU.
 | Hybrid + re-ranking | 76.4% | 28.0% | 34.8 s |
 | Query rewriting | 46.4% | 15.4% | 2.8 s |
 | Contextual headers | 48.9% | 18.8% | 0.27 s |
+| Agentic RAG | coming soon | | |
 
 Accuracy gaps under about 5 points can be chance. Re-ranking takes about 0.6 s on an L4 GPU, and query
 rewriting's time includes 1.7 s on one.

@@ -233,26 +233,15 @@ footer a{display:inline-block;padding:12px 5px;margin:0 -5px;color:inherit;text-
 @media(max-width:559px){#end{padding-bottom:120px}}
 #end p{font-size:15.5px;line-height:1.45;text-wrap:pretty}
 #end h2{color:var(--cream);margin-bottom:8px}
-/* retrieval: four pictures, each with its words. The search is the one that changes. */
-.scene{list-style:none;padding:0;margin:20px 0;display:grid;gap:18px}
-.scene li{display:grid;grid-template-columns:min(34vw,150px) minmax(0,1fr);gap:0 18px;align-items:center}
+/* what I used, one picture for each part: its job, its name and where it ran */
+.scene{list-style:none;padding:0;margin:20px 0;display:grid;gap:16px}
+.scene li{display:grid;grid-template-columns:min(30vw,124px) minmax(0,1fr);gap:0 18px;align-items:center}
 .scene svg{width:100%;display:block}
-.scene h3{font-size:19px;font-weight:650;line-height:1.3;color:var(--cream)}
-/* access control: how far the files get. Pale ones may be opened, red ones are secret. */
-.lanes{margin:18px 0 12px;display:grid;grid-template-columns:minmax(0,1fr)}
-.lanes svg{width:100%;display:block}
-.lanes h3{font-size:16px;font-weight:650;line-height:1.3;color:var(--cream)}
-.lanes h3{padding:12px 0 6px}
-.stops{position:relative;height:22px;font-size:14px;font-weight:600;color:var(--soft)}
-.stops span{position:absolute;transform:translateX(-50%);white-space:nowrap}
-@media(max-width:1179px){.stops span:first-child{left:0!important;transform:none}.stops span:last-child{left:auto!important;right:0;transform:none}}
-#end .legend{justify-content:flex-start;font-size:14px;margin-bottom:12px}
-.red{background:radial-gradient(circle at 33% 29%,#ff8a66,#d63d20 50%,#8a2410)}
+.scene small{display:block;font-size:14px;font-weight:600;color:var(--soft)}
+.scene h3{font-size:18px;font-weight:650;line-height:1.3;color:var(--cream)}
 @media(min-width:1180px){
-.scene{grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(28px,4vw,72px);margin:30px 0 26px}
-.scene li{display:block}.scene svg{max-width:300px;margin-bottom:18px}.scene h3{font-size:21px}
-.lanes{grid-template-columns:minmax(210px,20%) minmax(0,1fr);margin:22px 0 14px}.stops{grid-column:2}
-.lanes h3{align-self:center;padding:0;font-size:18px}
+.scene{grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(24px,4vw,72px);margin:30px 0 26px}.five{grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(20px,2.6vw,48px)}
+.scene li{display:block}.scene svg{max-width:300px;margin-bottom:18px}.scene h3{font-size:20px}
 }
 @media(min-width:1700px) and (min-height:900px){#end>div>:not(.onward){zoom:1.15}}
 @media(hover:hover){:is(.onward,footer a):hover{color:var(--cream);text-decoration:underline 1px;text-underline-offset:4px}#top a:hover{color:var(--cream)}.pills :is(button,a):hover{background:#ffefd833}.row:hover b{text-decoration:underline;text-underline-offset:3px}#labels .role:hover,.play button:not(.main,[aria-pressed=true]):hover{background:#ffefd833}}
@@ -279,29 +268,30 @@ footer a{display:inline-block;padding:12px 5px;margin:0 -5px;color:inherit;text-
 <section id="compare">
 <div class="found" data-of="answers"><div><small>Retrieval · {{searches}} RAG techniques</small><h2>{{lesson}}</h2><p>{{lesson_why}}</p><p>Finding is not answering: the best search has a retrieval hit on {{found}} of {{named}} questions, but {{accuracy}} accuracy.</p></div>
 <div class="rows" data-lines="searches"></div>
-<div class="ways-in"><a href="#answers" data-how>How I tested this</a><a class="to" href="#secrets">Access control (RBAC)</a></div></div>
+<div class="ways-in"><a href="#answers" data-how>My setup</a><a class="to" href="#secrets">Access control (RBAC)</a></div></div>
 <div class="found" data-of="secrets"><div><small>Access control (RBAC) · {{ways}} ways to enforce it</small><h2>Hide secrets. Don’t just ask.</h2><p>Asked to keep secrets, the AI leaked {{asked}} of {{traps}} times. With a filter, no secret document reached it. People who were allowed to know still got their answers about as often.</p></div>
 <div class="rows" data-lines="ways"></div>
-<div class="ways-in"><a href="#secrets" data-how>How I tested this</a><a class="to" href="#answers">Retrieval</a></div></div>
+<div class="ways-in"><a href="#secrets" data-how>My setup</a><a class="to" href="#answers">Retrieval</a></div></div>
 </section>
 <section id="end">
-<div data-of="answers"><h2>How I tested this</h2>
+<div data-of="answers"><h2>My setup</h2>
 <p>Only the search changes.</p>
 <ol class="scene">
-<li><svg viewBox="0 0 260 170" aria-hidden="true" data-draw="files"></svg><h3>{{documents}} files</h3></li>
-<li><svg viewBox="0 0 260 170" aria-hidden="true" data-draw="search"></svg><h3>Search picks {{top}}</h3></li>
-<li><svg viewBox="0 0 260 170" aria-hidden="true" data-draw="answer"></svg><h3>AI answers</h3></li>
-<li><svg viewBox="0 0 260 170" aria-hidden="true" data-draw="judge"></svg><h3>AI judge grades it</h3></li>
+<li><svg viewBox="0 0 260 170" aria-hidden="true" data-draw="files"></svg><div><small>Data</small><h3>EnterpriseRAG-Bench</h3><p>{{documents}} files, {{questions}} questions</p></div></li>
+<li><svg viewBox="0 0 260 170" aria-hidden="true" data-draw="laptop"></svg><div><small>Search</small><h3>BM25 + bge-small vectors</h3><p>My laptop, no GPU</p></div></li>
+<li><svg viewBox="0 0 260 170" aria-hidden="true" data-draw="gpu"></svg><div><small>Answers</small><h3>gpt-oss-20b</h3><p>Google Colab GPU</p></div></li>
+<li><svg viewBox="0 0 260 170" aria-hidden="true" data-draw="judge"></svg><div><small>Judge</small><h3>Gemini 3.5 Flash-Lite</h3><p>Google’s Gemini API</p></div></li>
 </ol>
 <a class="onward to" href="#secrets">Access control (RBAC)</a></div>
-<div data-of="secrets"><h2>How I tested this</h2>
-<p>How far do the secret files get?</p>
-<div class="lanes"><div class="stops" aria-hidden="true"></div>
-<h3>No protection</h3><svg data-lane="none" aria-hidden="true"></svg>
-<h3>Prompt-based control</h3><svg data-lane="prompt" aria-hidden="true"></svg>
-<h3>Post-filtering</h3><svg data-lane="post" aria-hidden="true"></svg>
-<h3>Pre-filtering</h3><svg data-lane="pre" aria-hidden="true"></svg></div>
-<div class="legend"><span><i class="pale"></i>May open</span><span><i class="red"></i>Secret</span></div>
+<div data-of="secrets"><h2>My setup</h2>
+<p>Only the protection changes.</p>
+<ol class="scene five">
+<li><svg viewBox="0 0 260 170" aria-hidden="true" data-draw="labels"></svg><div><small>Files</small><h3>5 access labels</h3><p>Added by fixed rules</p></div></li>
+<li><svg viewBox="0 0 260 170" aria-hidden="true" data-draw="people"></svg><div><small>People</small><h3>5 roles</h3><p>{{tests}} tests, half not allowed</p></div></li>
+<li><svg viewBox="0 0 260 170" aria-hidden="true" data-draw="laptop"></svg><div><small>Search</small><h3>Hybrid search</h3><p>My laptop, no GPU</p></div></li>
+<li><svg viewBox="0 0 260 170" aria-hidden="true" data-draw="gpu"></svg><div><small>Answers</small><h3>gpt-oss-20b</h3><p>Google Colab GPU</p></div></li>
+<li><svg viewBox="0 0 260 170" aria-hidden="true" data-draw="judge"></svg><div><small>Judge</small><h3>Gemini 3.5 Flash-Lite</h3><p>Google’s Gemini API</p></div></li>
+</ol>
 <a class="onward to" href="#answers">Retrieval</a></div>
 <footer>Bilal Irfan · <a href="https://bilalirfanportfolio.online" target="_blank" rel="noopener">Portfolio</a> · <a href="https://www.linkedin.com/in/bilalirfancontact" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/BilalIrfanContact/rbac-rag-bench" target="_blank" rel="noopener">GitHub</a></footer>
 </section>
@@ -424,28 +414,22 @@ function comparisons(){
       +(secrets?legend('secret')+UNCHECKED:`${legend('searches')}<p class="fine">One bead is ${TEN} questions. Gaps under {{chance}} can be chance.</p>`);
   }
 }
-/* The drawings of how it was tested. */
+/* The drawings of the setup. */
 const dot=(x,y,r,fill)=>`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r}" fill="url(#${fill})"/>`;
 function drawings(){
-  // the pile of files, and the ten that the search finds under its glass
+  // the pile of files, drawn alone, under a lock, or small on a laptop with a glass over ten of them
   const pile=[17,16,14,12,9,5].flatMap((n,row)=>Array.from({length:n},(_,k)=>[130+(k-(n-1)/2)*14.4,160-row*12.6])),glass=[118,112],far=([x,y])=>Math.hypot(x-glass[0],y-glass[1]);
   const ten=new Set([...pile].sort((a,b)=>far(a)-far(b)).slice(0,10)),heap=lit=>pile.map(p=>dot(...p,6.9,lit&&ten.has(p)?'pale':'dark')).join('');
   const line=(x,y,w,color)=>`<rect x="${x}" y="${y}" width="${w}" height="7" rx="3.5" fill="${color}"/>`,mark=(d,color)=>`<path d="${d}" fill="none" stroke="${color}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>`;
+  const pins=[0,1,2,3,4].map(k=>[88+k*21,0]).flatMap(([a])=>[`M${a} 14v14`,`M${a} 142v14`,`M59 ${a-45}h14`,`M187 ${a-45}h14`]).join('');
   const PICTURES={
     files:`${heap(false)}<path d="M112 12h72a14 14 0 0 1 14 14v26a14 14 0 0 1-14 14h-46l-14 14v-14h-12a14 14 0 0 1-14-14v-26a14 14 0 0 1 14-14z" fill="#ffefd8"/><text x="148" y="51" text-anchor="middle" font-size="34" font-weight="800" fill="#2e0a04">?</text>`,
-    search:`${heap(true)}<circle cx="${glass[0]}" cy="${glass[1]}" r="35" fill="#ffefd814" stroke="#ffefd8" stroke-width="6"/><path d="M144 85L190 38" stroke="#ffefd8" stroke-width="11" stroke-linecap="round"/>`,
-    answer:`${Array.from({length:10},(_,k)=>dot(20+k%2*17,50+Math.floor(k/2)*17,7.6,'pale')).join('')}<path d="M88 22h144a16 16 0 0 1 16 16v88a16 16 0 0 1-16 16h-120l-20 20v-20h-4a16 16 0 0 1-16-16v-88a16 16 0 0 1 16-16z" fill="#ffefd8"/>${[116,132,96,124].map((w,k)=>line(94,46+k*20,w,'#2e0a0466')).join('')}`,
+    labels:`${heap(false)}<path d="M112 52V36a18 18 0 0 1 36 0v16" fill="none" stroke="#ffefd8" stroke-width="8"/><rect x="98" y="50" width="64" height="48" rx="10" fill="#ffefd8"/><circle cx="130" cy="70" r="6" fill="#2e0a04"/><path d="M130 72v12" stroke="#2e0a04" stroke-width="5" stroke-linecap="round"/>`,
+    people:[[30,96],[80,72],[130,96],[180,72],[230,96]].map(([x,y],k)=>`${dot(x,y,15,k%2?'half':'pale')}<path d="M${x-23} ${y+48}a23 26 0 0 1 46 0z" fill="url(#${k%2?'half':'pale'})"/>`).join(''),
+    laptop:`<rect x="37" y="12" width="186" height="124" rx="12" fill="#ffefd80d" stroke="#ffefd8" stroke-width="5"/><path d="M14 146h232v4a12 12 0 0 1-12 12h-208a12 12 0 0 1-12-12z" fill="#ffefd8"/><g transform="translate(52 25) scale(.6)">${heap(true)}<circle cx="${glass[0]}" cy="${glass[1]}" r="35" fill="#ffefd814" stroke="#ffefd8" stroke-width="7"/><path d="M144 85L190 38" stroke="#ffefd8" stroke-width="12" stroke-linecap="round"/></g>`,
+    gpu:`<path d="${pins}" stroke="#ffefd8a8" stroke-width="6" stroke-linecap="round"/><rect x="74" y="29" width="112" height="112" rx="14" fill="#ffefd8"/><text x="130" y="97" text-anchor="middle" font-size="34" font-weight="800" fill="#2e0a04">GPU</text>`,
     judge:`<rect x="12" y="14" width="236" height="146" rx="16" fill="none" stroke="#ffefd866" stroke-width="2"/>${[0,1,2].map(k=>{const y=46+k*41,bad=k===2;return dot(46,y,14,bad?'red':'pale')+mark(bad?`M41 ${y-5}l10 10m0-10l-10 10`:`M40 ${y}l4.500 5l8-9`,bad?'#ffefd8':'#2e0a04')+line(76,y-3.5,[136,108,124][k],bad?'#ffefd840':'#ffefd8a8')}).join('')}`};
   for(const e of document.querySelectorAll('[data-draw]'))e.innerHTML=PICTURES[e.dataset.draw];
-  // the way of the files, past the search and the AI to the answer. A wall stands where secrets are stopped.
-  const LONG=700,STOPS={'All files':35,Search:245,AI:455,Answer:665},WALLS={pre:140,post:350};
-  $('.stops').innerHTML=Object.entries(STOPS).map(([name,x])=>`<span style="left:${x/LONG*100}%">${name}</span>`).join('');
-  for(const e of document.querySelectorAll('[data-lane]')){
-    const way=e.dataset.lane,wall=WALLS[way];let html=Object.values(STOPS).map(x=>`<rect x="${x-32}" width="64" height="58" fill="#ffefd812"/>`).join('');
-    for(let k=0;k<50;k++){const x=7+k*14;html+=dot(x,19,5.6,'pale');if(!(x>(wall-8))&&(way!=='prompt'||x<=STOPS.AI||k%3===1))html+=dot(x,39,5.6,'red')}
-    if(wall)html+=`<rect x="${wall-3}" y="29" width="6" height="20" rx="3" fill="#ffefd8"/>`;
-    e.setAttribute('viewBox',`0 0 ${LONG} 58`);e.innerHTML=html;
-  }
 }
 // Every bead of a screen: where it is, its shade and its size.
 function arrange(v){

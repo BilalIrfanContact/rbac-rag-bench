@@ -37,13 +37,11 @@ function whatDoesNotFit() {
   // How it was tested: the steps lie apart, with their words inside them.
   const lookAtSetup = name => {
     const say = what => problems.push(`${innerWidth}x${innerHeight} setup of ${name}: ${what}`);
-    const steps = [...document.querySelectorAll(`#end [data-of=${name}] :is(.scene > li, .lanes > h3, .lanes > svg, .stops, .legend, h2, h2 + p)`)], places = steps.map(box);
+    const steps = [...document.querySelectorAll(`#end [data-of=${name}] :is(.scene > li, h2, h2 + p)`)], places = steps.map(box);
     steps.forEach((step, i) => {
       if (places.some((p, j) => j > i && hit(places[i], p, 0))) say(`part ${i} is on top of another`);
-      for (const e of step.querySelectorAll("h3")) if (box(e).right > places[i].right + 1 || box(e).bottom > places[i].bottom + 1 || e.scrollWidth > e.clientWidth + 1) say(`the words of part ${i} stick out`);
+      for (const e of step.querySelectorAll("small, h3, p")) if (box(e).right > places[i].right + 1 || box(e).bottom > places[i].bottom + 1 || e.scrollWidth > e.clientWidth + 1) say(`the words of part ${i} stick out`);
     });
-    const stops = [...document.querySelectorAll(`#end [data-of=${name}] .stops span`)].map(box);
-    if (stops.some((a, i) => a.right > innerWidth || a.left < 0 || stops.some((b, j) => j > i && hit(a, b, 0)))) say("the names above the lanes do not fit");
     if (document.documentElement.scrollWidth > innerWidth) say("the page scrolls sideways");
     const signature = document.querySelector("#end footer"), sign = box(signature);
     if (sign.left < 0 || sign.right > innerWidth || sign.height > 50) say("the signature does not fit on its line");

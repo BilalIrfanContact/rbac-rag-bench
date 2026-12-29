@@ -79,6 +79,16 @@ tests, 125 allowed and 125 not, were fixed before the protected answers were wri
   any search. A document that fits no rule is confidential.
 - **One dataset, one company.** The order of the techniques may differ on other documents.
 
+## Coming next
+
+Neither of these is built yet.
+
+- **"View as" live demo:** ask your own question on the results page, then switch who is asking, from intern to
+  CEO, and see how the answer changes with what that person may open.
+- **Agentic RAG:** the AI gets search as a tool, decides what to look for and can search again before it answers.
+  I'll test it on the same questions, with the access filter inside the search tool, so it can't see a forbidden
+  document.
+
 ## Read more
 
 - [docs/numbers.md](docs/numbers.md): every model, setting, time and result, with the ranges

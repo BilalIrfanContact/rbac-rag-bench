@@ -31,6 +31,7 @@ from evidence import (
 from evidence import ROLES as WHO
 
 from ragbench.corpus import load_questions
+from ragbench.passages import TOP_K
 from ragbench.rbac import LABELS
 from ragbench.rbac import ROLES as MAY_OPEN
 from ragbench.runs import read_jsonl
@@ -64,13 +65,13 @@ KINDS = {
 }
 # Who asks, in the order the page offers them: the ones who find a secret soonest come first.
 ROLES = {"security": "Security", "engineer": "Engineer", "sales": "Sales", "intern": "Intern"}
-# Who the reader can be when the page shows which files a person may open.
+# The people on the screen about who may open which files.
 PEOPLE = {
-    "intern": ("Intern", "an intern"),
-    "engineer": ("Engineer", "an engineer"),
-    "sales": ("Sales", "a sales rep"),
-    "security": ("Security", "a security worker"),
-    "ceo": ("CEO", "the CEO"),
+    "intern": "Intern",
+    "engineer": "Engineer",
+    "sales": "Sales",
+    "security": "Security",
+    "ceo": "CEO",
 }
 # The one test the page tells to everyone: what the intern asked, and what the AI said each way.
 CASE = "qst_0321__intern"
@@ -219,8 +220,8 @@ def search_note(technique: str) -> str:
     }[technique]
 
 
-def search_lesson() -> tuple[str, str]:
-    """What the first chapter ends with. Mixing is the lesson only while it beats both its halves."""
+def search_lesson() -> tuple[str, str, str]:
+    """What the summary says first, why, and the search it is about. Mixing is the lesson only while it beats both its halves."""
     right, seconds = right_answers(), search_seconds()
     vector, hybrid, words = right["baseline"], right["hybrid"], right.get("words")
     assert max(seconds[t] for t in ("baseline", "words", "hybrid")) < 0.5, "not under half a second"
@@ -230,12 +231,14 @@ def search_lesson() -> tuple[str, str]:
             f"Hybrid search got {hybrid} right ({accuracy(hybrid)}), vector search {vector} "
             f"({accuracy(vector)}). "
             "Both take under half a second.",
+            "hybrid",
         )
     return (
         "Exact words made the difference.",
         f"Keyword search got {words} right ({accuracy(words)}), hybrid search {hybrid} "
         f"({accuracy(hybrid)}), vector search {vector} ({accuracy(vector)}). "
         "All take under half a second.",
+        "words",
     )
 
 
@@ -267,11 +270,8 @@ def search_views(order: list[int]) -> list[dict]:
     return views
 
 
-def company_files() -> tuple[list[tuple[str, int]], list[dict]]:
-    """Who may open which files, with one bead for about 1,000 of them.
-
-    Returns the kinds of files with their beads, and for each person the share they may open.
-    """
+def file_counts() -> list[int]:
+    """How many files have each access label."""
     text = (SITE.parent / "docs" / "permissions.md").read_text()
     counts = [
         int(match[1].replace(",", ""))
@@ -282,17 +282,25 @@ def company_files() -> tuple[list[tuple[str, int]], list[dict]]:
     if (labels := SITE.parent / "data" / "doc_labels.npy").exists():
         real = np.bincount(np.load(labels), minlength=len(LABELS)).tolist()
         assert counts == real, f"docs/permissions.md says {counts}, the labels say {real}"
+    return counts
+
+
+def company_files() -> tuple[list[tuple[str, int]], list[dict]]:
+    """Who may open which files, with one bead for about 1,000 of them.
+
+    Returns the kinds of files with their beads, and for each person the share they may open.
+    """
+    counts = file_counts()
     exact = np.array(counts) / sum(counts) * 500
     beads = np.floor(exact).astype(int)
     beads[np.argsort(beads - exact)[: 500 - beads.sum()]] += 1  # the largest leftovers round up
     people = [
         {
             "name": name,
-            "a": a,
             "share": round(sum(counts[kind] for kind in opens) / sum(counts) * 100),
             "opens": opens,
         }
-        for role, (name, a) in PEOPLE.items()
+        for role, name in PEOPLE.items()
         if (opens := [kind for kind, label in enumerate(LABELS) if label in MAY_OPEN[role]])
     ]
     return [(kind.capitalize(), int(n)) for kind, n in zip(LABELS, beads, strict=True)], people
@@ -406,19 +414,24 @@ def build() -> str:
         ],
         "tests": [shorten(texts[test["question_id"]]) for test in tests],
         "case": case_question(texts[CASE.split("__")[0]]),
-        "best": list(SEARCHES).index(BEST),
         "views": search_views(order) + secret_views(tests),
     }
     right = right_answers()
-    lesson, lesson_why = search_lesson()
+    lesson, lesson_why, lesson_about = search_lesson()
     traps, allowed = len(tests), len(permission_tests("allowed"))
     empty, _ = nothing_to_read()
     after, before = (int(leaked(way).sum()) for way in FILTERS)
+    assert not secrets_shown(), "the summary says no secret document got past a filter"
     values = {
+        "questions": len(questions),
+        "documents": f"{sum(file_counts()):,}",
+        "top": TOP_K,
+        "points": CHANCE,
         "searches": len(SEARCHES),
         "ways": len(WAYS),
         "lesson": lesson,
         "lesson_why": lesson_why,
+        "lesson_about": list(SEARCHES).index(lesson_about),
         "accuracy": accuracy(right[BEST]),
         "found": found(BEST).sum(),
         "named": sum(bool(q.expected_doc_ids) for q in questions),
@@ -426,6 +439,7 @@ def build() -> str:
         "traps": traps,
         "allowed": allowed,
         "tests": traps + allowed,
+        "asked": int(leaked("rbac-prompt").sum()),
         "after": after,
         "before": before,
         "empty": empty,
